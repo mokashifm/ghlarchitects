@@ -442,7 +442,7 @@ def build():
 <span class="eyebrow">{ic('spark')}GoHighLevel experts</span>
 <h1>Hire GoHighLevel experts for <span class="grad">CRM setup, automation &amp; growth.</span></h1>
 <p class="lead">GHL Architects helps agencies and businesses build, automate and manage their GoHighLevel systems. From CRM setup and workflows to funnels, AI agents, SaaS configuration and ongoing support, we handle the technical work so you can focus on growth.</p>
-<div class="cta-row"><a class="btn btn--orange" href="{BOOK}">Book a consultation <span class="free">— it's free</span> {ic('arrow')}</a><a class="btn btn--ghost" href="#explore-services">Explore {len(S)} services</a></div>
+<div class="cta-row"><a class="btn btn--orange" href="{BOOK}">Book a consultation <span class="free">— it's free</span> {ic('arrow')}</a><a class="btn btn--ghost" href="#explore-services">Explore our services</a></div>
 <span class="note hand">{SQUIGGLE}free call, clear quote</span>
 <ul class="ticks"><li>{ic('check')}Work inside your own account</li><li>{ic('check')}Scope agreed before we start</li><li>{ic('check')}Tested before handover</li></ul>
 </div><div class="stage"><i class="dot d1"></i><i class="dot d2"></i><i class="dot d3"></i>{mascot('cat-dashboard','GHL Architects mascot showing a CRM dashboard', eager=True)}
@@ -467,7 +467,7 @@ def build():
 <ul><li><span class="ic-w">{ic('check')}</span>Dedicated GHL VA</li><li><span class="ic-w">{ic('check')}</span>Builds, fixes and daily tasks</li><li><span class="ic-w">{ic('check')}</span>Monthly summary of work</li></ul>
 <a class="btn btn--navy" href="/services/dedicated-ghl-va/">Explore support {ic('arrow')}</a></div></div>
 </div></div></section>
-<section id="explore-services"><div class="wrap"><div class="head rv"><span class="eyebrow">{ic('layers')}All services</span><h2 style="margin-top:10px">{len(S)} GoHighLevel services, one team</h2><p>Pick exactly what you need. Every service has its own page.</p></div>{tabs}{grid}</div></section>
+<section id="explore-services"><div class="wrap"><div class="head rv"><span class="eyebrow">{ic('layers')}All services</span><h2 style="margin-top:10px">Every GoHighLevel service, one team</h2><p>Pick exactly what you need. Every service has its own page.</p></div>{tabs}{grid}</div></section>
 <section class="cream" id="how"><div class="wrap"><div class="head rv"><span class="eyebrow">{ic('rocket')}How it works</span><h2 style="margin-top:10px">From first call to launch</h2></div>{steps_html()}</div></section>
 <section><div class="wrap"><div class="head rv"><span class="eyebrow">{ic('team')}Who we work with</span><h2 style="margin-top:10px">Built for businesses and the agencies that serve them</h2></div>
 <div class="whos">
@@ -479,7 +479,7 @@ def build():
 {band()}{faq_ld(HOME_FAQ)}""" + footer()
     write('/', home)
 
-    hub = head(f'GoHighLevel Services | {BRAND}', f'{len(S)} GoHighLevel services: sub-account setup, workflow automation, funnels, AI voice and chat agents, SaaS mode and a dedicated GHL VA.', '/services/') + f"""
+    hub = head(f'GoHighLevel Services | {BRAND}', f'GoHighLevel services: sub-account setup, workflow automation, funnels, AI voice and chat agents, SaaS mode and a dedicated GHL VA.', '/services/') + f"""
 <section class="hero" style="padding:60px 0 70px"><div class="wrap"><div><span class="eyebrow">{ic('layers')}All services</span>
 <h1>GoHighLevel services, <span class="grad">all in one place.</span></h1><p class="lead">Everything we build, grouped by what it does for you. Open any service to see exactly what's included.</p>
 <div class="cta-row"><a class="btn btn--orange" href="{BOOK}">Book a consultation <span class="free">— it's free</span> {ic('arrow')}</a></div></div>
