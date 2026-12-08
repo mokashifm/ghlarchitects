@@ -235,6 +235,20 @@ footer a{color:var(--text);text-decoration:none}footer a:hover{color:var(--blue2
 @media (max-width:800px){.ty-steps{grid-template-columns:1fr}.ty-check{margin:0 auto 18px}}
 .fcontact{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:8px}.fcontact a{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--navy)}.fcontact svg{width:17px;height:17px;color:var(--blue2)}
 .reach{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:18px}.reach .btn{border:1px solid var(--line)}.reach svg{width:18px;height:18px;color:var(--blue2)}
+/* reviews */
+.revs{padding:80px 0;background:var(--lav);overflow:hidden}
+.revs .head{text-align:center}.revs .score{display:inline-flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 10px;margin-top:12px;font-weight:700;color:var(--navy)}
+.stars{color:#FFB629;letter-spacing:2px;font-size:18px}
+.marquee{margin-top:34px;-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.rtrack{display:flex;gap:22px;width:max-content;animation:slide 70s linear infinite;align-items:flex-start}
+.marquee:hover .rtrack,.marquee:focus-within .rtrack{animation-play-state:paused}
+@keyframes slide{to{transform:translateX(calc(-50% - 11px))}}
+.rev{width:380px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 18px 40px -30px rgba(10,21,81,.45);margin:0}
+.rev blockquote{margin:12px 0 16px;color:var(--text);line-height:1.6;font-size:15.5px}
+.rev figcaption{border-top:1px solid var(--line);padding-top:14px;font-size:13.5px;color:var(--mut)}.rev figcaption b{display:block;color:var(--navy);font-size:14.5px;margin-bottom:3px}
+.rev .src{display:inline-flex;align-items:center;gap:6px;margin-top:8px;font-weight:700;color:#14A800;font-size:12.5px}
+@media (max-width:640px){.rev{width:300px}.rtrack{animation-duration:55s}}
+@media (prefers-reduced-motion:reduce){.rtrack{animation:none}.marquee{overflow-x:auto}}
 /* showcase */
 .show-top{display:flex;justify-content:space-between;align-items:end;gap:18px;flex-wrap:wrap;margin-bottom:26px}.show-top .head{margin:0;text-align:left}
 .arrows{display:flex;gap:10px}.arrows button{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--navy);cursor:pointer;display:grid;place-items:center;transition:.2s}.arrows button:hover{background:var(--navy);color:#fff}.arrows svg{width:20px;height:20px}

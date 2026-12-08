@@ -250,6 +250,20 @@ footer a{color:var(--text);text-decoration:none}footer a:hover{color:var(--blue2
 @media (max-width:800px){.ty-steps{grid-template-columns:1fr}.ty-check{margin:0 auto 18px}}
 .fcontact{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:8px}.fcontact a{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--navy)}.fcontact svg{width:17px;height:17px;color:var(--blue2)}
 .reach{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:18px}.reach .btn{border:1px solid var(--line)}.reach svg{width:18px;height:18px;color:var(--blue2)}
+/* reviews */
+.revs{padding:80px 0;background:var(--lav);overflow:hidden}
+.revs .head{text-align:center}.revs .score{display:inline-flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 10px;margin-top:12px;font-weight:700;color:var(--navy)}
+.stars{color:#FFB629;letter-spacing:2px;font-size:18px}
+.marquee{margin-top:34px;-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.rtrack{display:flex;gap:22px;width:max-content;animation:slide 70s linear infinite;align-items:flex-start}
+.marquee:hover .rtrack,.marquee:focus-within .rtrack{animation-play-state:paused}
+@keyframes slide{to{transform:translateX(calc(-50% - 11px))}}
+.rev{width:380px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 18px 40px -30px rgba(10,21,81,.45);margin:0}
+.rev blockquote{margin:12px 0 16px;color:var(--text);line-height:1.6;font-size:15.5px}
+.rev figcaption{border-top:1px solid var(--line);padding-top:14px;font-size:13.5px;color:var(--mut)}.rev figcaption b{display:block;color:var(--navy);font-size:14.5px;margin-bottom:3px}
+.rev .src{display:inline-flex;align-items:center;gap:6px;margin-top:8px;font-weight:700;color:#14A800;font-size:12.5px}
+@media (max-width:640px){.rev{width:300px}.rtrack{animation-duration:55s}}
+@media (prefers-reduced-motion:reduce){.rtrack{animation:none}.marquee{overflow-x:auto}}
 /* showcase */
 .show-top{display:flex;justify-content:space-between;align-items:end;gap:18px;flex-wrap:wrap;margin-bottom:26px}.show-top .head{margin:0;text-align:left}
 .arrows{display:flex;gap:10px}.arrows button{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--navy);cursor:pointer;display:grid;place-items:center;transition:.2s}.arrows button:hover{background:var(--navy);color:#fff}.arrows svg{width:20px;height:20px}
@@ -308,9 +322,17 @@ def head(title, desc, path):
 <a class="btn btn--orange" href="{BOOK}"><span>Book a<span class="full"> consultation</span><span class="short"> call</span></span></a></nav></div></header>
 """
 
-def footer():
+from reviews import REVIEWS
+def reviews_html():
+    cards = ''.join(f'<figure class="rev"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote>“{E(q)}”</blockquote>'
+                    f'<figcaption><b>{E(t)}</b>{E(d)}<br><span class="src">✓ Verified client review</span></figcaption></figure>' for t, d, q in REVIEWS)
+    return (f'<section class="revs" aria-label="Client reviews"><div class="wrap"><div class="head rv"><h2><span class="hand" style="color:var(--orange)">Reviews</span> What clients say</h2>'
+            f'<div class="score"><span class="stars">★★★★★</span>5.0 from every client on Upwork</div></div></div>'
+            f'<div class="marquee"><div class="rtrack">{cards}<div style="display:contents" aria-hidden="true">{cards}</div></div></div></section>')
+
+def footer(revs=True):
     def lst(keys): return ''.join(f'<li><a href="/services/{s["slug"]}/">{E(s["name"])}</a></li>' for s in S if s['cat'] in keys)
-    return f"""<footer><div class="wrap"><div class="fgrid">
+    return (reviews_html() if revs else '') + f"""<footer><div class="wrap"><div class="fgrid">
 <div>{LOGO}<p style="margin:16px 0 0;max-width:300px">GoHighLevel setup, automation, AI and support for agencies and businesses.</p>
 <ul class="fcontact"><li><a href="mailto:{EMAIL}">{ic('mail')}{EMAIL}</a></li><li><a href="tel:{PHONE}">{ic('phone')}{PHONE_D}</a></li></ul>
 <p style="margin:20px 0 0"><a class="btn btn--orange" href="{BOOK}">Book a consultation</a></p></div>
@@ -495,7 +517,7 @@ def build():
     # 404, robots, sitemap
     write('/404/', head(f'Page not found | {BRAND}', 'Page not found.', '/404/') + f'''<section class="hero"><div class="wrap"><div><span class="eyebrow">404</span><h1>This page took a <span class="grad">coffee break.</span></h1>
 <p class="lead">The page you're looking for doesn't exist. Try our services or book a call.</p><div class="cta-row"><a class="btn btn--orange" href="/services/">See services {ic('arrow')}</a><a class="btn btn--ghost" href="/">Home</a></div></div>
-<div class="stage" style="min-height:320px">{mascot('cat-wave','GHL Architects mascot waving', eager=True)}</div></div></section>''' + footer())
+<div class="stage" style="min-height:320px">{mascot('cat-wave','GHL Architects mascot waving', eager=True)}</div></div></section>''' + footer(False))
     os.replace(os.path.join(OUT, '404', 'index.html'), os.path.join(OUT, '404.html')); os.rmdir(os.path.join(OUT, '404'))
     urls = ['/', '/services/', '/book/'] + [f'/services/{s["slug"]}/' for s in S]
     with open(os.path.join(OUT, 'robots.txt'), 'w') as f:
