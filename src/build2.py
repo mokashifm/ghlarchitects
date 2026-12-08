@@ -275,6 +275,22 @@ footer a{color:var(--text);text-decoration:none}footer a:hover{color:var(--blue2
 .gdocs a{display:flex;gap:8px;align-items:flex-start;color:var(--navy);font-weight:600;font-size:15px;text-decoration:none}.gdocs a:hover{color:var(--blue2)}
 .gdocs svg{flex:none;width:16px;height:16px;margin-top:3px;color:var(--blue2)}
 .legaltext{max-width:780px}.legaltext h2{font-size:24px;margin:34px 0 10px;color:var(--navy)}.legaltext p{line-height:1.7;margin:0 0 12px}
+/* guides */
+.gcard{display:flex;gap:22px;align-items:center;margin-top:34px;background:var(--navy);color:#fff;border-radius:22px;padding:28px 30px;text-decoration:none;transition:transform .2s}
+.gcard:hover{transform:translateY(-3px)}.gcard .gico{flex:none;width:58px;height:58px;border-radius:16px;background:#FF6100;display:grid;place-items:center}.gcard .gico svg{width:28px;height:28px;color:#fff}
+.gcard small{font-weight:700;color:#FFB629;letter-spacing:.04em;text-transform:uppercase;font-size:12px}.gcard h3{margin:4px 0 4px;color:#fff;font-size:20px}.gcard p{margin:0;opacity:.85;color:#fff}
+.gcard .go{margin-left:auto;flex:none;font-weight:700;display:flex;gap:8px;align-items:center;white-space:nowrap}.gcard .go svg{width:18px;height:18px}
+.glist{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:22px}
+.gitem{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px;text-decoration:none;color:var(--text);box-shadow:0 18px 40px -32px rgba(10,21,81,.5);transition:transform .2s,box-shadow .2s}
+.gitem:hover{transform:translateY(-4px);box-shadow:0 26px 50px -30px rgba(10,21,81,.55)}
+.gitem .tag{align-self:flex-start;font-size:12.5px;font-weight:700;color:var(--blue2);background:#E6F2FF;border-radius:99px;padding:4px 11px}
+.gitem h2{font-size:20px;line-height:1.3;margin:14px 0 8px;color:var(--navy)}.gitem p{margin:0 0 16px;line-height:1.6}.gitem .meta{margin-top:auto;font-size:13.5px;color:var(--mut);font-weight:600}
+.article{max-width:760px}.article h2{font-size:27px;margin:42px 0 12px;color:var(--navy);line-height:1.25}.article h3{font-size:20px;margin:28px 0 8px;color:var(--navy)}
+.article>p,.article li{font-size:17.5px;line-height:1.75}.article ul,.article ol{padding-left:22px;margin:0 0 18px}.article li{margin-bottom:8px}.article ul a{color:var(--blue2);font-weight:600}
+.article .tip{background:#FFF6E5;border-left:4px solid #FFB629;border-radius:0 14px 14px 0;padding:16px 20px;margin:20px 0;line-height:1.7}.article .tip b{color:var(--navy)}
+.article .acta{background:var(--lav);border-radius:20px;padding:26px 28px;margin:34px 0;display:flex;gap:20px;align-items:center;flex-wrap:wrap}.article .acta p{margin:0;flex:1 1 280px;font-weight:600;color:var(--navy);line-height:1.6}
+.byline{display:flex;gap:18px;flex-wrap:wrap;color:var(--mut);font-weight:600;font-size:14.5px;margin-top:14px}
+@media (max-width:700px){.gcard{flex-direction:column;align-items:flex-start}.gcard .go{margin-left:0}.byline{justify-content:center}}
 /* showcase */
 .show-top{display:flex;justify-content:space-between;align-items:end;gap:18px;flex-wrap:wrap;margin-bottom:26px}.show-top .head{margin:0;text-align:left}
 .arrows{display:flex;gap:10px}.arrows button{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--navy);cursor:pointer;display:grid;place-items:center;transition:.2s}.arrows button:hover{background:var(--navy);color:#fff}.arrows svg{width:20px;height:20px}
@@ -319,10 +335,9 @@ def inside_ghl(s):
     g = GHL.get(s['slug'])
     if not g: return ''
     feats = ''.join(f'<div class="gf rv"><h3>{E(a)}</h3><span class="path">{E(b)}</span><p>{E(c)}</p></div>' for a, b, c in g['feat'])
-    docs = ''.join(f'<li><a href="{E(u)}" target="_blank" rel="noopener">{ic("arrow")}{E(t)}</a></li>' for t, u in g['docs'])
     return (f'<section class="cream" id="inside-ghl"><div class="wrap"><div class="head rv"><h2><span class="hand" style="color:var(--blue2)">Inside</span> GoHighLevel: exactly what we set up</h2>'
             f'<p>Every part of {E(s["name"])} is built with HighLevel\'s own features, so you can find and manage it in your account.</p></div>'
-            f'<div class="gfeat">{feats}</div><div class="gdocs rv"><h3>Official HighLevel guides</h3><p>Want to see how it works? These are HighLevel\'s own help articles for the features above.</p><ul>{docs}</ul></div></div></section>')
+            f'<div class="gfeat">{feats}</div>{guide_card(s["slug"])}</div></section>')
 
 def crumbs_ld(s):
     u = f'{DOMAIN}/services/{s["slug"]}/'
@@ -333,6 +348,32 @@ def crumbs_ld(s):
             {"@context":"https://schema.org","@type":"Service","name":s["name"],"serviceType":s["name"],"description":s["short"],"url":u,
              "provider":{"@type":"Organization","name":"GHL Architects","url":DOMAIN},"areaServed":"Worldwide"}]
     return ''.join('<script type="application/ld+json">' + json.dumps(d) + '</script>' for d in data)
+
+from guides import GUIDES, UPDATED as G_UPD, UPDATED_D as G_UPD_D
+G_BY_SERVICE = {g['service']: g for g in GUIDES}
+def guide_card(slug):
+    g = G_BY_SERVICE.get(slug)
+    if not g: return ''
+    return (f'<a class="gcard rv" href="/guides/{g["slug"]}/"><span class="gico">{ic("book")}</span><span><small>Free guide · {g["mins"]} min read</small>'
+            f'<h3>{E(g["title"])}</h3><p>{E(g["short"])}</p></span><span class="go">Read the guide {ic("arrow")}</span></a>')
+def guide_body(g, svc):
+    out = ''
+    for kind, val in g['body']:
+        if kind == 'p': out += f'<p>{E(val)}</p>'
+        elif kind in ('h2', 'h3'): out += f'<{kind}>{E(val)}</{kind}>'
+        elif kind == 'ul': out += '<ul>' + ''.join(f'<li>{E(x)}</li>' for x in val) + '</ul>'
+        elif kind == 'ol': out += '<ol>' + ''.join(f'<li>{E(x)}</li>' for x in val) + '</ol>'
+        elif kind == 'tip': out += f'<div class="tip"><b>Tip:</b> {E(val)}</div>'
+        elif kind == 'cta': out += (f'<div class="acta"><p>Rather have it done for you? Our {E(svc["name"])} service sets this up inside your account and tests it before handover.</p>'
+                                     f'<a class="btn btn--orange" href="/services/{svc["slug"]}/">See the service {ic("arrow")}</a></div>')
+    return out
+def guide_ld(g, url):
+    d = [{"@context":"https://schema.org","@type":"Article","headline":g["title"],"description":g["desc"],"datePublished":G_UPD,"dateModified":G_UPD,
+          "author":{"@type":"Organization","name":"GHL Architects","url":DOMAIN},"publisher":{"@type":"Organization","name":"GHL Architects","logo":{"@type":"ImageObject","url":DOMAIN+"/assets/icon-512.png"}},
+          "mainEntityOfPage":url},
+         {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":DOMAIN+"/"},
+          {"@type":"ListItem","position":2,"name":"Guides","item":DOMAIN+"/guides/"},{"@type":"ListItem","position":3,"name":g["title"],"item":url}]}]
+    return ''.join('<script type="application/ld+json">' + json.dumps(x) + '</script>' for x in d)
 
 JS = r"""<script>{
 const canHover=matchMedia('(hover:hover)').matches;document.querySelectorAll('.shot').forEach(f=>f.addEventListener('click',()=>{if(canHover)return;const on=!f.classList.contains('play');document.querySelectorAll('.shot.play').forEach(x=>x.classList.remove('play'));f.classList.toggle('play',on)}));
@@ -354,7 +395,7 @@ def head(title, desc, path):
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Caveat:wght@700&display=swap" rel="stylesheet">
 <style>{CSS}</style>{'<script type="application/ld+json">' + json.dumps({"@context":"https://schema.org","@type":"Organization","name":"GHL Architects","url":DOMAIN,"logo":DOMAIN+"/assets/icon-512.png","email":EMAIL,"telephone":PHONE,"contactPoint":{"@type":"ContactPoint","telephone":PHONE,"email":EMAIL,"contactType":"customer service"}}) + '</script>' if path=='/' else ''}</head><body>
 <header class="top"><div class="wrap">{LOGO}
-<nav class="nav"><a href="/services/">Services</a><a href="/#demo">What we build</a><a href="/#how">How it works</a><a href="/#faq">FAQ</a>
+<nav class="nav"><a href="/services/">Services</a><a href="/#demo">What we build</a><a href="/#how">How it works</a><a href="/guides/">Guides</a><a href="/#faq">FAQ</a>
 <a class="btn btn--orange" href="{BOOK}"><span>Book a<span class="full"> consultation</span><span class="short"> call</span></span></a></nav></div></header>
 """
 
@@ -374,7 +415,7 @@ def footer(revs=True):
 <p style="margin:20px 0 0"><a class="btn btn--orange" href="{BOOK}">Book a consultation</a></p></div>
 <div><h4>Build &amp; setup</h4><ul>{lst(['build'])}</ul></div>
 <div><h4>AI, agency &amp; SaaS</h4><ul>{lst(['ai','agency'])}</ul></div>
-<div><h4>More services</h4><ul>{lst(['deliver','connect','support'])}</ul></div>
+<div><h4>More services</h4><ul>{lst(['deliver','connect','support'])}</ul><h4 style="margin-top:22px">Free guides</h4><ul><li><a href="/guides/">All GoHighLevel guides</a></li></ul></div>
 </div><div class="legal"><span>© 2026 {BRAND}. All rights reserved. · <a href="/privacy-policy/">Privacy Policy</a> · <a href="/terms/">Terms</a></span><span>GoHighLevel is a trademark of HighLevel, Inc. {BRAND} is an independent service provider.</span></div></div></footer>
 {JS}<script src="https://widgets.leadconnectorhq.com/loader.js" data-resources-url="https://widgets.leadconnectorhq.com/chat-widget/loader.js" data-widget-id="6a33f2be8778a60677396e59"></script></body></html>"""
 
@@ -554,6 +595,25 @@ def build():
 <div class="cta-row" style="justify-content:center;margin-top:18px"><a class="btn btn--orange" href="{BOOK}">Book a follow-up call {ic('arrow')}</a></div><p style="margin-top:22px">Or reach us directly:</p><div class="reach"><a class="btn btn--white" href="mailto:{EMAIL}">{ic('mail')}{EMAIL}</a><a class="btn btn--white" href="tel:{PHONE}">{ic('phone')}{PHONE_D}</a></div></div></div></section>""" + footer()
     write('/welcome/', wl)
 
+    SVC = {x['slug']: x for x in S}
+    items = ''.join(f'<a class="gitem rv" href="/guides/{g["slug"]}/"><span class="tag">{E(SVC[g["service"]]["name"])}</span><h2>{E(g["title"])}</h2><p>{E(g["short"])}</p><span class="meta">{g["mins"]} min read · Updated {G_UPD_D}</span></a>' for g in GUIDES)
+    write('/guides/', head('GoHighLevel Guides & Tutorials – GHL Architects', 'Free GoHighLevel guides from GHL Architects: sub-account setup, workflow fixes, funnels, AI voice agents, Conversation AI, SaaS Mode and hiring a GHL VA.', '/guides/') + f"""
+<section class="hero" style="padding:56px 0 40px"><div class="wrap"><div><span class="eyebrow">{ic('book')}Free guides</span><h1>GoHighLevel guides <span class="grad">from people who build it daily.</span></h1>
+<p class="lead">Step-by-step guides for setting up, fixing and growing your GoHighLevel account. Written from real client builds.</p></div>
+<div class="stage" style="min-height:300px">{mascot('cat-design','GHL Architects mascot reading a guide')}</div></div></section>
+<section class="cream"><div class="wrap"><div class="glist">{items}</div></div></section>{band()}""" + footer())
+    for g in GUIDES:
+        svc = SVC[g['service']]; path = f'/guides/{g["slug"]}/'
+        others = ''.join(f'<li><a href="/guides/{o["slug"]}/">{E(o["title"])}</a></li>' for o in GUIDES if o is not g)
+        write(path, head(g['seo'], g['desc'], path) + guide_ld(g, DOMAIN + path) + f"""
+<section class="hero" style="padding:50px 0 36px"><div class="wrap" style="display:block"><div class="crumbs"><a href="/">Home</a> / <a href="/guides/">Guides</a></div>
+<span class="eyebrow">{ic('book')}Guide · {E(svc['name'])}</span><h1 style="max-width:900px">{E(g['title'])}</h1>
+<div class="byline"><span>By GHL Architects</span><span>Updated {G_UPD_D}</span><span>{g['mins']} min read</span></div></div></section>
+<section style="padding-top:34px"><div class="wrap" style="display:block"><article class="article">{guide_body(g, svc)}
+<h2>Frequently asked questions</h2>{faq_html(g['faqs'])}
+<h2>More GoHighLevel guides</h2><ul>{others}</ul></article></div></section>
+{band(f'Want us to handle {svc["name"]} for you?')}{faq_ld(g['faqs'])}""" + footer())
+
     from legal import PRIVACY, TERMS, UPDATED
     for path, ttl, desc, body in [('/privacy-policy/','Privacy Policy','How GHL Architects collects, uses and protects your information, including SMS messaging.',PRIVACY),
                                   ('/terms/','Terms of Service','Terms for using ghlarchitects.com and buying GoHighLevel services from GHL Architects.',TERMS)]:
@@ -566,7 +626,7 @@ def build():
 <p class="lead">The page you're looking for doesn't exist. Try our services or book a call.</p><div class="cta-row"><a class="btn btn--orange" href="/services/">See services {ic('arrow')}</a><a class="btn btn--ghost" href="/">Home</a></div></div>
 <div class="stage" style="min-height:320px">{mascot('cat-wave','GHL Architects mascot waving', eager=True)}</div></div></section>''' + footer(False))
     os.replace(os.path.join(OUT, '404', 'index.html'), os.path.join(OUT, '404.html')); os.rmdir(os.path.join(OUT, '404'))
-    urls = ['/', '/services/', '/book/', '/privacy-policy/', '/terms/'] + [f'/services/{s["slug"]}/' for s in S]
+    urls = ['/', '/services/', '/book/', '/guides/', '/privacy-policy/', '/terms/'] + [f'/guides/{g["slug"]}/' for g in GUIDES] + [f'/services/{s["slug"]}/' for s in S]
     with open(os.path.join(OUT, 'robots.txt'), 'w') as f:
         f.write('User-agent: *\nAllow: /\n' + (f'Sitemap: {DOMAIN}/sitemap.xml\n' if DOMAIN else ''))
     if DOMAIN:
