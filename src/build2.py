@@ -274,6 +274,7 @@ footer a{color:var(--text);text-decoration:none}footer a:hover{color:var(--blue2
 .gdocs ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px 24px}
 .gdocs a{display:flex;gap:8px;align-items:flex-start;color:var(--navy);font-weight:600;font-size:15px;text-decoration:none}.gdocs a:hover{color:var(--blue2)}
 .gdocs svg{flex:none;width:16px;height:16px;margin-top:3px;color:var(--blue2)}
+.legaltext{max-width:780px}.legaltext h2{font-size:24px;margin:34px 0 10px;color:var(--navy)}.legaltext p{line-height:1.7;margin:0 0 12px}
 /* showcase */
 .show-top{display:flex;justify-content:space-between;align-items:end;gap:18px;flex-wrap:wrap;margin-bottom:26px}.show-top .head{margin:0;text-align:left}
 .arrows{display:flex;gap:10px}.arrows button{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--navy);cursor:pointer;display:grid;place-items:center;transition:.2s}.arrows button:hover{background:var(--navy);color:#fff}.arrows svg{width:20px;height:20px}
@@ -313,6 +314,7 @@ def automations(start='Lead follow-up', title='<span class="hand">Live</span> Au
             f'<div id="automation-canvas" data-start="{start}"></div></div></section><script src="/assets/automation-canvas.js" defer></script>')
 
 from ghl_kb import GHL
+from seo import SEO
 def inside_ghl(s):
     g = GHL.get(s['slug'])
     if not g: return ''
@@ -321,6 +323,16 @@ def inside_ghl(s):
     return (f'<section class="cream" id="inside-ghl"><div class="wrap"><div class="head rv"><h2><span class="hand" style="color:var(--blue2)">Inside</span> GoHighLevel: exactly what we set up</h2>'
             f'<p>Every part of {E(s["name"])} is built with HighLevel\'s own features, so you can find and manage it in your account.</p></div>'
             f'<div class="gfeat">{feats}</div><div class="gdocs rv"><h3>Official HighLevel guides</h3><p>Want to see how it works? These are HighLevel\'s own help articles for the features above.</p><ul>{docs}</ul></div></div></section>')
+
+def crumbs_ld(s):
+    u = f'{DOMAIN}/services/{s["slug"]}/'
+    data = [{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+              {"@type":"ListItem","position":1,"name":"Home","item":DOMAIN+"/"},
+              {"@type":"ListItem","position":2,"name":"Services","item":DOMAIN+"/services/"},
+              {"@type":"ListItem","position":3,"name":s["name"],"item":u}]},
+            {"@context":"https://schema.org","@type":"Service","name":s["name"],"serviceType":s["name"],"description":s["short"],"url":u,
+             "provider":{"@type":"Organization","name":"GHL Architects","url":DOMAIN},"areaServed":"Worldwide"}]
+    return ''.join('<script type="application/ld+json">' + json.dumps(d) + '</script>' for d in data)
 
 JS = r"""<script>{
 const canHover=matchMedia('(hover:hover)').matches;document.querySelectorAll('.shot').forEach(f=>f.addEventListener('click',()=>{if(canHover)return;const on=!f.classList.contains('play');document.querySelectorAll('.shot.play').forEach(x=>x.classList.remove('play'));f.classList.toggle('play',on)}));
@@ -363,7 +375,7 @@ def footer(revs=True):
 <div><h4>Build &amp; setup</h4><ul>{lst(['build'])}</ul></div>
 <div><h4>AI, agency &amp; SaaS</h4><ul>{lst(['ai','agency'])}</ul></div>
 <div><h4>More services</h4><ul>{lst(['deliver','connect','support'])}</ul></div>
-</div><div class="legal"><span>© 2026 {BRAND}. All rights reserved.</span><span>GoHighLevel is a trademark of HighLevel, Inc. {BRAND} is an independent service provider.</span></div></div></footer>
+</div><div class="legal"><span>© 2026 {BRAND}. All rights reserved. · <a href="/privacy-policy/">Privacy Policy</a> · <a href="/terms/">Terms</a></span><span>GoHighLevel is a trademark of HighLevel, Inc. {BRAND} is an independent service provider.</span></div></div></footer>
 {JS}<script src="https://widgets.leadconnectorhq.com/loader.js" data-resources-url="https://widgets.leadconnectorhq.com/chat-widget/loader.js" data-widget-id="6a33f2be8778a60677396e59"></script></body></html>"""
 
 def card(s, rv=True):
@@ -424,12 +436,12 @@ def build():
     tabs = '<div class="tabs" role="toolbar" aria-label="Filter services"><button class="tab" data-cat="all" aria-pressed="true">All services</button>' + ''.join(
         f'<button class="tab" data-cat="{k}" aria-pressed="false">{E(l)}</button>' for k, l, _ in CATS) + '</div>'
     grid = '<div class="grid" id="explore">' + ''.join(card(s) for s in S) + '</div>'
-    home = head(f'{BRAND} | GoHighLevel Experts for Agencies & Businesses',
-                'GoHighLevel setup, workflow automation, funnels, AI voice and chat agents, SaaS mode, A2P registration, migrations and monthly support.', '/') + f"""
+    home = head('GoHighLevel Experts | Automation & CRM Services – GHL Architects',
+                'Hire GoHighLevel experts for CRM setup, workflow automation, funnels, AI agents, SaaS configuration and ongoing support. Book a free consultation.', '/') + f"""
 <section class="hero"><div class="wrap"><div>
 <span class="eyebrow">{ic('spark')}GoHighLevel experts</span>
-<h1>Every GoHighLevel service, <span class="grad">built right.</span></h1>
-<p class="lead">Setup, funnels, automation, AI agents, SaaS mode and monthly support. One team that builds, tests and runs your whole GoHighLevel system.</p>
+<h1>Hire GoHighLevel experts for <span class="grad">CRM setup, automation &amp; growth.</span></h1>
+<p class="lead">GHL Architects helps agencies and businesses build, automate and manage their GoHighLevel systems. From CRM setup and workflows to funnels, AI agents, SaaS configuration and ongoing support, we handle the technical work so you can focus on growth.</p>
 <div class="cta-row"><a class="btn btn--orange" href="{BOOK}">Book a consultation <span class="free">— it's free</span> {ic('arrow')}</a><a class="btn btn--ghost" href="#explore-services">Explore {len(S)} services</a></div>
 <span class="note hand">{SQUIGGLE}free call, clear quote</span>
 <ul class="ticks"><li>{ic('check')}Work inside your own account</li><li>{ic('check')}Scope agreed before we start</li><li>{ic('check')}Tested before handover</li></ul>
@@ -484,10 +496,10 @@ def build():
                             ("What do you need from me?", "Access to your GoHighLevel account (or a user login), your branding and a quick call about how your business works.")]
         palette = ['#1E7BFF', '#E5329E', '#7B2FF2', '#F59E0B', '#22B455', '#FF6100', '#0A1551', '#FF3D6E']
         incl = ''.join(f'<div class="inc rv"><span class="ci" style="background:{palette[i % 8]}">{ic("check")}</span>{E(x)}</div>' for i, x in enumerate(s['includes']))
-        page = head(f'{s["name"]} | {BRAND}', s['short'], f'/services/{s["slug"]}/') + f"""
+        page = head(*(SEO[s['slug']][:2] if s['slug'] in SEO else (f'{s["name"]} | {BRAND}', s['short'])), f'/services/{s["slug"]}/') + crumbs_ld(s) + f"""
 <section class="hero shero"><div class="wrap"><div>
 <div class="crumbs"><a href="/">Home</a> / <a href="/services/">Services</a> / {E(s['name'])}</div>
-<span class="eyebrow">{ic(s['icon'])}{E(catname)}</span><h1>{E(s['h1'])}</h1><p class="lead">{E(s['intro'])}</p>
+<span class="eyebrow">{ic(s['icon'])}{E(catname)}</span><h1>{E(SEO[s['slug']][2] if s['slug'] in SEO else s['h1'])}</h1><p class="lead">{E(s['intro'])}</p>
 <div class="cta-row"><a class="btn btn--orange" href="{BOOK}">Book a consultation <span class="free">— it's free</span> {ic('arrow')}</a><a class="btn btn--ghost" href="#included">What's included</a></div></div>
 <div class="stage">{mascot(CAT_BY_SLUG.get(s['slug'], 'cat-va'), 'GHL Architects mascot: ' + s['name'], eager=True)}
 {chip('c1', 'check', col, s['includes'][0], 'Included')}{chip('c4', 'check', '#22B455', s['includes'][1], 'Included')}</div></div></section>
@@ -506,7 +518,7 @@ def build():
 {band(f'Ready to start your {s["name"]} project?')}{faq_ld(faqs)}""" + footer()
         write(f'/services/{s["slug"]}/', page)
 
-    book = head(f'Book a Consultation | {BRAND}', 'Book a free GoHighLevel consultation.', '/book/') + f"""
+    book = head(f'Book a Consultation | {BRAND}', 'Book a free GoHighLevel consultation with GHL Architects. Pick a time, talk through your setup and goals, and get a clear plan and quote.', '/book/') + f"""
 <section class="hero" style="padding:56px 0 40px"><div class="wrap"><div><span class="eyebrow">{ic('calendar')}Free consultation</span><h1>Book a call with a <span class="grad">GoHighLevel expert.</span></h1>
 <p class="lead">Pick a time. We'll go through your setup and goals, and you'll get a clear plan and quote afterwards.</p>
 <ul class="ticks"><li>{ic('check')}Free, no obligation</li><li>{ic('check')}Clear quote after the call</li></ul></div>
@@ -541,12 +553,20 @@ def build():
 <section><div class="wrap"><div class="head rv"><span class="eyebrow">{ic('chat')}Questions?</span><h2 style="margin-top:10px">Need to talk before we start?</h2><p>Book a quick follow-up call any time.</p>
 <div class="cta-row" style="justify-content:center;margin-top:18px"><a class="btn btn--orange" href="{BOOK}">Book a follow-up call {ic('arrow')}</a></div><p style="margin-top:22px">Or reach us directly:</p><div class="reach"><a class="btn btn--white" href="mailto:{EMAIL}">{ic('mail')}{EMAIL}</a><a class="btn btn--white" href="tel:{PHONE}">{ic('phone')}{PHONE_D}</a></div></div></div></section>""" + footer()
     write('/welcome/', wl)
+
+    from legal import PRIVACY, TERMS, UPDATED
+    for path, ttl, desc, body in [('/privacy-policy/','Privacy Policy','How GHL Architects collects, uses and protects your information, including SMS messaging.',PRIVACY),
+                                  ('/terms/','Terms of Service','Terms for using ghlarchitects.com and buying GoHighLevel services from GHL Architects.',TERMS)]:
+        sec = ''.join(f'<h2>{E(h)}</h2>' + ''.join(f'<p>{E(x)}</p>' for x in ps) for h, ps in body)
+        write(path, head(f'{ttl} | {BRAND}', desc, path) + f"""
+<section class="hero" style="padding:56px 0 36px"><div class="wrap" style="display:block"><span class="eyebrow">{ic('check')}Legal</span><h1>{ttl}</h1><p class="lead">Last updated: {UPDATED}</p></div></section>
+<section style="padding-top:30px"><div class="wrap" style="display:block"><div class="legaltext">{sec}</div></div></section>""" + footer(False))
     # 404, robots, sitemap
-    write('/404/', head(f'Page not found | {BRAND}', 'Page not found.', '/404/') + f'''<section class="hero"><div class="wrap"><div><span class="eyebrow">404</span><h1>This page took a <span class="grad">coffee break.</span></h1>
+    write('/404/', head(f'Page not found | {BRAND}', 'Page not found.', '/404/').replace('<meta charset="utf-8">', '<meta charset="utf-8"><meta name="robots" content="noindex">', 1) + f'''<section class="hero"><div class="wrap"><div><span class="eyebrow">404</span><h1>This page took a <span class="grad">coffee break.</span></h1>
 <p class="lead">The page you're looking for doesn't exist. Try our services or book a call.</p><div class="cta-row"><a class="btn btn--orange" href="/services/">See services {ic('arrow')}</a><a class="btn btn--ghost" href="/">Home</a></div></div>
 <div class="stage" style="min-height:320px">{mascot('cat-wave','GHL Architects mascot waving', eager=True)}</div></div></section>''' + footer(False))
     os.replace(os.path.join(OUT, '404', 'index.html'), os.path.join(OUT, '404.html')); os.rmdir(os.path.join(OUT, '404'))
-    urls = ['/', '/services/', '/book/'] + [f'/services/{s["slug"]}/' for s in S]
+    urls = ['/', '/services/', '/book/', '/privacy-policy/', '/terms/'] + [f'/services/{s["slug"]}/' for s in S]
     with open(os.path.join(OUT, 'robots.txt'), 'w') as f:
         f.write('User-agent: *\nAllow: /\n' + (f'Sitemap: {DOMAIN}/sitemap.xml\n' if DOMAIN else ''))
     if DOMAIN:

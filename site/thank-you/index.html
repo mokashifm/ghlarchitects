@@ -259,6 +259,7 @@ footer a{color:var(--text);text-decoration:none}footer a:hover{color:var(--blue2
 .gdocs ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px 24px}
 .gdocs a{display:flex;gap:8px;align-items:flex-start;color:var(--navy);font-weight:600;font-size:15px;text-decoration:none}.gdocs a:hover{color:var(--blue2)}
 .gdocs svg{flex:none;width:16px;height:16px;margin-top:3px;color:var(--blue2)}
+.legaltext{max-width:780px}.legaltext h2{font-size:24px;margin:34px 0 10px;color:var(--navy)}.legaltext p{line-height:1.7;margin:0 0 12px}
 /* showcase */
 .show-top{display:flex;justify-content:space-between;align-items:end;gap:18px;flex-wrap:wrap;margin-bottom:26px}.show-top .head{margin:0;text-align:left}
 .arrows{display:flex;gap:10px}.arrows button{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--navy);cursor:pointer;display:grid;place-items:center;transition:.2s}.arrows button:hover{background:var(--navy);color:#fff}.arrows svg{width:20px;height:20px}
@@ -294,7 +295,7 @@ footer a{color:var(--text);text-decoration:none}footer a:hover{color:var(--blue2
 <div><h4>Build &amp; setup</h4><ul><li><a href="/services/gohighlevel-sub-account-setup/">GoHighLevel Sub-Account Setup</a></li><li><a href="/services/workflow-automation/">Workflow Automation</a></li><li><a href="/services/funnels-landing-pages/">Funnels &amp; Landing Pages</a></li></ul></div>
 <div><h4>AI, agency &amp; SaaS</h4><ul><li><a href="/services/ai-voice-agents/">AI Voice Agents</a></li><li><a href="/services/conversation-ai-chatbots/">Conversation AI &amp; Chatbots</a></li><li><a href="/services/saas-mode-setup/">SaaS Mode Setup</a></li></ul></div>
 <div><h4>More services</h4><ul><li><a href="/services/dedicated-ghl-va/">Dedicated GHL VA</a></li></ul></div>
-</div><div class="legal"><span>© 2026 GHL Architects. All rights reserved.</span><span>GoHighLevel is a trademark of HighLevel, Inc. GHL Architects is an independent service provider.</span></div></div></footer>
+</div><div class="legal"><span>© 2026 GHL Architects. All rights reserved. · <a href="/privacy-policy/">Privacy Policy</a> · <a href="/terms/">Terms</a></span><span>GoHighLevel is a trademark of HighLevel, Inc. GHL Architects is an independent service provider.</span></div></div></footer>
 <script>{
 const canHover=matchMedia('(hover:hover)').matches;document.querySelectorAll('.shot').forEach(f=>f.addEventListener('click',()=>{if(canHover)return;const on=!f.classList.contains('play');document.querySelectorAll('.shot.play').forEach(x=>x.classList.remove('play'));f.classList.toggle('play',on)}));
 document.querySelectorAll('.reel-wrap').forEach(w=>{const r=w.querySelector('.reel');w.querySelectorAll('.arrows button').forEach(b=>b.addEventListener('click',()=>r.scrollBy({left:(b.classList.contains('prev')?-1:1)*(r.querySelector('.shot').offsetWidth+22),behavior:'smooth'})))});
