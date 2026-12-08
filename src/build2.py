@@ -344,7 +344,7 @@ def footer(revs=True):
 <div><h4>AI, agency &amp; SaaS</h4><ul>{lst(['ai','agency'])}</ul></div>
 <div><h4>More services</h4><ul>{lst(['deliver','connect','support'])}</ul></div>
 </div><div class="legal"><span>© 2026 {BRAND}. All rights reserved.</span><span>GoHighLevel is a trademark of HighLevel, Inc. {BRAND} is an independent service provider.</span></div></div></footer>
-{JS}</body></html>"""
+{JS}<script src="https://widgets.leadconnectorhq.com/loader.js" data-resources-url="https://widgets.leadconnectorhq.com/chat-widget/loader.js" data-widget-id="6a33f2be8778a60677396e59"></script></body></html>"""
 
 def card(s, rv=True):
     bg, fg = TINT[s['cat']]
