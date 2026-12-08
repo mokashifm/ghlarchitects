@@ -298,6 +298,10 @@ def showcase(title='<span class="hand">Showcase</span> Funnels we\'ve built', su
             f'<div class="arrows"><button class="prev" aria-label="Previous">{ic("arrow")}</button><button class="next" aria-label="Next">{ic("arrow")}</button></div></div>'
             f'<div class="reel">{items}</div></div></section>')
 
+def automations(start='Lead follow-up', title='<span class="hand">Live</span> Automations we build', sub='Pick one and watch it run, step by step.', cls='lav'):
+    return (f'<section class="{cls}" id="automations"><div class="wrap"><div class="head rv"><h2>{title}</h2><p>{sub}</p></div>'
+            f'<div id="automation-canvas" data-start="{start}"></div></div></section><script src="/assets/automation-canvas.js" defer></script>')
+
 JS = r"""<script>{
 const canHover=matchMedia('(hover:hover)').matches;document.querySelectorAll('.shot').forEach(f=>f.addEventListener('click',()=>{if(canHover)return;const on=!f.classList.contains('play');document.querySelectorAll('.shot.play').forEach(x=>x.classList.remove('play'));f.classList.toggle('play',on)}));
 document.querySelectorAll('.reel-wrap').forEach(w=>{const r=w.querySelector('.reel');w.querySelectorAll('.arrows button').forEach(b=>b.addEventListener('click',()=>r.scrollBy({left:(b.classList.contains('prev')?-1:1)*(r.querySelector('.shot').offsetWidth+22),behavior:'smooth'})))});
@@ -416,6 +420,7 @@ def build():
 {marquee()}
 <section class="dark" id="demo"><div class="wrap"><div class="head rv"><h2><span class="hand">Demo</span> What we build for you</h2><p>Real GoHighLevel systems, working day and night.</p></div>{demo_cards()}</div></section>
 {showcase()}
+{automations()}
 <section><div class="wrap"><div class="rows">
 <div class="row rv"><div class="art" style="--bgc:#FFE1C9">{mascot('cat-ai','GHL Architects mascot with a headset, ready to answer calls')}{chip('c2','phone','#E5329E','Call answered by AI','Booked for Thursday')}</div>
 <div><span class="eyebrow">{ic('spark')}AI agents</span><h2 style="margin-top:10px">Never miss a lead.<br>Day or night.</h2><p>Voice and chat AI that answers calls, replies to messages and books appointments straight into your calendar.</p>
@@ -473,6 +478,7 @@ def build():
 <section class="lav"><div class="wrap split">
 <div class="fitbox rv"><h2>Is this right for you?</h2><ul>{''.join(f'<li>{ic("check")}{E(x)}</li>' for x in s['who'])}</ul><a class="btn btn--white" href="{BOOK}">Talk to us about your setup {ic('arrow')}</a></div>
 <div class="rv"><span class="eyebrow">{ic('rocket')}How it works</span><div class="mini" style="margin-top:14px">{''.join(f'<div class="st"><div><h3>{E(a)}</h3><p>{E(b)}</p></div></div>' for a, b in STEPS)}</div></div></div></section>
+{automations({'workflow-automation':'Lead follow-up','ai-voice-agents':'AI voice agent','conversation-ai-chatbots':'AI chatbot'}[s['slug']], cls='') if s['slug'] in ('workflow-automation','ai-voice-agents','conversation-ai-chatbots') else ''}
 {showcase('<span class="hand">Our work</span> Funnels and pages we\'ve built', 'Hover or tap a page to scroll through it.', '') if s['slug']=='funnels-landing-pages' else ''}
 <section><div class="wrap"><div class="head rv"><span class="eyebrow">{ic('chat')}FAQ</span><h2 style="margin-top:10px">{E(s['name'])} questions</h2></div>{faq_html(faqs)}</div></section>
 <section class="cream"><div class="wrap"><div class="head rv"><h2><span class="hand" style="color:var(--purple)">Often</span> paired with</h2></div><div class="grid">{''.join(card(r) for r in related)}</div></div></section>
