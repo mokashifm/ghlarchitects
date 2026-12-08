@@ -237,11 +237,44 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
 footer a{color:var(--text);text-decoration:none}footer a:hover{color:var(--blue2)}
 .legal{margin-top:44px;padding-top:20px;border-top:1px solid var(--line);font-size:13.5px;color:var(--mut);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .bookbox{max-width:780px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:20px;padding:32px;min-height:420px;display:grid;place-items:center;text-align:center;box-shadow:0 24px 50px -30px rgba(10,21,81,.4)}
+.bookbox.cal{display:block;padding:12px;max-width:980px;min-height:640px}.bookbox.cal iframe{display:block;width:100%;min-height:620px}
+/* showcase */
+.show-top{display:flex;justify-content:space-between;align-items:end;gap:18px;flex-wrap:wrap;margin-bottom:26px}.show-top .head{margin:0;text-align:left}
+.arrows{display:flex;gap:10px}.arrows button{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--navy);cursor:pointer;display:grid;place-items:center;transition:.2s}.arrows button:hover{background:var(--navy);color:#fff}.arrows svg{width:20px;height:20px}
+.arrows .prev svg{transform:rotate(180deg)}
+.reel{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 4px 26px;scrollbar-width:none}.reel::-webkit-scrollbar{display:none}
+.shot{flex:0 0 340px;scroll-snap-align:start;margin:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.shot .bar{display:flex;align-items:center;gap:6px;padding:10px 14px;background:#fff;border:1px solid var(--line);border-bottom:0;border-radius:16px 16px 0 0}
+.shot .bar i{width:9px;height:9px;border-radius:50%;background:#FF5F57}.shot .bar i:nth-child(2){background:#FEBC2E}.shot .bar i:nth-child(3){background:#28C840}
+.shot .bar b{margin-left:auto;font-size:11.5px;font-weight:700;color:var(--blue2);background:var(--lav);padding:3px 9px;border-radius:99px}
+.shot .view{position:relative;height:440px;overflow:hidden;border:1px solid var(--line);border-radius:0 0 16px 16px;background:#f4f5fb;box-shadow:0 24px 44px -28px rgba(10,21,81,.45)}
+.shot .view img{display:block;width:100%;height:auto;transform:translateY(0);transition:transform 1.2s cubic-bezier(.4,0,.2,1)}
+.shot:hover .view img,.shot.play .view img{transform:translateY(calc(-100% + 440px));transition-duration:var(--d,8s);transition-timing-function:linear}
+.shot .hint{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);background:rgba(10,21,81,.82);color:#fff;font-size:12.5px;font-weight:600;padding:7px 13px;border-radius:99px;transition:opacity .3s;pointer-events:none;white-space:nowrap}
+.shot:hover .hint,.shot.play .hint{opacity:0}
+.shot figcaption{margin-top:14px;font-weight:700;color:var(--navy);font-size:16.5px}
+@media (max-width:640px){.shot{flex-basis:82%}.shot .view{height:400px}.shot:hover .view img,.shot.play .view img{transform:translateY(calc(-100% + 400px))}}
+@media (prefers-reduced-motion:reduce){.shot .view img{transition:none!important}}
 """
 
 SOLID = {'build': '#1E7BFF', 'ai': '#E5329E', 'agency': '#7B2FF2', 'deliver': '#F59E0B', 'connect': '#22B455', 'support': '#FF6100'}
 
+from work import WORK
+def showcase(title='<span class="hand">Showcase</span> Funnels we\'ve built', sub='Hover or tap a page to scroll through it.', cls='cream'):
+    items = ''
+    for i, (slug, t, tag, w, h) in enumerate(WORK):
+        dist = h * 340 / w - 440
+        d = max(5, round(dist / 260, 1))
+        items += (f'<figure class="shot" style="--d:{d}s"><div class="bar"><i></i><i></i><i></i><b>{E(tag)}</b></div>'
+                  f'<div class="view"><img src="/assets/work/{slug}.webp" alt="{E(t)} built by GHL Architects" width="{w}" height="{h}" loading="lazy" decoding="async">'
+                  f'<span class="hint">Hover or tap to scroll</span></div><figcaption>{E(t)}</figcaption></figure>')
+    return (f'<section class="{cls}" id="showcase"><div class="wrap reel-wrap"><div class="show-top"><div class="head rv"><h2>{title}</h2><p>{sub}</p></div>'
+            f'<div class="arrows"><button class="prev" aria-label="Previous">{ic("arrow")}</button><button class="next" aria-label="Next">{ic("arrow")}</button></div></div>'
+            f'<div class="reel">{items}</div></div></section>')
+
 JS = r"""<script>{
+const canHover=matchMedia('(hover:hover)').matches;document.querySelectorAll('.shot').forEach(f=>f.addEventListener('click',()=>{if(canHover)return;const on=!f.classList.contains('play');document.querySelectorAll('.shot.play').forEach(x=>x.classList.remove('play'));f.classList.toggle('play',on)}));
+document.querySelectorAll('.reel-wrap').forEach(w=>{const r=w.querySelector('.reel');w.querySelectorAll('.arrows button').forEach(b=>b.addEventListener('click',()=>r.scrollBy({left:(b.classList.contains('prev')?-1:1)*(r.querySelector('.shot').offsetWidth+22),behavior:'smooth'})))});
 const h=document.querySelector('.top');const onS=()=>h.classList.toggle('scrolled',scrollY>8);addEventListener('scroll',onS,{passive:true});onS();
 const io=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}},{rootMargin:'0px 0px -8% 0px'});
 document.querySelectorAll('.rv').forEach((el,i)=>{const sib=el.parentElement?[...el.parentElement.children].indexOf(el):0;el.style.transitionDelay=Math.min(sib,6)*70+'ms';io.observe(el)});
@@ -347,6 +380,7 @@ def build():
 </div></div></section>
 {marquee()}
 <section class="dark" id="demo"><div class="wrap"><div class="head rv"><h2><span class="hand">Demo</span> What we build for you</h2><p>Real GoHighLevel systems, working day and night.</p></div>{demo_cards()}</div></section>
+{showcase()}
 <section><div class="wrap"><div class="rows">
 <div class="row rv"><div class="art" style="--bgc:#FFE1C9">{mascot('cat-ai','GHL Architects mascot with a headset, ready to answer calls')}{chip('c2','phone','#E5329E','Call answered by AI','Booked for Thursday')}</div>
 <div><span class="eyebrow">{ic('spark')}AI agents</span><h2 style="margin-top:10px">Never miss a lead.<br>Day or night.</h2><p>Voice and chat AI that answers calls, replies to messages and books appointments straight into your calendar.</p>
@@ -404,6 +438,7 @@ def build():
 <section class="lav"><div class="wrap split">
 <div class="fitbox rv"><h2>Is this right for you?</h2><ul>{''.join(f'<li>{ic("check")}{E(x)}</li>' for x in s['who'])}</ul><a class="btn btn--white" href="{BOOK}">Talk to us about your setup {ic('arrow')}</a></div>
 <div class="rv"><span class="eyebrow">{ic('rocket')}How it works</span><div class="mini" style="margin-top:14px">{''.join(f'<div class="st"><div><h3>{E(a)}</h3><p>{E(b)}</p></div></div>' for a, b in STEPS)}</div></div></div></section>
+{showcase('<span class="hand">Our work</span> Funnels and pages we\'ve built', 'Hover or tap a page to scroll through it.', '') if s['slug']=='funnels-landing-pages' else ''}
 <section><div class="wrap"><div class="head rv"><span class="eyebrow">{ic('chat')}FAQ</span><h2 style="margin-top:10px">{E(s['name'])} questions</h2></div>{faq_html(faqs)}</div></section>
 <section class="cream"><div class="wrap"><div class="head rv"><h2><span class="hand" style="color:var(--purple)">Often</span> paired with</h2></div><div class="grid">{''.join(card(r) for r in related)}</div></div></section>
 {band(f'Ready to start your {s["name"]} project?')}{faq_ld(faqs)}""" + footer()
@@ -414,8 +449,7 @@ def build():
 <p class="lead">Pick a time. We'll go through your setup and goals, and you'll get a clear plan and quote afterwards.</p>
 <ul class="ticks"><li>{ic('check')}Free, no obligation</li><li>{ic('check')}Clear quote after the call</li></ul></div>
 <div class="stage" style="min-height:340px">{mascot('cat-mail','GHL Architects mascot holding an envelope', eager=True)}</div></div></section>
-<section style="padding-top:40px"><div class="wrap"><div class="bookbox"><!-- CALENDAR EMBED: paste your GoHighLevel booking widget code here -->
-<p>Your booking calendar goes here.</p></div></div></section>""" + footer()
+<section style="padding-top:40px"><div class="wrap"><div class="bookbox cal"><iframe src="https://api.leadconnectorhq.com/widget/booking/dY2MqnK6WPt2HxQ3VLuW" title="Book a consultation with GHL Architects" allow="payment" style="width:100%;border:none;overflow:hidden" scrolling="no" id="dY2MqnK6WPt2HxQ3VLuW_1796728788111"></iframe><script src="https://link.msgsndr.com/js/form_embed.js" type="text/javascript"></script></div></div></section>""" + footer()
     write('/book/', book)
     # 404, robots, sitemap
     write('/404/', head(f'Page not found | {BRAND}', 'Page not found.', '/404/') + f'''<section class="hero"><div class="wrap"><div><span class="eyebrow">404</span><h1>This page took a <span class="grad">coffee break.</span></h1>
