@@ -6,7 +6,7 @@ S = [x for x in ALL_S if x['slug'] in LIVE]
 CATS = [c for c in ALL_CATS if any(x['cat'] == c[0] for x in S)]
 from build import I, ic, TINT, CAT_BY_SLUG, STEPS, HOME_FAQ, faq_ld, E, BOOK, BRAND, OUT, write
 
-DOMAIN = ''  # e.g. 'https://ghlarchitects.com' once the domain is set
+DOMAIN = 'https://ghlarchitects.com'
 I['dollar'] = '<path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>'
 I['mic'] = '<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M19 10v1a7 7 0 0 1-14 0v-1M12 18v4"/>'
 I['bolt'] = '<path d="M13 2 3 14h9l-1 8 10-12h-9z"/>'
@@ -252,7 +252,7 @@ def head(title, desc, path):
     return f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{E(title)}</title><meta name="description" content="{E(desc)}">
-<link rel="canonical" href="{path}"><link rel="icon" href="/assets/favicon.png"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="canonical" href="{DOMAIN}{path}"><meta property="og:url" content="{DOMAIN}{path}"><meta property="og:type" content="website"><meta property="og:site_name" content="GHL Architects"><meta property="og:image" content="{DOMAIN}/assets/icon-512.png"><link rel="icon" href="/assets/favicon.png"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}">
 <script>document.documentElement.classList.add('js')</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
