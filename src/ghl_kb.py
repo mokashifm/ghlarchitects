@@ -1,0 +1,141 @@
+# GoHighLevel-specific setup details per service, researched from help.gohighlevel.com (Dec 2026).
+# feat: (feature, where in HighLevel, what we do)   docs: (title, official HighLevel help article)
+H = 'https://help.gohighlevel.com/support/solutions/articles/'
+
+GHL = {
+'gohighlevel-sub-account-setup': {
+ 'feat': [
+  ('Business Profile', 'Settings → Business Profile', 'Logo, friendly and legal business name, business email and phone, website, niche, currency and branded domain, so custom fields and trigger links carry the right details.'),
+  ('Dedicated email domain', 'Settings → Email Services → Dedicated Domain and IP', 'We add a sending subdomain, set up the DNS records, verify them and set the From name and From email for better inbox placement.'),
+  ('Phone number and A2P 10DLC', 'Settings → Phone System → Trust Center', 'We add your number and complete A2P Brand and Campaign registration, which US carriers require for business texting on local numbers.'),
+  ('Domains for sites and funnels', 'Settings → Domains & URL Redirects', 'We connect your root domain or subdomain and link it to the right funnel or website, with default and 404 pages set.'),
+  ('Calendars and pipelines', 'Calendars · Opportunities → Pipelines', 'Booking calendars with team availability, plus a sales pipeline with your stages. HighLevel adds Won and Lost stages for you.'),
+  ('Snapshots', 'Sub-Accounts → Actions → Load Snapshot', 'We load your snapshot, pick only the assets you need and check every conflict before anything is replaced.'),
+  ('Users and permissions', 'Settings → My Staff → Roles & Permissions', 'Admin or User roles, module permissions and “Only Assigned Data” so each team member sees what they should.'),
+ ],
+ 'docs': [
+  ('Business Profile settings', H+'48000982605-business-profile-settings'),
+  ('Getting started: email, phone and SMS', H+'155000005058-getting-started-setup-email-phone-and-sms'),
+  ('A2P Brand registration for 10DLC', H+'155000008140-registering-your-a2p-brand'),
+  ('Connect a root domain or subdomain', H+'48001153720-how-to-set-up-root-domain-subdomain-for-funnels-websites'),
+  ('Set up pipelines and opportunities', H+'155000005062-getting-started-setup-pipelines-and-opportunities'),
+  ('Load a snapshot into an existing sub-account', H+'48000982582-load-snapshots-into-existing-sub-account'),
+  ('Sub-account user roles and permissions', H+'155000002544-sub-account-user-roles-permissions-and-assigned-data'),
+  ('Sub-account LaunchPad', H+'155000005436-subaccount-launchpad'),
+ ]},
+'workflow-automation': {
+ 'feat': [
+  ('Triggers', 'Automation → Workflows → Add Trigger', 'Form Submitted, Customer Replied, Appointment Status, Opportunity Status Changed, Order Submitted, Inbound Webhook, Scheduler and more.'),
+  ('If/Else branches', 'Workflow action: If/Else', 'Route each contact by tags, appointment data, email opens or custom fields, including Dynamic Custom Values from earlier steps.'),
+  ('Goal Events', 'Workflow action: Goal Event', 'When a contact clicks, pays, books or replies, they jump straight to the right step instead of getting messages that no longer apply.'),
+  ('Split testing', 'Workflow action: Split', 'Send contacts down up to 5 paths by percentage to test messages, and compare entries and goal conversions in the stats.'),
+  ('Opportunity automation', 'Opportunity triggers and actions', 'Create and move opportunities automatically, so your pipeline stays accurate without manual updates.'),
+  ('Handoffs between workflows', 'Add to Workflow · Go To', 'Move contacts from one workflow to the next and keep the trigger data, so follow-up, reminders and onboarding stay connected.'),
+ ],
+ 'docs': [
+  ('Getting started with workflows', H+'155000002288-getting-started-with-workflows'),
+  ('Full list of workflow triggers', H+'155000002292-a-list-of-workflow-triggers'),
+  ('Full list of workflow actions', H+'155000002294-what-are-workflow-actions-complete-list-'),
+  ('If/Else workflow action', H+'155000002471-workflow-action-if-else'),
+  ('Goal Event workflow action', H+'155000003328-workflow-action-goal-event'),
+  ('Split workflow action', H+'155000003304-workflow-action-split'),
+  ('Automating opportunities', H+'155000002048-automating-opportunities'),
+  ('Add to Workflow action', H+'155000002554-action-add-to-workflow-workflow-action-add-to-workflow'),
+ ]},
+'funnels-landing-pages': {
+ 'feat': [
+  ('Funnel builder', 'Sites → Funnels', 'Opt-in, booking, sales and checkout steps built in order around one visitor journey, with forms and surveys added inside the builder.'),
+  ('Order forms', 'One-step or two-step order element', 'Products and prices attached, with order bumps, coupon codes and cart mode where they help the offer.'),
+  ('One-click upsells', 'Order Upsell in V2 forms', 'Post-purchase offers that reuse the buyer’s payment details. We keep upsell steps on the same domain so checkout stays reliable.'),
+  ('Payments', 'Stripe, Authorize.net, NMI, PayPal, Square', 'One-time and recurring products sold through the payment provider you already use.'),
+  ('Custom domain', 'Settings → Domains & URL Redirects', 'Your funnel on your own domain. Cloudflare proxy is turned off on these records, because HighLevel doesn’t support it.'),
+  ('Split testing', 'Funnel step → Split test', 'Control vs. variation pages with traffic split and per-page stats. Available on every HighLevel plan.'),
+  ('Post-purchase automation', 'Order Submitted trigger', 'Confirmation, access and fulfilment run automatically, including for bumps and upsells.'),
+ ],
+ 'docs': [
+  ('How to launch a HighLevel funnel', H+'155000005057-how-top-launch-a-highlevel-funnel'),
+  ('Add a one-step order form', H+'155000007238-how-to-add-a-one%E2%80%91step-order-form-to-a-funnel'),
+  ('Order Upsell in forms', H+'155000006914-how-to-use-order-upsell-in-forms'),
+  ('Selling products on order forms', H+'155000000559-selling-products-on-order-forms-with-available-payment-providers'),
+  ('Split testing in funnels', H+'48001230918-split-testing-in-funnels'),
+  ('Connect a domain to funnels and websites', H+'48001153720-how-to-set-up-root-domain-subdomain-for-funnels-websites'),
+  ('Order Submitted workflow trigger', H+'155000003535-workflow-trigger-order-submitted'),
+  ('Set up products and start selling', H+'155000005071-getting-started-create-sell-products'),
+ ]},
+'ai-voice-agents': {
+ 'feat': [
+  ('Agent builder', 'AI Agents → Voice AI', 'Built from a template, the custom agent builder or the flow builder, with a welcome message for inbound and outbound calls.'),
+  ('Knowledge Base', 'AI Agents → Knowledge Base', 'Your services, prices, FAQs and policies from your website, FAQs and files, so the agent answers with your real information.'),
+  ('Appointment booking', 'Voice AI action: Appointment Booking', 'The agent offers open times and books during the call, on one calendar or across several.'),
+  ('Transfers', 'Call Transfer · Agent Transfer', 'Urgent callers go to a person, and callers can move between specialised AI agents (sales, support, booking) without starting over.'),
+  ('After-call actions', 'Send SMS · Update field · Trigger workflow', 'Texts, contact updates, tags and workflows run from the call, so nothing is lost.'),
+  ('Deployment', 'Deploy → Answer calls directly or Use as backup', 'Answer every call, or only when your team misses it, on the numbers and hours you choose.'),
+  ('Outbound calls', 'Workflow action: Voice AI Outbound Call', 'AI calls for lead follow-up, reminders and reactivation, placed from your workflows.'),
+ ],
+ 'docs': [
+  ('Create, test and deploy a Voice AI agent', H+'155000004107-how-to-create-voice-ai-agents'),
+  ('Voice AI agents overview', H+'155000003911-overview-of-voice-ai-agents'),
+  ('Appointment booking in Voice AI', H+'155000005293-appointment-booking-in-voice-ai'),
+  ('Inbound call routing explained', H+'155000007498-inbound-calls-ivr-ai-routing-call-flow-explained'),
+  ('Voice AI outbound calling', H+'155000006598-voice-ai-outbound-calling'),
+  ('Voice AI agent transfer', H+'155000007796-voice-ai-agent-transfer'),
+  ('Testing Voice AI agents', H+'155000004108-testing-voice-ai-agents'),
+  ('Knowledge Base for Voice AI', H+'155000005266-knowledge-base-integration-for-voice-ai-agents'),
+ ]},
+'conversation-ai-chatbots': {
+ 'feat': [
+  ('Bot setup', 'AI Agents → Conversation AI → Create Bot', 'Guided setup for Q&A and booking bots, or a prompt-based or flow-builder bot for more complex conversations.'),
+  ('Channels', 'SMS · Facebook · Instagram · WhatsApp · Live Chat', 'One bot answers on the channels your leads already use.'),
+  ('Auto-Pilot or Suggestive mode', 'Bot settings', 'Auto-Pilot replies on its own. Suggestive mode drafts replies and actions for your team to approve with “Send & run”.'),
+  ('Bot goals', 'Bot Goals tab', 'Collect contact details, ask qualifying questions, book appointments, trigger workflows and notify your team.'),
+  ('Knowledge Base', 'AI Agents → Knowledge Base', 'Answers come from your approved business information, not guesses.'),
+  ('Outbound campaigns', 'Deploy → Outbound', 'The AI starts SMS conversations with selected contacts and books the ones who reply.'),
+ ],
+ 'docs': [
+  ('Create and set up a Conversation AI bot', H+'155000004401-setting-up-conversation-ai'),
+  ('Guided form setup for Conversation AI', H+'155000005382-guided-form-based-setup-for-conversation-ai'),
+  ('Appointment booking in Conversation AI', H+'155000000210-appointment-booking-in-conversation-ai'),
+  ('Configure bot goals', H+'155000004095-how-to-configure-bot-goals-in-conversation-ai'),
+  ('Conversation AI flow builder', H+'155000006515-conversation-ai-flow-builder'),
+  ('AI-suggested actions in Suggestive mode', H+'155000009208-ai-suggested-actions-in-conversation-ai-suggestive-mode'),
+  ('Conversation AI campaigns', H+'155000009401-how-to-create-and-manage-conversation-ai-campaigns'),
+  ('Conversation AI in the mobile app', H+'155000002669-how-to-use-conversation-ai-in-the-mobile-app'),
+ ]},
+'saas-mode-setup': {
+ 'feat': [
+  ('SaaS Configurator plans', 'Agency View → SaaS Configurator', 'Plans with monthly and annual pricing, features, add-ons and an upgrade path, built through the plan wizard.'),
+  ('Stripe connection', 'Agency View → Settings → Stripe', 'Billing connected so subscriptions, upgrades and downgrades are charged correctly.'),
+  ('Snapshot on signup', 'Plan → Features & Snapshot', 'A snapshot attached to each plan, so new sign-ups get pipelines, calendars and workflows set up automatically.'),
+  ('Rebilling and markup', 'SaaS Configurator → plan rebilling', 'Phone, email and AI usage passed on to clients, with your markup where your HighLevel plan allows it.'),
+  ('White-label domain and app', 'Agency Settings → Whitelabel · Desktop App', 'Your own login URL (for example app.yourdomain.com), branded links and a branded desktop app.'),
+  ('Existing clients', 'Sub-Account → Switch to SaaS', 'Current sub-accounts moved onto the right SaaS plan, one by one or in bulk.'),
+ ],
+ 'docs': [
+  ('Getting started with the SaaS Configurator', H+'155000008015-getting-started-with-the-saas-configurator'),
+  ('Rebilling, reselling and wallets explained', H+'155000002095-rebilling-reselling-and-wallets-explained'),
+  ('HighLevel pricing, wallets and rebilling', H+'155000001156-highlevel-pricing-guide'),
+  ('Convert existing sub-accounts to SaaS mode', H+'48001188055-convert-existing-sub-account-to-saas-mode-subscription-plan'),
+  ('Bulk SaaS activation for sub-accounts', H+'155000005614-how-to-enable-saas-mode-for-multiple-sub-accounts-in-bulk'),
+  ('White-label domain for the web app', H+'48000982207-how-to-set-up-a-whitelabel-domain-for-the-desktop-web-app'),
+  ('White-label desktop app setup', H+'155000008099-white-label-desktop-app-setup-guide'),
+  ('From zero to SaaS mode sales', H+'155000004185-guide-from-zero-to-saas-mode-sales-troubleshooting'),
+ ]},
+'dedicated-ghl-va': {
+ 'feat': [
+  ('Safe access', 'Settings → My Staff → Roles & Permissions', 'Your VA is added as a user with only the modules they need, never your owner login.'),
+  ('Pipeline upkeep', 'Opportunities → Bulk actions', 'Stages, owners and tags kept up to date, in cards or list view.'),
+  ('Workflow care', 'Automation → Workflows', 'Workflows checked, fixed and updated when your offers, calendars or forms change.'),
+  ('SMS compliance checks', 'Settings → Phone System → Trust Center', 'A2P Brand and Campaign status watched, with fixes handled before texting stops.'),
+  ('New client setup', 'Sub-Accounts → Load Snapshot', 'New sub-accounts set up from your snapshot, with conflicts reviewed before launch.'),
+  ('Calendars and team', 'Calendars · My Staff', 'Team availability, calendars and new staff kept current.'),
+ ],
+ 'docs': [
+  ('Sub-account user roles and permissions', H+'155000002544-sub-account-user-roles-permissions-and-assigned-data'),
+  ('Agency user roles and permissions', H+'155000002543-how-to-manage-agency-user-roles-and-permissions-in-highlevel'),
+  ('Bulk actions in Opportunities', H+'155000005536-bulk-actions-for-opportunity-cards'),
+  ('A2P 10DLC: getting started', H+'155000007411-getting-started-with-a2p-10dlc'),
+  ('Manage A2P across sub-accounts', H+'155000009118-how-to-manage-a2p-registrations-across-sub-accounts-using-the-agency-trust-center'),
+  ('Getting started with workflows', H+'155000002288-getting-started-with-workflows'),
+  ('How to import and load snapshots', H+'155000007995-how-to-import-snapshots-in-highlevel'),
+ ]},
+}

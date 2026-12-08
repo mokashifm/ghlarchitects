@@ -264,6 +264,16 @@ footer a{color:var(--text);text-decoration:none}footer a:hover{color:var(--blue2
 .rev .src{display:inline-flex;align-items:center;gap:6px;margin-top:8px;font-weight:700;color:#14A800;font-size:12.5px}
 @media (max-width:640px){.rev{width:300px}.rtrack{animation-duration:55s}}
 @media (prefers-reduced-motion:reduce){.rtrack{animation:none}.marquee{overflow-x:auto}}
+/* inside GHL */
+.gfeat{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.gf{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 16px 36px -30px rgba(10,21,81,.45)}
+.gf h3{margin:0 0 8px;font-size:18px;color:var(--navy)}.gf p{margin:10px 0 0;line-height:1.6}
+.gf .path{display:inline-block;font-size:12.5px;font-weight:600;color:var(--blue2);background:#E6F2FF;border-radius:8px;padding:4px 9px;line-height:1.4}
+.gdocs{margin-top:34px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px 26px}
+.gdocs h3{margin:0 0 4px;font-size:18px;color:var(--navy)}.gdocs>p{margin:0 0 14px;font-size:14.5px}
+.gdocs ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px 24px}
+.gdocs a{display:flex;gap:8px;align-items:flex-start;color:var(--navy);font-weight:600;font-size:15px;text-decoration:none}.gdocs a:hover{color:var(--blue2)}
+.gdocs svg{flex:none;width:16px;height:16px;margin-top:3px;color:var(--blue2)}
 /* showcase */
 .show-top{display:flex;justify-content:space-between;align-items:end;gap:18px;flex-wrap:wrap;margin-bottom:26px}.show-top .head{margin:0;text-align:left}
 .arrows{display:flex;gap:10px}.arrows button{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--navy);cursor:pointer;display:grid;place-items:center;transition:.2s}.arrows button:hover{background:var(--navy);color:#fff}.arrows svg{width:20px;height:20px}
@@ -301,6 +311,16 @@ def showcase(title='<span class="hand">Showcase</span> Funnels we\'ve built', su
 def automations(start='Lead follow-up', title='<span class="hand">Live</span> Automations we build', sub='Pick one and watch it run, step by step.', cls='lav'):
     return (f'<section class="{cls}" id="automations"><div class="wrap"><div class="head rv"><h2>{title}</h2><p>{sub}</p></div>'
             f'<div id="automation-canvas" data-start="{start}"></div></div></section><script src="/assets/automation-canvas.js" defer></script>')
+
+from ghl_kb import GHL
+def inside_ghl(s):
+    g = GHL.get(s['slug'])
+    if not g: return ''
+    feats = ''.join(f'<div class="gf rv"><h3>{E(a)}</h3><span class="path">{E(b)}</span><p>{E(c)}</p></div>' for a, b, c in g['feat'])
+    docs = ''.join(f'<li><a href="{E(u)}" target="_blank" rel="noopener">{ic("arrow")}{E(t)}</a></li>' for t, u in g['docs'])
+    return (f'<section class="cream" id="inside-ghl"><div class="wrap"><div class="head rv"><h2><span class="hand" style="color:var(--blue2)">Inside</span> GoHighLevel: exactly what we set up</h2>'
+            f'<p>Every part of {E(s["name"])} is built with HighLevel\'s own features, so you can find and manage it in your account.</p></div>'
+            f'<div class="gfeat">{feats}</div><div class="gdocs rv"><h3>Official HighLevel guides</h3><p>Want to see how it works? These are HighLevel\'s own help articles for the features above.</p><ul>{docs}</ul></div></div></section>')
 
 JS = r"""<script>{
 const canHover=matchMedia('(hover:hover)').matches;document.querySelectorAll('.shot').forEach(f=>f.addEventListener('click',()=>{if(canHover)return;const on=!f.classList.contains('play');document.querySelectorAll('.shot.play').forEach(x=>x.classList.remove('play'));f.classList.toggle('play',on)}));
@@ -475,6 +495,7 @@ def build():
 <div class="pains">{''.join(f'<div class="pain rv"><span class="x">{ic("x")}</span><h3>{E(a)}</h3><p>{E(b)}</p></div>' for a, b in s['pains'])}</div></div></section>
 <section id="included"><div class="wrap"><div class="head rv"><span class="eyebrow">{ic('check')}What's included</span><h2 style="margin-top:10px">Everything in {E(s['name'])}</h2><p>Each project is scoped to your business. These are the parts we typically cover.</p></div>
 <div class="incl">{incl}</div></div></section>
+{inside_ghl(s)}
 <section class="lav"><div class="wrap split">
 <div class="fitbox rv"><h2>Is this right for you?</h2><ul>{''.join(f'<li>{ic("check")}{E(x)}</li>' for x in s['who'])}</ul><a class="btn btn--white" href="{BOOK}">Talk to us about your setup {ic('arrow')}</a></div>
 <div class="rv"><span class="eyebrow">{ic('rocket')}How it works</span><div class="mini" style="margin-top:14px">{''.join(f'<div class="st"><div><h3>{E(a)}</h3><p>{E(b)}</p></div></div>' for a, b in STEPS)}</div></div></div></section>
