@@ -1,0 +1,434 @@
+"""GHL Architects site v2: Jotform-style polish (gradient hero, floating UI cards, bold colour-block demo cards,
+handwritten accents, scroll reveals, marquee). Content comes from services.py."""
+import os, json, shutil
+from services import S as ALL_S, CATS as ALL_CATS, LIVE
+S = [x for x in ALL_S if x['slug'] in LIVE]
+CATS = [c for c in ALL_CATS if any(x['cat'] == c[0] for x in S)]
+from build import I, ic, TINT, CAT_BY_SLUG, STEPS, HOME_FAQ, faq_ld, E, BOOK, BRAND, OUT, write
+
+DOMAIN = ''  # e.g. 'https://ghlarchitects.com' once the domain is set
+I['dollar'] = '<path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>'
+I['mic'] = '<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M19 10v1a7 7 0 0 1-14 0v-1M12 18v4"/>'
+I['bolt'] = '<path d="M13 2 3 14h9l-1 8 10-12h-9z"/>'
+
+LOGO = '<a class="logo" href="/" aria-label="GHL Architects home"><img src="/assets/logo.png" alt="GHL Architects" width="244" height="34"></a>'
+def mascot(name, alt, cls='mascot', eager=False):
+    return f'<img class="{cls}" src="/assets/{name}.webp" alt="{E(alt)}" {"" if eager else "loading=\"lazy\" "}decoding="async">'
+
+SQUIGGLE = '<svg class="squig" viewBox="0 0 60 40" aria-hidden="true"><path d="M4 6c14 2 26 8 30 18 2 6-2 10-6 8s-2-10 6-12c8-2 16 2 20 8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M50 22l4 7-8-1" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+
+CSS = r"""
+:root{--navy:#0A1551;--navy2:#0C174E;--ink:#0A1551;--blue:#0099FF;--blue2:#0075E3;--orange:#FF6100;--orange2:#E85700;--gold:#FFB629;--green:#78BB07;
+--cream:#FCF1E1;--lav:#F3F3FE;--text:#454E80;--mut:#6C73A8;--line:#E3E5F5;--pink:#E5329E;--purple:#7B2FF2;--amber:#F59E0B;--grass:#22B455;--sky:#1E7BFF;--rose:#FF3D6E}
+*{box-sizing:border-box;min-width:0}html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:#fff;color:var(--text);font:400 17px/1.6 Figtree,system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{color:var(--ink);margin:0;line-height:1.1;font-weight:700;letter-spacing:-.02em;text-wrap:balance}
+a{color:var(--blue2)}img,svg{display:block}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+.ic{width:22px;height:22px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--purple);font-weight:700;font-size:16px}
+.hand{font-family:Caveat,cursive;font-weight:700;letter-spacing:0;display:inline-block;transform:rotate(-6deg);line-height:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:52px;padding:0 26px;border-radius:8px;font-weight:700;font-size:16px;text-decoration:none;border:2px solid transparent;transition:transform .2s,box-shadow .2s,background .2s}
+.btn .ic{width:18px;height:18px;transition:transform .2s}.btn:hover .ic{transform:translateX(3px)}
+.btn--orange{background:var(--orange);color:#fff;box-shadow:0 10px 24px -12px rgba(255,97,0,.8)}.btn--orange:hover{background:var(--orange2);transform:translateY(-2px)}
+.btn--navy{background:var(--navy);color:#fff}.btn--navy:hover{transform:translateY(-2px);box-shadow:0 12px 24px -12px rgba(10,21,81,.6)}
+.btn--ghost{border-color:#D5D8EE;color:var(--ink);background:#fff}.btn--ghost:hover{border-color:var(--ink)}
+.btn--white{background:#fff;color:var(--ink)}.btn--white:hover{transform:translateY(-2px)}
+/* reveal + motion */
+.js .rv{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes pop{0%{opacity:0;transform:scale(.85) translateY(10px)}100%{opacity:1;transform:none}}
+@keyframes dots{0%,80%,100%{opacity:.25}40%{opacity:1}}
+@keyframes wave{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}
+@keyframes slide{to{transform:translateX(-50%)}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,255,255,.55)}100%{box-shadow:0 0 0 14px rgba(255,255,255,0)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
+/* header */
+.top{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.86);backdrop-filter:saturate(1.6) blur(12px);-webkit-backdrop-filter:saturate(1.6) blur(12px);border-bottom:1px solid transparent;transition:border-color .2s,box-shadow .2s}
+.top.scrolled{border-color:var(--line);box-shadow:0 6px 20px -16px rgba(10,21,81,.4)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:16px}
+.logo{display:flex;align-items:center;white-space:nowrap}.logo img{height:34px;width:auto}
+.nav{display:flex;align-items:center;gap:28px}
+.nav a{color:var(--ink);text-decoration:none;font-size:15.5px;font-weight:600;position:relative}
+.nav a:not(.btn):after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--orange),var(--pink),var(--purple));transform:scaleX(0);transition:transform .25s}
+.nav a:not(.btn):hover:after{transform:scaleX(1)}
+.nav .btn{min-height:44px;padding:0 18px;font-size:15px;color:#fff}
+.nav .short{display:none}
+@media(max-width:860px){.nav a:not(.btn){display:none}}
+@media(max-width:480px){.logo img{height:28px}.nav .full{display:none}.nav .short{display:inline}}
+/* hero */
+.hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#F1EEFF 0%,#FBF3FF 45%,#FFF2E8 100%);padding:64px 0 84px}
+.hero:before{content:"";position:absolute;width:640px;height:640px;right:-120px;top:-160px;border-radius:50%;background:radial-gradient(circle,rgba(123,47,242,.16),transparent 65%)}
+.hero:after{content:"";position:absolute;width:520px;height:520px;left:-180px;bottom:-260px;border-radius:50%;background:radial-gradient(circle,rgba(255,97,0,.14),transparent 65%)}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.02fr .98fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(38px,5.6vw,64px);margin-top:14px}
+.hero h1 .grad{background:linear-gradient(90deg,var(--orange),var(--pink) 50%,var(--purple));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{font-size:clamp(17px,1.9vw,20px);margin:20px 0 0;max-width:560px}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px;align-items:center}
+.note{display:flex;align-items:flex-start;gap:6px;color:var(--orange);font-size:27px;margin:20px 0 0 34px;transform:rotate(-3deg);transform-origin:left}
+.note .squig{width:40px;height:28px;color:var(--orange);margin-top:-10px;transform:scaleY(-1) rotate(-10deg)}
+.dot{position:absolute;border-radius:50%;z-index:0;animation:bob 6s ease-in-out infinite}
+.d1{width:46px;height:46px;background:var(--orange);left:6%;top:52%;animation-delay:.8s}.d2{width:22px;height:22px;background:var(--gold);right:4%;top:44%;animation-delay:1.6s}.d3{width:30px;height:30px;background:var(--purple);opacity:.85;left:42%;top:-2%;animation-delay:.3s}
+/* feature rows */
+.rows{display:grid;gap:90px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.row.flip .art{order:2}
+.row .art{position:relative;display:grid;place-items:center;min-height:380px}
+.row .art:before{content:"";position:absolute;width:min(380px,82%);aspect-ratio:1;border-radius:50%;background:var(--bgc)}
+.row .art .mascot{position:relative;z-index:1;width:100%;max-width:400px;height:auto;filter:drop-shadow(0 24px 30px rgba(10,21,81,.18))}
+.row h2{font-size:clamp(30px,3.8vw,46px)}
+.row p{font-size:18px;margin:16px 0 0}
+.row ul{list-style:none;padding:0;margin:20px 0 26px;display:grid;gap:10px}
+.row li{display:flex;gap:10px;align-items:center;font-weight:600;color:var(--ink)}
+.row li .ic{width:22px;height:22px;color:#fff;border-radius:50%;padding:4px;flex:none}
+@media(max-width:860px){.row{grid-template-columns:1fr;gap:20px}.row.flip .art{order:0}.row .art{min-height:0}.row .art .mascot{max-width:300px}.rows{gap:64px}}
+.ic-w{display:contents}.row li:nth-child(1) .ic{background:var(--orange)}.row li:nth-child(2) .ic{background:var(--purple)}.row li:nth-child(3) .ic{background:var(--grass)}
+.free{font-style:italic;font-weight:600;opacity:.92}
+.ticks{display:flex;flex-wrap:wrap;gap:10px 22px;margin:26px 0 0;padding:0;list-style:none;font-size:15px;color:var(--ink);font-weight:500}
+.ticks li{display:flex;align-items:center;gap:7px}.ticks .ic{width:18px;height:18px;color:#fff;background:var(--grass);border-radius:50%;padding:3px}
+.stage{position:relative;min-height:460px;display:grid;place-items:center}
+.stage .mascot{position:relative;z-index:1;width:100%;max-width:560px;height:auto;filter:drop-shadow(0 30px 40px rgba(10,21,81,.18))}
+.chip{position:absolute;z-index:2;display:flex;align-items:center;gap:11px;background:#fff;border-radius:14px;padding:11px 15px 11px 11px;box-shadow:0 18px 40px -16px rgba(10,21,81,.35);font-size:14px;color:var(--ink);font-weight:700;line-height:1.25;white-space:nowrap;animation:pop .6s both,bob 5s ease-in-out infinite}
+.chip small{display:block;font-weight:500;color:var(--mut);font-size:12.5px}
+.chip .ci{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;color:#fff;flex:none}
+.chip .ci .ic{width:19px;height:19px}
+.chip.c1{left:-2%;top:8%;animation-delay:.2s,0s}.chip.c2{right:-2%;top:2%;animation-delay:.4s,1.2s}
+.chip.c3{left:2%;bottom:10%;animation-delay:.6s,2.1s}.chip.c4{right:0;bottom:16%;animation-delay:.8s,.6s}
+@media(max-width:960px){.hero .wrap{grid-template-columns:1fr;text-align:center}.hero p.lead{margin-inline:auto}.cta-row,.ticks{justify-content:center}.note{display:none}.stage{min-height:0;max-width:520px;margin:0 auto}}
+@media(max-width:560px){.chip{font-size:12.5px;padding:8px 11px 8px 8px;white-space:normal;max-width:62%}.chip .ci{width:30px;height:30px}.chip small{display:none}.chip.c2,.chip.c3{display:none}.chip.c1{left:0;top:0}.chip.c4{right:0;bottom:6%}}
+/* marquee */
+.tools{padding:30px 0 34px;border-bottom:1px solid var(--line);background:#fff}
+.tools p{text-align:center;margin:0 0 16px;font-size:15px;font-weight:700;color:var(--ink)}
+.track{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;max-width:1100px;margin:0 auto;padding:0 20px}
+.tool{transition:transform .2s,border-color .2s;display:flex;align-items:center;gap:9px;padding:10px 18px;border:1px solid var(--line);border-radius:999px;font-weight:700;color:var(--ink);font-size:15px;white-space:nowrap;background:#fff}
+.tool:hover{transform:translateY(-2px);border-color:#B9BEE0}
+.tool i{width:10px;height:10px;border-radius:50%;display:block}
+/* sections */
+section{padding:96px 0}
+.head{text-align:center;max-width:780px;margin:0 auto 52px}
+.head h2{font-size:clamp(30px,4vw,48px)}
+.head h2 .hand{color:var(--grass);font-size:1.15em;margin-right:6px;vertical-align:-.05em}
+.head p{margin:16px 0 0;font-size:18.5px}
+.dark{background:var(--navy);color:#C8CEED}.dark h2,.dark h3{color:#fff}
+.cream{background:var(--cream)}.lav{background:var(--lav)}
+/* demo colour blocks */
+.demos{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+@media(max-width:980px){.demos{grid-template-columns:repeat(2,1fr)}}@media(max-width:640px){.demos{grid-template-columns:1fr}}
+.demo{border-radius:20px;padding:28px 24px 0;color:#fff;text-decoration:none;display:flex;flex-direction:column;overflow:hidden;transition:transform .3s}
+.demo:hover{transform:translateY(-6px)}
+.demo h3{color:#fff;font-size:24px;display:flex;align-items:center;justify-content:center;gap:10px}
+.demo h3 .ic{width:24px;height:24px}
+.demo p{margin:8px 0 22px;text-align:center;color:rgba(255,255,255,.85);font-size:15.5px}
+.screen{margin-top:auto;background:#fff;border-radius:18px 18px 0 0;padding:18px;min-height:260px;color:var(--ink);font-size:14px;box-shadow:0 -10px 30px -10px rgba(0,0,0,.25);transition:transform .3s}
+.demo:hover .screen{transform:translateY(-4px)}
+.who-row{display:flex;align-items:center;gap:10px;font-weight:700;margin-bottom:12px}
+.av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:#fff;flex:none}
+.av .ic{width:18px;height:18px}
+.who-row small{display:block;color:var(--mut);font-weight:500;font-size:12px}
+.b{max-width:85%;padding:9px 12px;border-radius:14px;margin:7px 0;line-height:1.4}
+.b.in{background:#F1F2FB;border-top-left-radius:4px}.b.out{background:#E5F1FF;margin-left:auto;border-top-right-radius:4px;color:#06357A}
+.typing{display:inline-flex;gap:4px;padding:12px 14px;background:#F1F2FB;border-radius:14px}
+.typing i{width:7px;height:7px;border-radius:50%;background:#8A90BF;animation:dots 1.2s infinite}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+.callc{text-align:center;padding-top:6px}
+.callc .big{width:76px;height:76px;margin:6px auto 10px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#FF8A3D,#E5329E);color:#fff;animation:pulse 1.8s infinite}
+.callc .big .ic{width:32px;height:32px}
+.bars{display:flex;justify-content:center;align-items:center;gap:4px;height:40px;margin:12px 0}
+.bars i{width:4px;height:100%;border-radius:3px;background:var(--purple);transform-origin:center;animation:wave 1s ease-in-out infinite}
+.flow{display:grid;gap:10px}
+.node{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;font-weight:600;position:relative;background:#fff}
+.node .ni{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;color:#fff;flex:none}.node .ni .ic{width:16px;height:16px}
+.node+.node:before{content:"";position:absolute;left:26px;top:-12px;height:12px;border-left:2px dashed #B9BEE0}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.slot{padding:9px 0;border:1.5px solid var(--line);border-radius:10px;text-align:center;font-weight:600;font-size:13px}
+.slot.on{background:var(--grass);border-color:var(--grass);color:#fff}
+.ok{margin-top:14px;display:flex;gap:8px;align-items:center;font-weight:700;color:#178A3C}.ok .ic{width:18px;height:18px}
+.page{border:1.5px solid var(--line);border-radius:12px;overflow:hidden}
+.page .bar{display:flex;gap:5px;padding:8px 10px;background:#F4F5FC}.page .bar i{width:8px;height:8px;border-radius:50%;background:#D5D8EE}
+.page .bd{padding:14px}.ln{height:9px;border-radius:6px;background:#E8EAF7;margin:7px 0}
+.page .cta{margin-top:12px;height:30px;border-radius:8px;background:var(--orange)}
+.meter{margin-top:14px;font-weight:700;font-size:13px}.meter .tr{height:8px;border-radius:6px;background:#E8EAF7;margin-top:6px;overflow:hidden}.meter .tr b{display:block;height:100%;width:72%;background:linear-gradient(90deg,var(--sky),var(--purple));border-radius:6px}
+.stars{display:flex;gap:3px;color:var(--gold)}.stars .ic{width:20px;height:20px;fill:currentColor}
+/* services explorer */
+.tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 auto 34px}
+.tab{border:1.5px solid #D5D8EE;background:#fff;color:var(--ink);font:600 15px Figtree,sans-serif;padding:10px 18px;border-radius:999px;cursor:pointer;min-height:44px;transition:background .2s,color .2s,border-color .2s}
+.tab:hover{border-color:var(--ink)}.tab[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media(max-width:980px){.grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:620px){.grid{grid-template-columns:1fr}}
+.card{position:relative;background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:10px;text-decoration:none;color:var(--text);overflow:hidden;transition:transform .25s,box-shadow .25s,border-color .25s}
+.card:after{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--c,#0099FF);transform:scaleX(0);transform-origin:left;transition:transform .35s}
+a.card:hover{transform:translateY(-5px);box-shadow:0 22px 40px -22px rgba(10,21,81,.45);border-color:transparent}
+a.card:hover:after{transform:scaleX(1)}
+.card h3{font-size:20px}.card p{margin:0;font-size:15.5px}
+.card .more{margin-top:auto;padding-top:6px;color:var(--blue2);font-weight:700;font-size:15px;display:flex;align-items:center;gap:6px}
+.card .more .ic{width:16px;height:16px;transition:transform .2s}a.card:hover .more .ic{transform:translateX(4px)}
+.badge{width:50px;height:50px;border-radius:14px;display:grid;place-items:center}
+.card[hidden]{display:none}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;position:relative}
+.steps:before{content:"";position:absolute;left:12%;right:12%;top:31px;border-top:2px dashed #C9CDEA;z-index:0}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,1fr)}.steps:before{display:none}}@media(max-width:520px){.steps{grid-template-columns:1fr}}
+.step{position:relative;z-index:1;text-align:center;padding:0 6px}
+.step .n{width:62px;height:62px;margin:0 auto 18px;border-radius:50%;display:grid;place-items:center;font-size:22px;font-weight:800;color:#fff;box-shadow:0 0 0 8px #fff}
+.step h3{font-size:20px}.step p{margin:8px 0 0;font-size:15.5px}
+/* who */
+.whos{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+@media(max-width:900px){.whos{grid-template-columns:1fr}}
+.whoc{border-radius:20px;padding:30px;color:#fff;position:relative;overflow:hidden;min-height:250px}
+.whoc h3{color:#fff;font-size:24px}.whoc p{color:rgba(255,255,255,.9);margin:10px 0 0;max-width:340px}
+.whoc .ic{width:30px;height:30px;margin-bottom:16px}
+.whoc:after{content:"";position:absolute;right:-60px;bottom:-60px;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,.12)}
+/* faq */
+.faq{max-width:840px;margin:0 auto}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:12px;transition:box-shadow .2s}
+.faq details[open]{box-shadow:0 14px 30px -20px rgba(10,21,81,.35)}
+.faq summary{cursor:pointer;list-style:none;padding:20px 24px;font-weight:700;color:var(--ink);display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:17.5px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--lav);color:var(--purple);font-size:20px;transition:transform .25s}
+.faq details[open] summary:after{transform:rotate(45deg);background:var(--purple);color:#fff}
+.faq details p{margin:0;padding:0 24px 22px}
+/* band */
+.band{position:relative;overflow:hidden;padding:84px 0}
+.band .wrap{display:grid;grid-template-columns:280px 1fr;gap:40px;align-items:center}
+.band h2{font-size:clamp(30px,4vw,48px);color:#fff}
+.band p{max-width:620px;margin:14px 0 0;font-size:18.5px;color:#C8CEED}
+.band .mascot{width:100%;max-width:280px;animation:bob 5s ease-in-out infinite}
+.band:before{content:"";position:absolute;inset:auto -10% -60% auto;width:620px;height:620px;border-radius:50%;background:radial-gradient(circle,rgba(229,50,158,.35),transparent 60%)}
+.band:after{content:"";position:absolute;left:-200px;top:-260px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(0,153,255,.28),transparent 60%)}
+.band .wrap>*{position:relative;z-index:1}
+@media(max-width:780px){.band .wrap{grid-template-columns:1fr;text-align:center}.band .cta-row{justify-content:center}.band p{margin-inline:auto}.band .mascot{max-width:190px;margin:0 auto}}
+/* service page */
+.crumbs{font-size:14px;color:var(--mut);margin-bottom:18px}.crumbs a{color:var(--mut);text-decoration:none}.crumbs a:hover{color:var(--blue2)}
+.shero{position:relative;overflow:hidden;padding:40px 0 80px}
+.shero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.shero h1{font-size:clamp(34px,4.8vw,56px);margin-top:12px}
+.shero p.lead{font-size:18.5px;margin:18px 0 0}
+.shero .stage{min-height:400px}.shero .stage .mascot{max-width:440px}
+@media(max-width:960px){.shero .wrap{grid-template-columns:1fr;text-align:center}.shero .cta-row{justify-content:center}.shero .stage{min-height:0;max-width:440px;margin:0 auto}}
+.pains{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+@media(max-width:860px){.pains{grid-template-columns:1fr}}
+.pain{background:#fff;border-radius:18px;padding:28px;box-shadow:0 16px 34px -24px rgba(10,21,81,.35)}
+.pain .x{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:#FFE9E0;color:var(--orange);margin-bottom:14px}
+.pain .x .ic{width:20px;height:20px}
+.pain h3{font-size:19.5px}.pain p{margin:8px 0 0;font-size:15.5px}
+.incl{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+@media(max-width:980px){.incl{grid-template-columns:repeat(2,1fr)}}@media(max-width:520px){.incl{grid-template-columns:1fr}}
+.inc{border-radius:16px;padding:22px;background:#fff;border:1px solid var(--line);display:flex;flex-direction:column;gap:12px;font-weight:600;color:var(--ink);transition:transform .25s,box-shadow .25s}
+.inc:hover{transform:translateY(-4px);box-shadow:0 18px 34px -22px rgba(10,21,81,.4)}
+.inc .ci{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:#fff}.inc .ci .ic{width:20px;height:20px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+@media(max-width:860px){.split{grid-template-columns:1fr}}
+.fitbox{border-radius:22px;padding:34px;color:#fff;background:linear-gradient(135deg,var(--purple),var(--pink))}
+.fitbox h2{color:#fff;font-size:clamp(26px,3vw,36px)}
+.fitbox ul{list-style:none;padding:0;margin:20px 0 26px;display:grid;gap:12px}
+.fitbox li{display:flex;gap:10px;align-items:center;font-weight:600;font-size:17px}
+.fitbox li .ic{width:22px;height:22px;background:rgba(255,255,255,.22);border-radius:50%;padding:4px;flex:none}
+.mini{display:grid;gap:12px;counter-reset:s}
+.mini .st{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.mini .st:before{counter-increment:s;content:counter(s);flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--orange);color:#fff;font-weight:800}
+.mini h3{font-size:17.5px}.mini p{margin:4px 0 0;font-size:15px}
+/* footer */
+footer{padding:64px 0 30px;font-size:15px;background:#fff;border-top:1px solid var(--line)}
+.fgrid{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:32px}
+@media(max-width:900px){.fgrid{grid-template-columns:1fr 1fr}}@media(max-width:520px){.fgrid{grid-template-columns:1fr}}
+footer h4{font-size:16px;margin-bottom:14px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+footer a{color:var(--text);text-decoration:none}footer a:hover{color:var(--blue2)}
+.legal{margin-top:44px;padding-top:20px;border-top:1px solid var(--line);font-size:13.5px;color:var(--mut);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.bookbox{max-width:780px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:20px;padding:32px;min-height:420px;display:grid;place-items:center;text-align:center;box-shadow:0 24px 50px -30px rgba(10,21,81,.4)}
+"""
+
+SOLID = {'build': '#1E7BFF', 'ai': '#E5329E', 'agency': '#7B2FF2', 'deliver': '#F59E0B', 'connect': '#22B455', 'support': '#FF6100'}
+
+JS = r"""<script>{
+const h=document.querySelector('.top');const onS=()=>h.classList.toggle('scrolled',scrollY>8);addEventListener('scroll',onS,{passive:true});onS();
+const io=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}},{rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.rv').forEach((el,i)=>{const sib=el.parentElement?[...el.parentElement.children].indexOf(el):0;el.style.transitionDelay=Math.min(sib,6)*70+'ms';io.observe(el)});
+const tabs=document.querySelectorAll('.tab');tabs.forEach(t=>t.addEventListener('click',()=>{tabs.forEach(x=>x.setAttribute('aria-pressed',x===t));const c=t.dataset.cat;document.querySelectorAll('#explore .card').forEach(k=>{k.hidden=!(c==='all'||k.dataset.cat===c)})}));
+}</script>"""
+
+def head(title, desc, path):
+    return f"""<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{E(title)}</title><meta name="description" content="{E(desc)}">
+<link rel="canonical" href="{path}"><link rel="icon" href="/assets/favicon.png"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<style>{CSS}</style></head><body>
+<header class="top"><div class="wrap">{LOGO}
+<nav class="nav"><a href="/services/">Services</a><a href="/#demo">What we build</a><a href="/#how">How it works</a><a href="/#faq">FAQ</a>
+<a class="btn btn--orange" href="{BOOK}"><span>Book a<span class="full"> consultation</span><span class="short"> call</span></span></a></nav></div></header>
+"""
+
+def footer():
+    def lst(keys): return ''.join(f'<li><a href="/services/{s["slug"]}/">{E(s["name"])}</a></li>' for s in S if s['cat'] in keys)
+    return f"""<footer><div class="wrap"><div class="fgrid">
+<div>{LOGO}<p style="margin:16px 0 0;max-width:300px">GoHighLevel setup, automation, AI and support for agencies and businesses.</p>
+<p style="margin:20px 0 0"><a class="btn btn--orange" href="{BOOK}">Book a consultation</a></p></div>
+<div><h4>Build &amp; setup</h4><ul>{lst(['build'])}</ul></div>
+<div><h4>AI, agency &amp; SaaS</h4><ul>{lst(['ai','agency'])}</ul></div>
+<div><h4>More services</h4><ul>{lst(['deliver','connect','support'])}</ul></div>
+</div><div class="legal"><span>© 2026 {BRAND}. All rights reserved.</span><span>GoHighLevel is a trademark of HighLevel, Inc. {BRAND} is an independent service provider.</span></div></div></footer>
+{JS}</body></html>"""
+
+def card(s, rv=True):
+    bg, fg = TINT[s['cat']]
+    return (f'<a class="card{" rv" if rv else ""}" data-cat="{s["cat"]}" style="--c:{SOLID[s["cat"]]}" href="/services/{s["slug"]}/"><span class="badge" style="background:{bg};color:{fg}">{ic(s["icon"])}</span>'
+            f'<h3>{E(s["name"])}</h3><p>{E(s["short"])}</p><span class="more">Learn more {ic("arrow")}</span></a>')
+
+def chip(cls, icon, color, title, sub):
+    return f'<div class="chip {cls}"><span class="ci" style="background:{color}">{ic(icon)}</span><span>{E(title)}<small>{E(sub)}</small></span></div>'
+
+def faq_html(faqs):
+    return '<div class="faq">' + ''.join(f'<details class="rv"><summary>{E(q)}</summary><p>{E(a)}</p></details>' for q, a in faqs) + '</div>'
+
+def band(title="Let's build your GoHighLevel system", text="Book a free consultation. We'll look at your setup, tell you what we'd do and give you a clear quote."):
+    return f"""<section class="dark band"><div class="wrap"><div>{mascot('cat-wave','GHL Architects mascot waving hello')}</div><div><h2>{E(title)}</h2><p>{E(text)}</p>
+<div class="cta-row"><a class="btn btn--orange" href="{BOOK}">Book a consultation {ic('arrow')}</a><a class="btn btn--white" href="/services/">See all services</a></div></div></div></section>"""
+
+STEP_C = ['#FF6100', '#E5329E', '#7B2FF2', '#1E7BFF']
+def steps_html():
+    return '<div class="steps">' + ''.join(f'<div class="step rv"><div class="n" style="background:{STEP_C[i]}">{i+1}</div><h3>{E(a)}</h3><p>{E(b)}</p></div>' for i, (a, b) in enumerate(STEPS)) + '</div>'
+
+TOOLS = [("GoHighLevel", "#FF6100"), ("Zapier", "#FF4F00"), ("Make", "#7B2FF2"), ("n8n", "#E5329E"), ("Stripe", "#635BFF"), ("Twilio / LC Phone", "#F22F46"),
+         ("Google Business Profile", "#1E7BFF"), ("Meta & Instagram", "#0099FF"), ("WhatsApp", "#22B455"), ("OpenAI", "#0A1551"), ("Mailgun & SMTP", "#F59E0B"), ("Webhooks & API", "#78BB07")]
+def marquee():
+    items = ''.join(f'<span class="tool"><i style="background:{c}"></i>{E(t)}</span>' for t, c in TOOLS)
+    return f'<div class="tools" aria-label="Tools we work with"><p>We build with GoHighLevel and the tools around it</p><div class="track">{items}</div></div>'
+
+def demo_cards():
+    st = ic('star')
+    bars = ''.join(f'<i style="animation-delay:{(i%7)*0.11:.2f}s"></i>' for i in range(22))
+    D = [
+     ('ai-voice-agents', '#E5329E', 'phone', 'Voice AI Agent', 'Answers every call and books it in.',
+      f'<div class="callc"><b>Incoming call</b><div class="big">{ic("phone")}</div><b>AI receptionist</b><div style="color:var(--mut);font-size:13px">Talking with a new caller</div><div class="bars">{bars}</div></div>'),
+     ('conversation-ai-chatbots', '#7B2FF2', 'chat', 'Chat AI Agent', 'Replies to web chat, SMS and DMs in seconds.',
+      f'<div class="who-row"><span class="av" style="background:var(--purple)">{ic("spark")}</span><span>AI Assistant<small>Online now</small></span></div>'
+      '<div class="b in">Hi! Want to book a free consultation this week?</div><div class="b out">Yes, Thursday afternoon please.</div><div class="typing"><i></i><i></i><i></i></div>'),
+     ('workflow-automation', '#F59E0B', 'workflow', 'Workflow Automation', 'Follow-up that runs on its own.',
+      '<div class="flow">' + ''.join(f'<div class="node"><span class="ni" style="background:{c}">{ic(i)}</span>{t}</div>' for i, c, t in
+       [('layout', '#1E7BFF', 'Form submitted'), ('bolt', '#F59E0B', 'Instant SMS + email'), ('calendar', '#22B455', 'Booking link sent'), ('kanban', '#7B2FF2', 'Moved to "Booked"')]) + '</div>'),
+     ('calendar-booking-setup', '#22B455', 'calendar', 'Booking & Reminders', 'Calendars that fill themselves.',
+      '<b>Pick a time</b><div style="color:var(--mut);font-size:13px">Thursday</div><div class="slots"><span class="slot">9:00</span><span class="slot">10:30</span><span class="slot on">1:00</span><span class="slot">2:30</span><span class="slot">4:00</span><span class="slot">5:30</span></div>'
+      f'<div class="ok">{ic("check")}Booked. Reminder scheduled</div>'),
+     ('funnels-landing-pages', '#1E7BFF', 'funnel', 'Funnels & Websites', 'Pages built around one clear action.',
+      '<div class="page"><div class="bar"><i></i><i></i><i></i></div><div class="bd"><div class="ln" style="width:70%;height:14px;background:#D9DCF2"></div><div class="ln"></div><div class="ln" style="width:85%"></div><div class="cta"></div></div></div>'
+      '<div class="meter">Visitors who take action<div class="tr"><b></b></div></div><div style="font-size:12px;color:var(--mut);margin-top:6px">Example</div>'),
+     ('reputation-management', '#FF3D6E', 'star', 'Reviews on Autopilot', 'Every happy customer gets asked.',
+      f'<div class="who-row"><span class="av" style="background:#FF3D6E">{ic("chat")}</span><span>Review request<small>Sent after the job</small></span></div>'
+      '<div class="b in">Thanks for choosing us! Mind leaving a quick review?</div>'
+      f'<div class="stars" style="margin:14px 0 6px">{st}{st}{st}{st}{st}</div><b>New 5-star review</b>'),
+    ]
+    return '<div class="demos">' + ''.join(
+        (f'<a class="demo rv" href="/services/{slug}/" style="background:{c}">' if slug in LIVE else f'<div class="demo rv" style="background:{c}">') + f'<h3>{ic(i)}{E(t)}</h3><p>{E(sub)}</p><div class="screen">{scr}</div>' + ('</a>' if slug in LIVE else '</div>')
+        for slug, c, i, t, sub, scr in D) + '</div>'
+
+def build():
+    if os.path.isdir(OUT): shutil.rmtree(OUT)
+    shutil.copytree(os.path.join(os.path.dirname(__file__), 'assets'), os.path.join(OUT, 'assets'))
+    tabs = '<div class="tabs" role="toolbar" aria-label="Filter services"><button class="tab" data-cat="all" aria-pressed="true">All services</button>' + ''.join(
+        f'<button class="tab" data-cat="{k}" aria-pressed="false">{E(l)}</button>' for k, l, _ in CATS) + '</div>'
+    grid = '<div class="grid" id="explore">' + ''.join(card(s) for s in S) + '</div>'
+    home = head(f'{BRAND} | GoHighLevel Experts for Agencies & Businesses',
+                'GoHighLevel setup, workflow automation, funnels, AI voice and chat agents, SaaS mode, A2P registration, migrations and monthly support.', '/') + f"""
+<section class="hero"><div class="wrap"><div>
+<span class="eyebrow">{ic('spark')}GoHighLevel experts</span>
+<h1>Every GoHighLevel service, <span class="grad">built right.</span></h1>
+<p class="lead">Setup, funnels, automation, AI agents, SaaS mode and monthly support. One team that builds, tests and runs your whole GoHighLevel system.</p>
+<div class="cta-row"><a class="btn btn--orange" href="{BOOK}">Book a consultation <span class="free">— it's free</span> {ic('arrow')}</a><a class="btn btn--ghost" href="#explore-services">Explore {len(S)} services</a></div>
+<span class="note hand">{SQUIGGLE}free call, clear quote</span>
+<ul class="ticks"><li>{ic('check')}Work inside your own account</li><li>{ic('check')}Scope agreed before we start</li><li>{ic('check')}Tested before handover</li></ul>
+</div><div class="stage"><i class="dot d1"></i><i class="dot d2"></i><i class="dot d3"></i>{mascot('cat-dashboard','GHL Architects mascot showing a CRM dashboard', eager=True)}
+{chip('c1','phone','#22B455','Missed call texted back','Just now')}{chip('c2','calendar','#7B2FF2','Appointment booked','Thu, 1:00 PM')}
+{chip('c3','star','#F59E0B','New 5-star review','Google')}{chip('c4','dollar','#E5329E','Invoice paid','via text-to-pay')}
+</div></div></section>
+{marquee()}
+<section class="dark" id="demo"><div class="wrap"><div class="head rv"><h2><span class="hand">Demo</span> What we build for you</h2><p>Real GoHighLevel systems, working day and night.</p></div>{demo_cards()}</div></section>
+<section><div class="wrap"><div class="rows">
+<div class="row rv"><div class="art" style="--bgc:#FFE1C9">{mascot('cat-ai','GHL Architects mascot with a headset, ready to answer calls')}{chip('c2','phone','#E5329E','Call answered by AI','Booked for Thursday')}</div>
+<div><span class="eyebrow">{ic('spark')}AI agents</span><h2 style="margin-top:10px">Never miss a lead.<br>Day or night.</h2><p>Voice and chat AI that answers calls, replies to messages and books appointments straight into your calendar.</p>
+<ul><li><span class="ic-w">{ic('check')}</span>Voice AI receptionist</li><li><span class="ic-w">{ic('check')}</span>Chat AI on SMS, web chat, Facebook and Instagram</li><li><span class="ic-w">{ic('check')}</span>Hand-off to your team when needed</li></ul>
+<a class="btn btn--navy" href="/services/ai-voice-agents/">Explore AI agents {ic('arrow')}</a></div></div>
+<div class="row flip rv"><div class="art" style="--bgc:#E3DDFF">{mascot('cat-theme','GHL Architects mascot designing a branded dashboard')}{chip('c1','brand','#7B2FF2','Your brand, your domain','White-label ready')}</div>
+<div><span class="eyebrow">{ic('cloud')}Agency &amp; SaaS</span><h2 style="margin-top:10px">Build once.<br>Launch for every client.</h2><p>Snapshots, SaaS mode, white-label branding and custom themes, so every new client account launches in minutes under your brand.</p>
+<ul><li><span class="ic-w">{ic('check')}</span>Niche snapshots and deployment</li><li><span class="ic-w">{ic('check')}</span>SaaS mode, Stripe and rebilling</li><li><span class="ic-w">{ic('check')}</span>Custom dashboard themes</li></ul>
+<a class="btn btn--navy" href="/services/saas-mode-setup/">Explore agency services {ic('arrow')}</a></div></div>
+<div class="row rv"><div class="art" style="--bgc:#D6EEFF">{mascot('cat-va','GHL Architects mascot with a task checklist')}{chip('c4','check','#22B455','Task done','Workflow fixed and tested')}</div>
+<div><span class="eyebrow">{ic('user')}Ongoing support</span><h2 style="margin-top:10px">Your own GoHighLevel team.<br>On call every month.</h2><p>A dedicated specialist who knows your account handles builds, fixes and daily tasks, without you hiring in-house.</p>
+<ul><li><span class="ic-w">{ic('check')}</span>Dedicated GHL VA</li><li><span class="ic-w">{ic('check')}</span>Builds, fixes and daily tasks</li><li><span class="ic-w">{ic('check')}</span>Monthly summary of work</li></ul>
+<a class="btn btn--navy" href="/services/dedicated-ghl-va/">Explore support {ic('arrow')}</a></div></div>
+</div></div></section>
+<section id="explore-services"><div class="wrap"><div class="head rv"><span class="eyebrow">{ic('layers')}All services</span><h2 style="margin-top:10px">{len(S)} GoHighLevel services, one team</h2><p>Pick exactly what you need. Every service has its own page.</p></div>{tabs}{grid}</div></section>
+<section class="cream" id="how"><div class="wrap"><div class="head rv"><span class="eyebrow">{ic('rocket')}How it works</span><h2 style="margin-top:10px">From first call to launch</h2></div>{steps_html()}</div></section>
+<section><div class="wrap"><div class="head rv"><span class="eyebrow">{ic('team')}Who we work with</span><h2 style="margin-top:10px">Built for businesses and the agencies that serve them</h2></div>
+<div class="whos">
+<div class="whoc rv" style="background:var(--sky)">{ic('user')}<h3>Business owners</h3><p>Leads captured, followed up and booked without doing it all by hand. We set it up and keep it running.</p></div>
+<div class="whoc rv" style="background:var(--orange)">{ic('team')}<h3>Marketing agencies</h3><p>Snapshots, client builds and extra hands. We work behind your brand as your GoHighLevel team.</p></div>
+<div class="whoc rv" style="background:var(--purple)">{ic('cloud')}<h3>SaaS founders</h3><p>Selling GoHighLevel as your own software? We handle SaaS mode, white-label, onboarding and custom apps.</p></div>
+</div></div></section>
+<section class="lav" id="faq"><div class="wrap"><div class="head rv"><span class="eyebrow">{ic('chat')}FAQ</span><h2 style="margin-top:10px">Questions, answered</h2></div>{faq_html(HOME_FAQ)}</div></section>
+{band()}{faq_ld(HOME_FAQ)}""" + footer()
+    write('/', home)
+
+    hub = head(f'GoHighLevel Services | {BRAND}', f'{len(S)} GoHighLevel services: sub-account setup, workflow automation, funnels, AI voice and chat agents, SaaS mode and a dedicated GHL VA.', '/services/') + f"""
+<section class="hero" style="padding:60px 0 70px"><div class="wrap"><div><span class="eyebrow">{ic('layers')}All services</span>
+<h1>GoHighLevel services, <span class="grad">all in one place.</span></h1><p class="lead">Everything we build, grouped by what it does for you. Open any service to see exactly what's included.</p>
+<div class="cta-row"><a class="btn btn--orange" href="{BOOK}">Book a consultation <span class="free">— it's free</span> {ic('arrow')}</a></div></div>
+<div class="stage" style="min-height:360px">{mascot('cat-funnel','GHL Architects mascot building a funnel', eager=True)}{chip('c1','workflow','#F59E0B','Workflow live','Tested end to end')}{chip('c4','check','#22B455','Handover done','Walkthrough recorded')}</div></div></section>
+<section style="padding-top:64px"><div class="wrap">{tabs}{grid}</div></section>{band()}""" + footer()
+    write('/services/', hub)
+
+    for s in S:
+        bg, fg = TINT[s['cat']]; col = SOLID[s['cat']]
+        catname = next(c[1] for c in CATS if c[0] == s['cat'])
+        related = [x for x in S if x['cat'] == s['cat'] and x['slug'] != s['slug']][:3]
+        if len(related) < 3: related += [x for x in S if x['slug'] not in {r['slug'] for r in related} | {s['slug']}][:3 - len(related)]
+        faqs = s['faqs'] + [("How long does it take?", "It depends on the scope. After a short call we give you a clear timeline before we start."),
+                            ("What do you need from me?", "Access to your GoHighLevel account (or a user login), your branding and a quick call about how your business works.")]
+        palette = ['#1E7BFF', '#E5329E', '#7B2FF2', '#F59E0B', '#22B455', '#FF6100', '#0A1551', '#FF3D6E']
+        incl = ''.join(f'<div class="inc rv"><span class="ci" style="background:{palette[i % 8]}">{ic("check")}</span>{E(x)}</div>' for i, x in enumerate(s['includes']))
+        page = head(f'{s["name"]} | {BRAND}', s['short'], f'/services/{s["slug"]}/') + f"""
+<section class="hero shero"><div class="wrap"><div>
+<div class="crumbs"><a href="/">Home</a> / <a href="/services/">Services</a> / {E(s['name'])}</div>
+<span class="eyebrow">{ic(s['icon'])}{E(catname)}</span><h1>{E(s['h1'])}</h1><p class="lead">{E(s['intro'])}</p>
+<div class="cta-row"><a class="btn btn--orange" href="{BOOK}">Book a consultation <span class="free">— it's free</span> {ic('arrow')}</a><a class="btn btn--ghost" href="#included">What's included</a></div></div>
+<div class="stage">{mascot(CAT_BY_SLUG.get(s['slug'], 'cat-va'), 'GHL Architects mascot: ' + s['name'], eager=True)}
+{chip('c1', 'check', col, s['includes'][0], 'Included')}{chip('c4', 'check', '#22B455', s['includes'][1], 'Included')}</div></div></section>
+<section class="cream"><div class="wrap"><div class="head rv"><h2><span class="hand" style="color:var(--orange)">Sound familiar?</span> The problems we fix</h2></div>
+<div class="pains">{''.join(f'<div class="pain rv"><span class="x">{ic("x")}</span><h3>{E(a)}</h3><p>{E(b)}</p></div>' for a, b in s['pains'])}</div></div></section>
+<section id="included"><div class="wrap"><div class="head rv"><span class="eyebrow">{ic('check')}What's included</span><h2 style="margin-top:10px">Everything in {E(s['name'])}</h2><p>Each project is scoped to your business. These are the parts we typically cover.</p></div>
+<div class="incl">{incl}</div></div></section>
+<section class="lav"><div class="wrap split">
+<div class="fitbox rv"><h2>Is this right for you?</h2><ul>{''.join(f'<li>{ic("check")}{E(x)}</li>' for x in s['who'])}</ul><a class="btn btn--white" href="{BOOK}">Talk to us about your setup {ic('arrow')}</a></div>
+<div class="rv"><span class="eyebrow">{ic('rocket')}How it works</span><div class="mini" style="margin-top:14px">{''.join(f'<div class="st"><div><h3>{E(a)}</h3><p>{E(b)}</p></div></div>' for a, b in STEPS)}</div></div></div></section>
+<section><div class="wrap"><div class="head rv"><span class="eyebrow">{ic('chat')}FAQ</span><h2 style="margin-top:10px">{E(s['name'])} questions</h2></div>{faq_html(faqs)}</div></section>
+<section class="cream"><div class="wrap"><div class="head rv"><h2><span class="hand" style="color:var(--purple)">Often</span> paired with</h2></div><div class="grid">{''.join(card(r) for r in related)}</div></div></section>
+{band(f'Ready to start your {s["name"]} project?')}{faq_ld(faqs)}""" + footer()
+        write(f'/services/{s["slug"]}/', page)
+
+    book = head(f'Book a Consultation | {BRAND}', 'Book a free GoHighLevel consultation.', '/book/') + f"""
+<section class="hero" style="padding:56px 0 40px"><div class="wrap"><div><span class="eyebrow">{ic('calendar')}Free consultation</span><h1>Book a call with a <span class="grad">GoHighLevel expert.</span></h1>
+<p class="lead">Pick a time. We'll go through your setup and goals, and you'll get a clear plan and quote afterwards.</p>
+<ul class="ticks"><li>{ic('check')}Free, no obligation</li><li>{ic('check')}Clear quote after the call</li></ul></div>
+<div class="stage" style="min-height:340px">{mascot('cat-mail','GHL Architects mascot holding an envelope', eager=True)}</div></div></section>
+<section style="padding-top:40px"><div class="wrap"><div class="bookbox"><!-- CALENDAR EMBED: paste your GoHighLevel booking widget code here -->
+<p>Your booking calendar goes here.</p></div></div></section>""" + footer()
+    write('/book/', book)
+    # 404, robots, sitemap
+    write('/404/', head(f'Page not found | {BRAND}', 'Page not found.', '/404/') + f'''<section class="hero"><div class="wrap"><div><span class="eyebrow">404</span><h1>This page took a <span class="grad">coffee break.</span></h1>
+<p class="lead">The page you're looking for doesn't exist. Try our services or book a call.</p><div class="cta-row"><a class="btn btn--orange" href="/services/">See services {ic('arrow')}</a><a class="btn btn--ghost" href="/">Home</a></div></div>
+<div class="stage" style="min-height:320px">{mascot('cat-wave','GHL Architects mascot waving', eager=True)}</div></div></section>''' + footer())
+    os.replace(os.path.join(OUT, '404', 'index.html'), os.path.join(OUT, '404.html')); os.rmdir(os.path.join(OUT, '404'))
+    urls = ['/', '/services/', '/book/'] + [f'/services/{s["slug"]}/' for s in S]
+    with open(os.path.join(OUT, 'robots.txt'), 'w') as f:
+        f.write('User-agent: *\nAllow: /\n' + (f'Sitemap: {DOMAIN}/sitemap.xml\n' if DOMAIN else ''))
+    if DOMAIN:
+        with open(os.path.join(OUT, 'sitemap.xml'), 'w') as f:
+            f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join(f'<url><loc>{DOMAIN}{u}</loc></url>' for u in urls) + '</urlset>\n')
+    print('pages:', 4 + len(S))
+
+if __name__ == '__main__':
+    build()

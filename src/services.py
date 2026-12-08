@@ -1,0 +1,377 @@
+# GHL Architects: service catalogue.
+# Built from research of GoHighLevel service listings (Fiverr, Upwork, Contra) and GHL agencies
+# (e.g. GHL Scale Up, E2M, Ecosire). Copy is our own.
+
+CATS = [
+    ("build", "Build & setup", "Get your account set up properly the first time."),
+    ("ai", "AI & conversations", "Answer every call, chat and message, day or night."),
+    ("agency", "Agency & SaaS", "Run GoHighLevel as your own branded platform."),
+    ("deliver", "Messaging & deliverability", "Make sure your texts and emails actually arrive."),
+    ("connect", "Integrations & migration", "Connect your tools and move everything into one place."),
+    ("support", "Ongoing support", "Keep your system running and growing every month."),
+]
+
+S = []
+def svc(**k): S.append(k)
+
+# ---------------- BUILD ----------------
+svc(slug="gohighlevel-sub-account-setup", cat="build", icon="settings", name="GoHighLevel Sub-Account Setup",
+    short="A complete, ready-to-use sub-account: settings, phone, email, users, pipelines and the basics wired together.",
+    h1="GoHighLevel sub-account setup, done properly from day one",
+    intro="Most sub-accounts are half set up: a few pages, a broken form and no follow-up. We configure the whole sub-account so every lead is captured, tracked and followed up from the first day it goes live.",
+    pains=[("The sub-account was never finished", "The tools are there, but nothing is connected and leads still slip through."),
+           ("Settings are scattered and confusing", "Business profile, phone, email, domains, users and permissions all live in different places."),
+           ("You're not sure what's actually working", "Forms submit, but nobody knows where the lead went or who follows up.")],
+    includes=["Business profile, time zone and branding", "Phone number and call settings", "Sending email and domain connection", "Users, roles and permissions", "Custom fields, tags and custom values", "Pipelines and opportunity stages", "Lead capture forms and a booking calendar", "Core follow-up workflows, tested end to end"],
+    who=["Business owners new to GoHighLevel", "Teams whose sub-account setup stalled", "Agencies setting up a new client sub-account"],
+    faqs=[("Do I need my own GoHighLevel account?", "You need a sub-account, either from your own agency account or from the agency that provides your GoHighLevel. Everything we build stays in it."),
+          ("Can you start from a sub-account I've already partly set up?", "Yes. We review what's there, keep what works and rebuild what doesn't.")])
+
+svc(slug="crm-pipeline-setup", cat="build", icon="kanban", name="CRM & Pipeline Setup",
+    short="Pipelines, stages, tags and custom fields that match how you actually sell.",
+    h1="A CRM and pipeline that matches how you sell",
+    intro="Your pipeline should show at a glance where every deal stands. We design stages, fields and tags around your sales process, then automate the moves between them so your team stops updating things by hand.",
+    pains=[("Leads sit in one long list", "No stages, no owners, no way to see what needs attention today."),
+           ("Your team tracks deals in spreadsheets", "The CRM is out of date the moment someone forgets to update it."),
+           ("Nothing moves automatically", "Every stage change, task and reminder depends on someone remembering.")],
+    includes=["Sales process mapping", "Pipelines and stages for each offer", "Custom fields, tags and smart lists", "Lead source tracking", "Automatic stage moves and task creation", "Round-robin and owner assignment", "Opportunity values and win/loss reasons", "Team walkthrough recording"],
+    who=["Sales teams of any size", "Service businesses with several offers", "Agencies standardising client CRMs"],
+    faqs=[("Can you import my existing contacts?", "Yes. We clean and map your CSV or export into the right fields, tags and pipeline stages."),
+          ("Can different team members see different pipelines?", "Yes. We set user permissions so each person sees what they need.")])
+
+svc(slug="workflow-automation", cat="build", icon="workflow", name="Workflow Automation",
+    short="Follow-up, nurture, reminders and internal alerts that run on their own.",
+    h1="GoHighLevel workflow automation that runs without you",
+    intro="Workflows are where GoHighLevel earns its keep. We build the follow-up, nurture, reminder and internal-alert automations your business needs, with clean triggers and logic, and we test every path before it goes live.",
+    pains=[("Leads go cold because follow-up is manual", "By the time someone calls back, the lead has booked with a competitor."),
+           ("Your workflows are a tangle", "Duplicate triggers, broken waits and messages sent twice."),
+           ("You don't know which automations are firing", "Nothing is named, documented or tested.")],
+    includes=["Speed-to-lead follow-up (SMS, email, call)", "Missed-call text-back", "Long-term nurture sequences", "Appointment confirmations and reminders", "No-show and re-booking flows", "Internal notifications and task assignment", "If/else logic, goals and wait steps", "End-to-end testing and a naming system"],
+    who=["Any business that follows up with leads", "Teams with messy, inherited automations", "Agencies building repeatable client systems"],
+    faqs=[("Can you fix workflows I already have?", "Yes. We audit them, remove duplicates and broken steps, and rebuild them cleanly."),
+          ("Do you write the email and SMS copy too?", "Yes, we can write the messages, or use yours.")])
+
+svc(slug="funnels-landing-pages", cat="build", icon="funnel", name="Funnels & Landing Pages",
+    short="Lead, booking, sales and webinar funnels designed around one clear goal.",
+    h1="GoHighLevel funnels and landing pages built to convert",
+    intro="We design and build funnels inside GoHighLevel that move a visitor towards one clear action, whether that's a booked call, a form or a sale. Every funnel is mobile-ready and connected to your CRM and follow-up.",
+    pains=[("Your pages look dated or break on mobile", "Visitors leave before they even read the offer."),
+           ("Funnels aren't connected to anything", "Leads land in GoHighLevel with no follow-up and no tracking."),
+           ("You keep rebuilding the same pages", "Every campaign starts from a blank page.")],
+    includes=["Lead-capture and opt-in funnels", "Booking and application funnels", "Sales pages with order forms, bumps and upsells", "Webinar and event registration", "Thank-you and confirmation pages", "Mobile-first design and speed checks", "Pixel and conversion tracking", "Connected forms, tags and follow-up"],
+    who=["Coaches, consultants and course creators", "Local and service businesses", "Agencies needing funnels for clients"],
+    faqs=[("Can you copy a design I like?", "We can match a layout and style you like, using your own brand and content."),
+          ("Do you connect my domain?", "Yes. We connect your domain or subdomain and check that SSL is working.")])
+
+svc(slug="website-design", cat="build", icon="layout", name="Website Design",
+    short="Fast, mobile-ready websites built inside GoHighLevel and wired to your CRM.",
+    h1="Websites built in GoHighLevel, connected to everything",
+    intro="Keep your website, CRM and follow-up in one place. We design multi-page GoHighLevel websites with your branding, clear calls to action and forms that feed straight into your pipeline.",
+    pains=[("Your site lives on a separate platform", "Forms send emails instead of creating leads in your CRM."),
+           ("It's slow or hard to update", "Every change needs a developer."),
+           ("It doesn't turn visitors into enquiries", "No clear next step on any page.")],
+    includes=["Multi-page site design and build", "Mobile and tablet layouts", "Contact, quote and booking forms", "Chat widget placement", "On-page SEO basics (titles, meta, headings)", "Domain and SSL connection", "Blog setup (optional)", "Editing walkthrough for your team"],
+    who=["Local service businesses", "Professional services and clinics", "Agencies moving client sites into GoHighLevel"],
+    faqs=[("Can you rebuild my current site in GoHighLevel?", "Yes. See our migration service for moving an existing site over."),
+          ("Will I be able to edit it myself?", "Yes. It's built in the GoHighLevel builder, and we show you how to edit it.")])
+
+svc(slug="calendar-booking-setup", cat="build", icon="calendar", name="Calendars & Booking",
+    short="Booking calendars, round-robin, reminders and no-show follow-up.",
+    h1="Booking calendars that fill themselves",
+    intro="We set up GoHighLevel calendars so prospects can book in a few clicks, get reminded automatically and get chased if they don't show, across one person or a whole team.",
+    pains=[("Back-and-forth to find a time", "Leads go cold while you trade messages."),
+           ("No-shows waste your day", "Nobody reminds them, and nobody re-books them."),
+           ("Your team's calendars don't sync", "Double bookings and missed appointments.")],
+    includes=["Personal, round-robin and class calendars", "Google and Outlook calendar sync", "Availability, buffers and booking limits", "Booking forms with qualifying questions", "Confirmations and SMS/email reminders", "No-show and re-schedule workflows", "Calendar embeds on your site and funnels", "Payments at booking (optional)"],
+    who=["Consultants and coaches", "Clinics, salons and med spas", "Sales teams booking demos"],
+    faqs=[("Can people pay when they book?", "Yes, we can connect payments to the booking calendar."),
+          ("Can you set up booking for a whole team?", "Yes. Round-robin calendars share bookings across team members.")])
+
+svc(slug="memberships-courses-communities", cat="build", icon="book", name="Memberships, Courses & Communities",
+    short="Course portals, member areas and communities with payments and drip access.",
+    h1="Courses, memberships and communities in GoHighLevel",
+    intro="Host your course, member area or community in the same system that sells it. We build the portal, structure your lessons, connect payments and automate access so members get in the moment they pay.",
+    pains=[("Your course lives on yet another platform", "Another login, another bill, another integration to break."),
+           ("Access is granted by hand", "Members wait, and you lose time."),
+           ("Students drop off", "No reminders, no drip schedule, no community.")],
+    includes=["Course and membership portal setup", "Modules, lessons and drip schedules", "Product offers and access levels", "Checkout and payment connection", "Automatic access on purchase", "Welcome and progress emails", "Community groups and channels", "Client portal branding"],
+    who=["Course creators and coaches", "Membership and subscription businesses", "Agencies offering training to clients"],
+    faqs=[("Can you move my course from Kajabi or Teachable?", "Yes. See our migration service."),
+          ("Can members pay monthly?", "Yes. We can set up one-time, subscription or payment-plan offers.")])
+
+svc(slug="ecommerce-payments-setup", cat="build", icon="cart", name="E-commerce & Payments",
+    short="Online store, checkout, invoices, text-to-pay and payment integrations.",
+    h1="Take payments and sell online inside GoHighLevel",
+    intro="We connect your payment processor and set up products, checkouts, invoices and text-to-pay, so you can get paid from your funnels, store, calendar and conversations.",
+    pains=[("Payments live outside your CRM", "You can't see who paid without checking another tool."),
+           ("Chasing invoices takes hours", "No automatic reminders, no easy way to pay."),
+           ("Abandoned checkouts are lost", "Nobody follows up with people who almost bought.")],
+    includes=["Stripe, PayPal or other processor connection", "Products, prices and subscriptions", "Online store setup", "Order forms, bumps and upsells", "Invoices, estimates and text-to-pay", "Abandoned checkout follow-up", "Coupons and promo codes", "Payment-triggered workflows"],
+    who=["Product and digital sellers", "Service businesses that invoice", "Course and membership businesses"],
+    faqs=[("Which payment processors can you connect?", "Whichever GoHighLevel supports in your account, most commonly Stripe and PayPal."),
+          ("Can you set up recurring billing?", "Yes. Subscriptions and payment plans are included.")])
+
+svc(slug="reputation-management", cat="build", icon="star", name="Reputation Management",
+    short="Automated review requests, smart routing and Google Business Profile connection.",
+    h1="Get more 5-star reviews on autopilot",
+    intro="Reviews win local customers. We automate review requests after every job or visit, route happy customers to Google and unhappy ones to a private feedback form, and connect your Google Business Profile so you can reply from GoHighLevel.",
+    pains=[("You forget to ask for reviews", "Happy customers leave without saying anything."),
+           ("One bad review hurts", "Unhappy customers vent publicly before you hear about it."),
+           ("Replying is a chore", "Reviews sit unanswered for weeks.")],
+    includes=["Google Business Profile connection", "Review request workflows (SMS and email)", "Smart routing: happy to Google, unhappy to private feedback", "Follow-up for non-responders", "Review widget for your website", "AI-assisted review replies", "Review tracking in reporting", "Staff trigger (one tap after a job)"],
+    who=["Local service businesses", "Clinics, salons and med spas", "Agencies offering reviews to clients"],
+    faqs=[("Will this work for multiple locations?", "Yes. Each location can have its own profile and review link."),
+          ("Is review gating allowed?", "We set up routing that still lets every customer leave a public review, in line with Google's policies.")])
+
+svc(slug="reporting-dashboards", cat="build", icon="chart", name="Reporting & Dashboards",
+    short="Custom dashboards for leads, pipeline, calls, ads and revenue.",
+    h1="Dashboards that show what's actually working",
+    intro="We build GoHighLevel dashboards and reports around the numbers you care about: lead sources, pipeline value, appointments, calls and revenue, so you can make decisions without exporting spreadsheets.",
+    pains=[("You don't know where leads come from", "Ad spend goes up, but you can't tell what's paying off."),
+           ("Reports take hours to build", "You export, paste and format every week."),
+           ("Clients ask for numbers you can't show", "No clean report to send them.")],
+    includes=["Custom dashboard widgets", "Lead source and attribution setup", "Pipeline and revenue reporting", "Appointment and show-rate tracking", "Call reporting", "Ad reporting connection", "Scheduled report emails", "Client-ready agency reports"],
+    who=["Owners who want clear numbers", "Sales managers", "Agencies reporting to clients"],
+    faqs=[("Can you track which ads bring leads?", "Yes. We set up UTM and source tracking so attribution shows in your reports."),
+          ("Can clients see their own dashboard?", "Yes. We can set up dashboards inside each client's account.")])
+
+# ---------------- AI ----------------
+svc(slug="ai-voice-agents", cat="ai", icon="phone", name="AI Voice Agents",
+    short="An AI receptionist that answers calls, qualifies callers and books appointments 24/7.",
+    h1="AI voice agents that answer every call",
+    intro="Missed calls are missed revenue. We build GoHighLevel Voice AI agents that answer inbound calls, answer common questions, qualify callers and book them straight into your calendar, with call logs and transcripts in your CRM.",
+    pains=[("Calls go to voicemail after hours", "Callers hang up and ring the next business."),
+           ("Your team spends the day on repeat questions", "Hours, prices and directions, over and over."),
+           ("Hiring a receptionist is expensive", "And they can't work around the clock.")],
+    includes=["Voice AI agent setup in your account", "Call script and prompt design", "Knowledge base from your FAQs and website", "Qualifying questions and data capture", "Calendar booking during the call", "Call transfer to a human", "Post-call workflows and notes in the CRM", "Testing and tuning on real calls"],
+    who=["Service businesses that live on the phone", "Clinics, salons and med spas", "Agencies reselling AI receptionists"],
+    faqs=[("Does it sound robotic?", "We tune the voice, pace and script, and test on real calls before going live."),
+          ("Can it book appointments?", "Yes. It checks your calendar and books the caller during the call."),
+          ("Can you use other voice platforms?", "Yes. If native Voice AI isn't the right fit, we can connect platforms such as Vapi or Retell.")])
+
+svc(slug="conversation-ai-chatbots", cat="ai", icon="chat", name="Conversation AI & Chatbots",
+    short="AI that replies to SMS, website chat, Facebook and Instagram DMs and books appointments.",
+    h1="Conversation AI that replies in seconds",
+    intro="We set up GoHighLevel Conversation AI to reply to website chat, SMS, Facebook and Instagram messages instantly, answer questions from your own content, qualify leads and book them in, handing over to your team when it should.",
+    pains=[("Messages wait hours for a reply", "Leads who message at night have moved on by morning."),
+           ("DMs are scattered across apps", "Some never get answered at all."),
+           ("Your team answers the same questions all day", "Time that should go to closing.")],
+    includes=["Conversation AI bot setup", "Website chat widget", "SMS, Facebook and Instagram channels", "Training on your FAQs, services and website", "Lead qualification and data capture", "Appointment booking in chat", "Human hand-off rules", "Prompt tuning and testing"],
+    who=["Businesses that get lots of enquiries", "E-commerce and appointment businesses", "Agencies adding AI to client accounts"],
+    faqs=[("Will it make things up?", "We train it on your content and set clear rules on what it can and can't answer."),
+          ("Can my team take over a chat?", "Yes. We set hand-off rules and your team can step in anytime.")])
+
+svc(slug="ai-agent-studio", cat="ai", icon="spark", name="AI Agents & AI Workflows",
+    short="Custom AI agents and AI steps inside workflows for content, routing and follow-up.",
+    h1="Custom AI agents and AI-powered workflows",
+    intro="Beyond chat and calls, AI can sort leads, write follow-ups, summarise calls and update records. We build AI agents and AI workflow steps in GoHighLevel, and connect external AI tools when needed.",
+    pains=[("You know AI could help, but not where", "Lots of hype, no clear use."),
+           ("Leads need sorting before anyone calls", "Someone reads every form by hand."),
+           ("Notes and summaries never get written", "Context is lost between calls.")],
+    includes=["AI use-case review for your business", "AI agents built in Agent Studio", "AI workflow actions (classify, summarise, draft)", "Lead scoring and routing with AI", "Call and conversation summaries to the CRM", "External AI connections (OpenAI, Claude, Gemini)", "Guardrails and testing", "Documentation"],
+    who=["Teams that want practical AI", "Businesses with high lead volume", "Agencies building AI offers"],
+    faqs=[("Do I need a separate AI subscription?", "Native GoHighLevel AI is usage-based in your account. For external models you'd use your own API account."),
+          ("Can AI update contact records?", "Yes. We can map AI outputs into custom fields and tags.")])
+
+svc(slug="whatsapp-integration", cat="ai", icon="whatsapp", name="WhatsApp Integration",
+    short="WhatsApp connected to your inbox, workflows and templates.",
+    h1="WhatsApp inside your GoHighLevel inbox",
+    intro="If your customers live on WhatsApp, so should your follow-up. We connect WhatsApp to GoHighLevel so messages land in your shared inbox and can be sent from workflows with approved templates.",
+    pains=[("WhatsApp chats live on one person's phone", "Nobody else can see or reply."),
+           ("Follow-up is manual", "No templates, no automation."),
+           ("You're not sure what's allowed", "Template rules and opt-ins are confusing.")],
+    includes=["WhatsApp connection to GoHighLevel", "Business profile setup", "Message template creation and submission", "Inbox and team assignment", "WhatsApp steps in workflows", "Opt-in capture on forms", "Conversation AI on WhatsApp (optional)", "Testing"],
+    who=["Businesses with international customers", "Clinics and appointment businesses", "E-commerce brands"],
+    faqs=[("Is there an extra cost?", "WhatsApp in GoHighLevel is a paid add-on plus per-conversation fees, billed in your account."),
+          ("Can WhatsApp messages be automated?", "Yes, using approved templates in workflows.")])
+
+# ---------------- AGENCY & SAAS ----------------
+svc(slug="snapshot-creation", cat="agency", icon="layers", name="Snapshot Creation & Deployment",
+    short="Niche snapshots with funnels, workflows, pipelines and calendars, ready to load into any account.",
+    h1="Snapshots that launch a client account in minutes",
+    intro="A good snapshot turns a week of setup into a few clicks. We build niche snapshots with funnels, workflows, pipelines, calendars, forms and custom values, then deploy and update them across your client accounts.",
+    pains=[("Every new client starts from scratch", "Onboarding takes days and looks different every time."),
+           ("Your snapshot is out of date", "Old workflows, broken links and leftover test data."),
+           ("Updates don't reach existing clients", "Fixes only exist in one account.")],
+    includes=["Niche snapshot design", "Funnels, websites and forms", "Workflows and pipelines", "Calendars and reminders", "Custom values for quick personalisation", "Snapshot cleanup and testing", "Deployment to sub-accounts", "Snapshot update pushes"],
+    who=["Agencies serving one niche", "SaaS-mode agencies", "Consultants selling a done-for-you system"],
+    faqs=[("Can you clean up a snapshot I bought?", "Yes. We review it, remove what you don't need and fix what's broken."),
+          ("Can I sell the snapshot?", "Yes. It's built for you and you own it.")])
+
+svc(slug="saas-mode-setup", cat="agency", icon="cloud", name="SaaS Mode Setup",
+    short="Plans, pricing, Stripe rebilling and automatic account creation for reselling GoHighLevel.",
+    h1="Launch GoHighLevel as your own SaaS",
+    intro="SaaS Mode lets you sell GoHighLevel under your brand on a monthly plan. We configure your plans, pricing, Stripe billing, rebilling for phone, email and AI, and the automatic account creation that happens when someone signs up.",
+    pains=[("SaaS Mode settings are overwhelming", "Plans, features, rebilling and Stripe all have to line up."),
+           ("Sign-ups need manual work", "Accounts aren't created or loaded automatically."),
+           ("Usage costs eat your margin", "Phone, email and AI usage isn't being rebilled.")],
+    includes=["SaaS plan and feature configuration", "Pricing and trial settings", "Stripe connection and products", "Rebilling for phone, email and AI usage", "Automatic sub-account creation", "Snapshot loaded on sign-up", "Checkout and onboarding funnel", "Client welcome and onboarding emails"],
+    who=["Agencies on the Agency Pro plan", "Consultants launching a niche SaaS", "Agencies moving clients to subscriptions"],
+    faqs=[("Which GoHighLevel plan do I need?", "SaaS Mode needs HighLevel's Agency Pro plan."),
+          ("Can you set up my pricing page and checkout?", "Yes. That's part of the setup.")])
+
+svc(slug="white-label-branding", cat="agency", icon="brand", name="White-Label Branding",
+    short="Your domain, logo, colors and branded login so clients only see your brand.",
+    h1="White-label GoHighLevel under your own brand",
+    intro="Your clients should log in to your software, not someone else's. We set up your branded app domain, logo, colors, login page, support details and sender settings so the whole experience carries your brand.",
+    pains=[("Clients see the wrong brand", "It feels like you're reselling someone else's tool."),
+           ("DNS and domains are confusing", "CNAMEs, SSL and subdomains never quite work."),
+           ("Emails come from the wrong place", "Notifications don't match your brand.")],
+    includes=["Custom app domain and DNS setup", "Logo, favicon and brand colors", "Branded login page", "Support email and help links", "Branded sender and notification settings", "White-label mobile app guidance", "Branding inside client sub-accounts", "Final check from a client's view"],
+    who=["Agencies reselling GoHighLevel", "SaaS-mode agencies", "Consultants with their own platform brand"],
+    faqs=[("Do I need access to my domain provider?", "Yes, or you can give us the DNS records to add. We guide you through it."),
+          ("Can you brand the mobile app?", "We can guide you through the white-label app options available on your plan.")])
+
+svc(slug="dashboard-theme-customization", cat="agency", icon="palette", name="Dashboard & Theme Customization",
+    short="Custom CSS and JavaScript themes, layouts and login pages for a premium software feel.",
+    h1="A custom GoHighLevel dashboard theme",
+    intro="Colors and a logo are just the start. We design custom CSS and JavaScript themes for your agency dashboard and client accounts: layout, navigation, typography, login page and dashboard banners, using only GoHighLevel's supported custom code settings.",
+    pains=[("Your platform looks like everyone else's", "Clients can tell it's off-the-shelf."),
+           ("The interface overwhelms clients", "Too many menus, not enough clarity."),
+           ("You tried CSS and broke something", "Layouts shift every time GoHighLevel updates.")],
+    includes=["Custom theme design", "Custom CSS for agency and sub-accounts", "Custom JavaScript enhancements", "Branded login page", "Sidebar and navigation styling", "Dashboard banners and widgets", "Light and dark versions (optional)", "Update checks after platform changes"],
+    who=["White-label and SaaS agencies", "Agencies with a strong brand", "Consultants selling a premium platform"],
+    faqs=[("Will a GoHighLevel update break my theme?", "Updates can change the interface. We write resilient CSS and offer update checks."),
+          ("Is custom code safe?", "Yes. We only use GoHighLevel's built-in Custom CSS and JS settings.")])
+
+svc(slug="client-onboarding-automation", cat="agency", icon="rocket", name="Client Onboarding Automation",
+    short="Sign-up to live account: forms, account creation, snapshot loading and welcome sequences.",
+    h1="Automate client onboarding from sign-up to launch",
+    intro="We build an onboarding system that takes a new client from payment to a ready account: intake forms, automatic account creation, snapshot loading, task assignment and welcome emails, so nothing depends on memory.",
+    pains=[("Onboarding takes days of back-and-forth", "Chasing logins, logos and details by email."),
+           ("Every client gets a different experience", "Steps are missed depending on who's handling it."),
+           ("You can't see where each client is stuck", "No pipeline for onboarding.")],
+    includes=["Onboarding intake forms", "Automatic sub-account creation", "Snapshot loading and custom values", "Onboarding pipeline and tasks", "Welcome emails and SMS", "Asset collection (logos, access, details)", "Kick-off call booking", "Internal alerts for your team"],
+    who=["Agencies onboarding clients every month", "SaaS-mode agencies", "Done-for-you service providers"],
+    faqs=[("Can it collect files from clients?", "Yes. Forms can collect uploads such as logos and documents."),
+          ("Does it work with SaaS Mode?", "Yes. It can run from a SaaS sign-up or a manual sale.")])
+
+svc(slug="custom-app-development", cat="agency", icon="code", name="Custom App Development",
+    short="Private and marketplace apps, custom workflow actions and OAuth integrations.",
+    h1="Custom GoHighLevel apps and marketplace development",
+    intro="When native features aren't enough, we build custom apps on the GoHighLevel API: private apps for your agency, marketplace-ready apps, custom workflow actions and triggers, and custom payment or conversation providers.",
+    pains=[("GoHighLevel can't do one thing you need", "And it holds up your whole process."),
+           ("Zapier chains are fragile and expensive", "One broken step stops everything."),
+           ("You have an app idea for the marketplace", "But no developer who knows the platform.")],
+    includes=["Requirements and technical scoping", "OAuth 2.0 app setup", "Custom workflow actions and triggers", "Webhook handling", "Custom settings pages inside GoHighLevel", "Marketplace submission support", "Hosting and deployment", "Documentation and handover"],
+    who=["Agencies with unique processes", "SaaS founders building on GoHighLevel", "Businesses outgrowing Zapier"],
+    faqs=[("Do you build on the current API?", "Yes, we build on HighLevel's current API with OAuth."),
+          ("How long does a custom app take?", "It depends on scope. We give you a timeline after scoping.")])
+
+# ---------------- DELIVERABILITY ----------------
+svc(slug="a2p-10dlc-registration", cat="deliver", icon="shield", name="A2P 10DLC Registration",
+    short="Brand and campaign registration, compliant opt-ins and fixes for rejected applications.",
+    h1="A2P 10DLC registration that gets approved",
+    intro="US carriers filter texts from unregistered numbers. We prepare and submit your A2P 10DLC brand and campaign registration, make your website and forms compliant, and fix rejected applications so your SMS reaches people.",
+    pains=[("Your texts aren't being delivered", "Messages fail or get filtered by carriers."),
+           ("Your registration was rejected", "And the reason isn't clear."),
+           ("Compliance rules are confusing", "Opt-in language, privacy policy and sample messages all matter.")],
+    includes=["Brand registration preparation", "Campaign use-case and sample messages", "Opt-in language on forms", "Privacy policy and terms updates", "Submission in your account", "Rejection review and resubmission", "Toll-free verification (if needed)", "SMS testing after approval"],
+    who=["Any business texting US customers", "Agencies registering client accounts", "Businesses with rejected applications"],
+    faqs=[("How long does approval take?", "It varies by carrier review. We make sure the submission is complete so it isn't delayed by fixable issues."),
+          ("Can you fix a rejected registration?", "Yes. We review the rejection, correct the issues and resubmit.")])
+
+svc(slug="email-deliverability", cat="deliver", icon="mail", name="Email Deliverability Setup",
+    short="Dedicated sending domain, SPF, DKIM and DMARC, and fixes for emails landing in spam.",
+    h1="Get your emails out of spam",
+    intro="Great emails don't matter if they land in spam. We set up a dedicated sending domain, authenticate it with SPF, DKIM and DMARC, clean up your sending practices and check your placement.",
+    pains=[("Your emails land in spam", "Or don't arrive at all."),
+           ("You're sending from a shared domain", "Your reputation depends on everyone else's."),
+           ("DNS records are a mystery", "SPF, DKIM and DMARC are set wrong or missing.")],
+    includes=["Dedicated sending domain setup", "SPF, DKIM and DMARC records", "SMTP or LC Email configuration", "Sender name and reply-to setup", "List hygiene and bounce handling", "Unsubscribe and compliance checks", "Inbox placement testing", "Warm-up guidance"],
+    who=["Businesses sending email campaigns", "Agencies managing many sending domains", "Anyone whose emails go to spam"],
+    faqs=[("Do I need access to my DNS?", "Yes, or you can send us the records to add, and we guide you."),
+          ("Will this fix spam completely?", "It fixes the technical side. Content and list quality also matter, and we advise on both.")])
+
+# ---------------- CONNECT ----------------
+svc(slug="api-integrations", cat="connect", icon="plug", name="Integrations, API & Webhooks",
+    short="Connect GoHighLevel to your other tools with Zapier, Make, n8n, webhooks or the API.",
+    h1="Connect GoHighLevel to the rest of your stack",
+    intro="We connect GoHighLevel to the tools you already use, from ad platforms and payment tools to accounting, spreadsheets and custom software, using native integrations, Zapier, Make, n8n, webhooks or the API.",
+    pains=[("Your tools don't talk to each other", "Data is copied by hand between systems."),
+           ("Integrations break silently", "Nobody notices until leads go missing."),
+           ("You need two-way sync", "And a simple trigger won't do it.")],
+    includes=["Integration review and mapping", "Native integrations (Facebook, Google, Stripe and more)", "Zapier, Make and n8n scenarios", "Inbound and outbound webhooks", "API connections and custom field mapping", "Two-way data sync", "Error alerts and logging", "Documentation"],
+    who=["Businesses with several tools", "Agencies integrating client systems", "Teams replacing manual data entry"],
+    faqs=[("Which is better, Zapier, Make or n8n?", "It depends on volume, cost and complexity. We recommend the right one for each job."),
+          ("Can you connect a custom database?", "Yes, via webhooks or the API.")])
+
+svc(slug="migration-to-gohighlevel", cat="connect", icon="move", name="Migration to GoHighLevel",
+    short="Move funnels, sites, courses, contacts and automations from ClickFunnels, Kajabi, HubSpot and more.",
+    h1="Move everything to GoHighLevel without losing a thing",
+    intro="We migrate your funnels, websites, courses, contacts and automations from platforms like ClickFunnels, Kajabi, HubSpot, ActiveCampaign, WordPress and Wix, rebuild them properly in GoHighLevel and switch over with minimal downtime.",
+    pains=[("You're paying for too many tools", "And none of them share data."),
+           ("Migration feels risky", "You're worried about losing contacts, pages or students."),
+           ("Automations won't copy over", "They have to be rebuilt by someone who knows both platforms.")],
+    includes=["Migration plan and inventory", "Contact import with tags and fields", "Funnel and website rebuild", "Course and member migration", "Automation and email sequence rebuild", "Domain and DNS switch-over", "Payment and integration reconnection", "Post-launch checks"],
+    who=["ClickFunnels, Kajabi and Kartra users", "HubSpot, ActiveCampaign and Keap users", "WordPress and Wix site owners"],
+    faqs=[("Which platforms can you migrate from?", "Most platforms with an export, including ClickFunnels, Kajabi, HubSpot, ActiveCampaign, Keap, Mailchimp, WordPress and Wix."),
+          ("Will my site go down?", "We build everything first, test it, then switch your domain over at a planned time.")])
+
+svc(slug="account-migration-transfer", cat="connect", icon="copy", name="Account Transfer & Cloning",
+    short="Move or clone funnels, workflows and sub-accounts between GoHighLevel accounts.",
+    h1="Transfer and clone between GoHighLevel accounts",
+    intro="Moving to a new agency account, splitting a business or duplicating a setup for a new location? We transfer and clone sub-accounts, funnels, workflows and assets between GoHighLevel accounts cleanly.",
+    pains=[("You're changing agency accounts", "And don't want to rebuild everything."),
+           ("You're opening a new location", "It needs the same setup as the first."),
+           ("Cloned assets break", "Links, forms and workflows point to the old account.")],
+    includes=["Asset inventory", "Snapshot-based transfer", "Funnel and website cloning", "Workflow cloning and re-linking", "Contacts and custom field transfer", "Calendar and form reconnection", "Domain reassignment", "Full testing in the new account"],
+    who=["Businesses changing agencies", "Multi-location businesses", "Agencies consolidating accounts"],
+    faqs=[("Do contacts move with a snapshot?", "No, snapshots don't include contacts. We export and import them separately."),
+          ("Will my links still work?", "We re-link forms, calendars and workflows and test them in the new account.")])
+
+# ---------------- SUPPORT ----------------
+svc(slug="audit-troubleshooting", cat="support", icon="search", name="Audit & Troubleshooting",
+    short="A full review of your account with fixes for broken workflows, forms and integrations.",
+    h1="A GoHighLevel audit and fix",
+    intro="Something isn't working and you're not sure what. We review your whole account, from workflows, forms and calendars to integrations, messaging and tracking, find what's broken or missing, and fix it.",
+    pains=[("Leads are going missing", "Forms submit, but nothing happens next."),
+           ("Automations misfire", "Messages send twice, or not at all."),
+           ("You inherited someone else's setup", "Nobody knows how it works.")],
+    includes=["Full account review", "Workflow and trigger audit", "Form, calendar and funnel checks", "Messaging and deliverability check", "Integration and tracking check", "Prioritised list of fixes", "Fixes carried out", "Recorded walkthrough of findings"],
+    who=["Anyone with a messy or broken account", "New owners of an inherited setup", "Agencies reviewing client accounts"],
+    faqs=[("Will you fix the issues or just list them?", "Both. You get a clear list, and we fix the issues."),
+          ("Do I need to be on a call?", "No. We can work from access and send a recorded walkthrough.")])
+
+svc(slug="dedicated-ghl-va", cat="support", icon="user", name="Dedicated GHL VA",
+    short="A dedicated GoHighLevel specialist on a monthly plan for builds, fixes and daily tasks.",
+    h1="A dedicated GoHighLevel VA for your business",
+    intro="Get a GoHighLevel specialist who knows your account and handles builds, changes, fixes and day-to-day tasks every month, without hiring in-house or chasing a new freelancer each time.",
+    pains=[("You chase a new freelancer for every task", "And explain your setup from scratch."),
+           ("Small changes pile up", "Nobody has time to do them."),
+           ("Hiring in-house is costly", "And hard to find someone who knows GoHighLevel well.")],
+    includes=["A dedicated GHL specialist", "Builds and changes on request", "Workflow monitoring and fixes", "Sub-account setup and snapshot deployment", "Pipeline and contact management", "Campaign setup", "Shared task board and updates", "Monthly summary of work"],
+    who=["Busy owners using GoHighLevel daily", "Agencies needing extra hands", "Teams without in-house GHL skills"],
+    faqs=[("Is it part-time or full-time?", "Both options are available. We match the hours to your workload."),
+          ("Can I cancel?", "Plans are monthly.")])
+
+svc(slug="white-label-fulfillment-team", cat="support", icon="team", name="White-Label Fulfilment Team",
+    short="A behind-the-scenes GHL team: builders, automation experts and designers for your agency.",
+    h1="A white-label GoHighLevel team for your agency",
+    intro="Sell more without hiring. Our team works behind your brand as your GoHighLevel department, building funnels, automations, snapshots and AI for your clients, while you keep the client relationship.",
+    pains=[("You're turning work away", "Or delivering late because the team is stretched."),
+           ("Hiring and training takes months", "And GoHighLevel skills are hard to find."),
+           ("Quality varies between freelancers", "Every build looks different.")],
+    includes=["Funnel and website builders", "Automation and CRM specialists", "AI agent builders", "Designers", "Project management", "Your brand only (white-label)", "Agreed scope and turnaround", "Quality checks before handover"],
+    who=["Marketing agencies", "SaaS-mode agencies", "Consultants who sell GoHighLevel builds"],
+    faqs=[("Will my clients know you're involved?", "No. We work under your brand."),
+          ("How do we hand over work?", "Through a shared project board, with an agreed scope for each job.")])
+
+svc(slug="training-consulting", cat="support", icon="cap", name="Training & Strategy Calls",
+    short="One-to-one calls to plan your setup, train your team or solve a specific problem.",
+    h1="GoHighLevel training and strategy",
+    intro="Sometimes you need someone to show you. We run one-to-one calls to plan your GoHighLevel setup, train your team on the tools they use, or work through a specific problem live.",
+    pains=[("Your team doesn't use the CRM", "Because nobody showed them how."),
+           ("You don't know where to start", "There are too many features."),
+           ("Tutorials don't match your setup", "Generic videos don't answer your question.")],
+    includes=["Setup planning sessions", "Team training on your own account", "Live problem-solving", "Recorded sessions", "Written next steps", "Process documentation (optional)"],
+    who=["New GoHighLevel users", "Teams rolling out the CRM", "Agency owners planning their setup"],
+    faqs=[("Are sessions recorded?", "Yes, you get the recording."),
+          ("Can you train my whole team?", "Yes, sessions can include your team.")])
+
+assert len({s['slug'] for s in S}) == len(S)
+
+# Services live on the site now. Add a slug here to publish its page.
+LIVE = ["ai-voice-agents", "conversation-ai-chatbots", "workflow-automation", "funnels-landing-pages",
+        "gohighlevel-sub-account-setup", "saas-mode-setup", "dedicated-ghl-va"]
+assert all(any(x["slug"] == l for x in S) for l in LIVE)
