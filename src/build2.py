@@ -1,3 +1,4 @@
+import json
 """GHL Architects site v2: Jotform-style polish (gradient hero, floating UI cards, bold colour-block demo cards,
 handwritten accents, scroll reveals, marquee). Content comes from services.py."""
 import os, json, shutil
@@ -7,6 +8,9 @@ CATS = [c for c in ALL_CATS if any(x['cat'] == c[0] for x in S)]
 from build import I, ic, TINT, CAT_BY_SLUG, STEPS, HOME_FAQ, faq_ld, E, BOOK, BRAND, OUT, write
 
 DOMAIN = 'https://ghlarchitects.com'
+EMAIL = 'hello@ghlarchitects.com'
+PHONE = '+17253271106'
+PHONE_D = '+1 (725) 327-1106'
 I['dollar'] = '<path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>'
 I['mic'] = '<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M19 10v1a7 7 0 0 1-14 0v-1M12 18v4"/>'
 I['bolt'] = '<path d="M13 2 3 14h9l-1 8 10-12h-9z"/>'
@@ -244,6 +248,8 @@ footer a{color:var(--text);text-decoration:none}footer a:hover{color:var(--blue2
 .ty-step h3{margin:0 0 6px;font-size:19px;color:#fff}.ty-step p{margin:0;opacity:.92;line-height:1.55}
 .ty-check{width:74px;height:74px;border-radius:50%;background:#22B455;color:#fff;display:grid;place-items:center;box-shadow:0 0 0 10px rgba(34,180,85,.15);animation:pop .6s both;margin-bottom:18px}.ty-check svg{width:38px;height:38px;stroke-width:3}
 @media (max-width:800px){.ty-steps{grid-template-columns:1fr}.ty-check{margin:0 auto 18px}}
+.fcontact{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:8px}.fcontact a{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--navy)}.fcontact svg{width:17px;height:17px;color:var(--blue2)}
+.reach{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:18px}.reach .btn{border:1px solid var(--line)}.reach svg{width:18px;height:18px;color:var(--blue2)}
 /* showcase */
 .show-top{display:flex;justify-content:space-between;align-items:end;gap:18px;flex-wrap:wrap;margin-bottom:26px}.show-top .head{margin:0;text-align:left}
 .arrows{display:flex;gap:10px}.arrows button{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--navy);cursor:pointer;display:grid;place-items:center;transition:.2s}.arrows button:hover{background:var(--navy);color:#fff}.arrows svg{width:20px;height:20px}
@@ -296,7 +302,7 @@ def head(title, desc, path):
 <script>document.documentElement.classList.add('js')</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Caveat:wght@700&display=swap" rel="stylesheet">
-<style>{CSS}</style></head><body>
+<style>{CSS}</style>{'<script type="application/ld+json">' + json.dumps({"@context":"https://schema.org","@type":"Organization","name":"GHL Architects","url":DOMAIN,"logo":DOMAIN+"/assets/icon-512.png","email":EMAIL,"telephone":PHONE,"contactPoint":{"@type":"ContactPoint","telephone":PHONE,"email":EMAIL,"contactType":"customer service"}}) + '</script>' if path=='/' else ''}</head><body>
 <header class="top"><div class="wrap">{LOGO}
 <nav class="nav"><a href="/services/">Services</a><a href="/#demo">What we build</a><a href="/#how">How it works</a><a href="/#faq">FAQ</a>
 <a class="btn btn--orange" href="{BOOK}"><span>Book a<span class="full"> consultation</span><span class="short"> call</span></span></a></nav></div></header>
@@ -306,6 +312,7 @@ def footer():
     def lst(keys): return ''.join(f'<li><a href="/services/{s["slug"]}/">{E(s["name"])}</a></li>' for s in S if s['cat'] in keys)
     return f"""<footer><div class="wrap"><div class="fgrid">
 <div>{LOGO}<p style="margin:16px 0 0;max-width:300px">GoHighLevel setup, automation, AI and support for agencies and businesses.</p>
+<ul class="fcontact"><li><a href="mailto:{EMAIL}">{ic('mail')}{EMAIL}</a></li><li><a href="tel:{PHONE}">{ic('phone')}{PHONE_D}</a></li></ul>
 <p style="margin:20px 0 0"><a class="btn btn--orange" href="{BOOK}">Book a consultation</a></p></div>
 <div><h4>Build &amp; setup</h4><ul>{lst(['build'])}</ul></div>
 <div><h4>AI, agency &amp; SaaS</h4><ul>{lst(['ai','agency'])}</ul></div>
@@ -469,7 +476,7 @@ def build():
 <div class="stage" style="min-height:340px">{mascot('cat-wave','GHL Architects mascot waving hello', eager=True)}</div></div></section>
 <section class="cream"><div class="wrap"><div class="head rv"><h2><span class="hand" style="color:var(--orange)">Next</span> What happens now</h2></div>
 <div class="ty-steps">{''.join(f'<div class="ty-step rv" style="background:{c}"><span class="n">{i+1}</span><h3>{E(a)}</h3><p>{E(b)}</p></div>' for i,(c,a,b) in enumerate(steps))}</div></div></section>
-<section id="kickoff"><div class="wrap"><div class="head rv"><span class="eyebrow">{ic('calendar')}Kickoff call</span><h2 style="margin-top:10px">Pick a time that suits you</h2><p>30 minutes. Bring any logins or examples you want us to look at.</p></div>{cal}</div></section>""" + footer()
+<section id="kickoff"><div class="wrap"><div class="head rv"><span class="eyebrow">{ic('calendar')}Kickoff call</span><h2 style="margin-top:10px">Pick a time that suits you</h2><p>30 minutes. Bring any logins or examples you want us to look at.</p></div>{cal}<p style="text-align:center;margin-top:30px;color:var(--mut)">Questions about your order? Reach us any time.</p><div class="reach"><a class="btn btn--white" href="mailto:{EMAIL}">{ic('mail')}{EMAIL}</a><a class="btn btn--white" href="tel:{PHONE}">{ic('phone')}{PHONE_D}</a></div></div></section>""" + footer()
     write('/thank-you/', ty)
 
     steps2 = [('#1E7BFF','Check your email','Your receipt from Whop is on the way. Check spam if you don\'t see it in a few minutes.'),
@@ -483,7 +490,7 @@ def build():
 <section class="cream" id="next"><div class="wrap"><div class="head rv"><h2><span class="hand" style="color:var(--orange)">Next</span> What happens now</h2></div>
 <div class="ty-steps">{''.join(f'<div class="ty-step rv" style="background:{c}"><span class="n">{i+1}</span><h3>{E(a)}</h3><p>{E(b)}</p></div>' for i,(c,a,b) in enumerate(steps2))}</div></div></section>
 <section><div class="wrap"><div class="head rv"><span class="eyebrow">{ic('chat')}Questions?</span><h2 style="margin-top:10px">Need to talk before we start?</h2><p>Book a quick follow-up call any time.</p>
-<div class="cta-row" style="justify-content:center;margin-top:18px"><a class="btn btn--orange" href="{BOOK}">Book a follow-up call {ic('arrow')}</a></div></div></div></section>""" + footer()
+<div class="cta-row" style="justify-content:center;margin-top:18px"><a class="btn btn--orange" href="{BOOK}">Book a follow-up call {ic('arrow')}</a></div><p style="margin-top:22px">Or reach us directly:</p><div class="reach"><a class="btn btn--white" href="mailto:{EMAIL}">{ic('mail')}{EMAIL}</a><a class="btn btn--white" href="tel:{PHONE}">{ic('phone')}{PHONE_D}</a></div></div></div></section>""" + footer()
     write('/welcome/', wl)
     # 404, robots, sitemap
     write('/404/', head(f'Page not found | {BRAND}', 'Page not found.', '/404/') + f'''<section class="hero"><div class="wrap"><div><span class="eyebrow">404</span><h1>This page took a <span class="grad">coffee break.</span></h1>
