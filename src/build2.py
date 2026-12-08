@@ -241,7 +241,7 @@ footer a{color:var(--text);text-decoration:none}footer a:hover{color:var(--blue2
 /* thank you */
 .ty-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:1000px;margin:0 auto}
 .ty-step{border-radius:20px;padding:26px;color:#fff}.ty-step .n{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.22);font-weight:800;margin-bottom:14px}
-.ty-step h3{margin:0 0 6px;font-size:19px}.ty-step p{margin:0;opacity:.92;line-height:1.55}
+.ty-step h3{margin:0 0 6px;font-size:19px;color:#fff}.ty-step p{margin:0;opacity:.92;line-height:1.55}
 .ty-check{width:74px;height:74px;border-radius:50%;background:#22B455;color:#fff;display:grid;place-items:center;box-shadow:0 0 0 10px rgba(34,180,85,.15);animation:pop .6s both;margin-bottom:18px}.ty-check svg{width:38px;height:38px;stroke-width:3}
 @media (max-width:800px){.ty-steps{grid-template-columns:1fr}.ty-check{margin:0 auto 18px}}
 /* showcase */
@@ -471,6 +471,20 @@ def build():
 <div class="ty-steps">{''.join(f'<div class="ty-step rv" style="background:{c}"><span class="n">{i+1}</span><h3>{E(a)}</h3><p>{E(b)}</p></div>' for i,(c,a,b) in enumerate(steps))}</div></div></section>
 <section id="kickoff"><div class="wrap"><div class="head rv"><span class="eyebrow">{ic('calendar')}Kickoff call</span><h2 style="margin-top:10px">Pick a time that suits you</h2><p>30 minutes. Bring any logins or examples you want us to look at.</p></div>{cal}</div></section>""" + footer()
     write('/thank-you/', ty)
+
+    steps2 = [('#1E7BFF','Check your email','Your receipt from Whop is on the way. Check spam if you don\'t see it in a few minutes.'),
+              ('#7B2FF2','Send us what we need','We\'ll email you a short onboarding list: account access, brand files and anything we agreed on the call.'),
+              ('#FF6100','We start building','We work to the plan and timeline from your call, and keep you updated as we go.')]
+    wl = head(f'Welcome Aboard | {BRAND}', 'Thank you for your purchase.', '/welcome/').replace('<meta charset="utf-8">', '<meta charset="utf-8"><meta name="robots" content="noindex, nofollow">', 1) + f"""
+<section class="hero" style="padding:56px 0 50px"><div class="wrap"><div><div class="ty-check">{ic('check')}</div><span class="eyebrow">{ic('check')}Payment received</span><h1>Great to have you. <span class="grad">Let's build it.</span></h1>
+<p class="lead">Thanks for the call and for your purchase. Your order is confirmed and we're getting your project ready now.</p>
+<div class="cta-row"><a class="btn btn--orange" href="#next">See what happens next {ic('arrow')}</a></div></div>
+<div class="stage" style="min-height:340px">{mascot('cat-wave','GHL Architects mascot waving hello', eager=True)}</div></div></section>
+<section class="cream" id="next"><div class="wrap"><div class="head rv"><h2><span class="hand" style="color:var(--orange)">Next</span> What happens now</h2></div>
+<div class="ty-steps">{''.join(f'<div class="ty-step rv" style="background:{c}"><span class="n">{i+1}</span><h3>{E(a)}</h3><p>{E(b)}</p></div>' for i,(c,a,b) in enumerate(steps2))}</div></div></section>
+<section><div class="wrap"><div class="head rv"><span class="eyebrow">{ic('chat')}Questions?</span><h2 style="margin-top:10px">Need to talk before we start?</h2><p>Book a quick follow-up call any time.</p>
+<div class="cta-row" style="justify-content:center;margin-top:18px"><a class="btn btn--orange" href="{BOOK}">Book a follow-up call {ic('arrow')}</a></div></div></div></section>""" + footer()
+    write('/welcome/', wl)
     # 404, robots, sitemap
     write('/404/', head(f'Page not found | {BRAND}', 'Page not found.', '/404/') + f'''<section class="hero"><div class="wrap"><div><span class="eyebrow">404</span><h1>This page took a <span class="grad">coffee break.</span></h1>
 <p class="lead">The page you're looking for doesn't exist. Try our services or book a call.</p><div class="cta-row"><a class="btn btn--orange" href="/services/">See services {ic('arrow')}</a><a class="btn btn--ghost" href="/">Home</a></div></div>
