@@ -238,6 +238,12 @@ footer a{color:var(--text);text-decoration:none}footer a:hover{color:var(--blue2
 .legal{margin-top:44px;padding-top:20px;border-top:1px solid var(--line);font-size:13.5px;color:var(--mut);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .bookbox{max-width:780px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:20px;padding:32px;min-height:420px;display:grid;place-items:center;text-align:center;box-shadow:0 24px 50px -30px rgba(10,21,81,.4)}
 .bookbox.cal{display:block;padding:12px;max-width:980px;min-height:640px}.bookbox.cal iframe{display:block;width:100%;min-height:620px}
+/* thank you */
+.ty-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:1000px;margin:0 auto}
+.ty-step{border-radius:20px;padding:26px;color:#fff}.ty-step .n{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.22);font-weight:800;margin-bottom:14px}
+.ty-step h3{margin:0 0 6px;font-size:19px}.ty-step p{margin:0;opacity:.92;line-height:1.55}
+.ty-check{width:74px;height:74px;border-radius:50%;background:#22B455;color:#fff;display:grid;place-items:center;box-shadow:0 0 0 10px rgba(34,180,85,.15);animation:pop .6s both;margin-bottom:18px}.ty-check svg{width:38px;height:38px;stroke-width:3}
+@media (max-width:800px){.ty-steps{grid-template-columns:1fr}.ty-check{margin:0 auto 18px}}
 /* showcase */
 .show-top{display:flex;justify-content:space-between;align-items:end;gap:18px;flex-wrap:wrap;margin-bottom:26px}.show-top .head{margin:0;text-align:left}
 .arrows{display:flex;gap:10px}.arrows button{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--navy);cursor:pointer;display:grid;place-items:center;transition:.2s}.arrows button:hover{background:var(--navy);color:#fff}.arrows svg{width:20px;height:20px}
@@ -451,6 +457,20 @@ def build():
 <div class="stage" style="min-height:340px">{mascot('cat-mail','GHL Architects mascot holding an envelope', eager=True)}</div></div></section>
 <section style="padding-top:40px"><div class="wrap"><div class="bookbox cal"><iframe src="https://api.leadconnectorhq.com/widget/booking/dY2MqnK6WPt2HxQ3VLuW" title="Book a consultation with GHL Architects" allow="payment" style="width:100%;border:none;overflow:hidden" scrolling="no" id="dY2MqnK6WPt2HxQ3VLuW_1796728788111"></iframe><script src="https://link.msgsndr.com/js/form_embed.js" type="text/javascript"></script></div></div></section>""" + footer()
     write('/book/', book)
+
+    cal = '<div class="bookbox cal"><iframe src="https://api.leadconnectorhq.com/widget/booking/dY2MqnK6WPt2HxQ3VLuW" title="Book your kickoff call with GHL Architects" allow="payment" style="width:100%;border:none;overflow:hidden" scrolling="no" id="dY2MqnK6WPt2HxQ3VLuW_ty"></iframe><script src="https://link.msgsndr.com/js/form_embed.js" type="text/javascript"></script></div>'
+    steps = [('#1E7BFF','Check your email','Your receipt and access details from Whop are on the way. Check spam if you don\'t see them in a few minutes.'),
+             ('#7B2FF2','Book your kickoff call','Pick a time below. We\'ll go through your goals, logins and what you need built first.'),
+             ('#FF6100','We get to work','After the call you get a clear timeline, and we start building. You\'ll get updates as we go.')]
+    ty = head(f'Thank You | {BRAND}', 'Thank you for your purchase.', '/thank-you/').replace('<meta charset="utf-8">', '<meta charset="utf-8"><meta name="robots" content="noindex, nofollow">', 1) + f"""
+<section class="hero" style="padding:56px 0 50px"><div class="wrap"><div><div class="ty-check">{ic('check')}</div><span class="eyebrow">{ic('check')}Payment received</span><h1>You're in. <span class="grad">Welcome to GHL Architects.</span></h1>
+<p class="lead">Thank you for your purchase. Your order is confirmed and our team has been notified.</p>
+<div class="cta-row"><a class="btn btn--orange" href="#kickoff">Book your kickoff call {ic('arrow')}</a></div></div>
+<div class="stage" style="min-height:340px">{mascot('cat-wave','GHL Architects mascot waving hello', eager=True)}</div></div></section>
+<section class="cream"><div class="wrap"><div class="head rv"><h2><span class="hand" style="color:var(--orange)">Next</span> What happens now</h2></div>
+<div class="ty-steps">{''.join(f'<div class="ty-step rv" style="background:{c}"><span class="n">{i+1}</span><h3>{E(a)}</h3><p>{E(b)}</p></div>' for i,(c,a,b) in enumerate(steps))}</div></div></section>
+<section id="kickoff"><div class="wrap"><div class="head rv"><span class="eyebrow">{ic('calendar')}Kickoff call</span><h2 style="margin-top:10px">Pick a time that suits you</h2><p>30 minutes. Bring any logins or examples you want us to look at.</p></div>{cal}</div></section>""" + footer()
+    write('/thank-you/', ty)
     # 404, robots, sitemap
     write('/404/', head(f'Page not found | {BRAND}', 'Page not found.', '/404/') + f'''<section class="hero"><div class="wrap"><div><span class="eyebrow">404</span><h1>This page took a <span class="grad">coffee break.</span></h1>
 <p class="lead">The page you're looking for doesn't exist. Try our services or book a call.</p><div class="cta-row"><a class="btn btn--orange" href="/services/">See services {ic('arrow')}</a><a class="btn btn--ghost" href="/">Home</a></div></div>
