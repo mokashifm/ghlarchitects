@@ -5,13 +5,13 @@ H = 'https://help.gohighlevel.com/support/solutions/articles/'
 GHL = {
 'gohighlevel-sub-account-setup': {
  'feat': [
-  ('Business Profile', 'Settings → Business Profile', 'Logo, friendly and legal business name, business email and phone, website, niche, currency and branded domain, so custom fields and trigger links carry the right details.'),
-  ('Dedicated email domain', 'Settings → Email Services → Dedicated Domain and IP', 'We add a sending subdomain, set up the DNS records, verify them and set the From name and From email for better inbox placement.'),
-  ('Phone number and A2P 10DLC', 'Settings → Phone System → Trust Center', 'We add your number and complete A2P Brand and Campaign registration, which US carriers require for business texting on local numbers.'),
+  ('Business Profile', 'Settings → Business Profile', 'Logo, friendly and legal business name, business email and phone, branded domain, website and niche, with the address matching your EIN listing and the timezone HighLevel uses to time automated messages.'),
+  ('Dedicated email domain', 'Settings → Email Services → Dedicated Domain and IP', 'We add a sending subdomain, set up the DNS records and verify it. HighLevel says a dedicated domain gives better inbox placement and a stronger sender reputation.'),
+  ('Phone number and A2P 10DLC', 'Settings → Phone System → Trust Center', 'We add your number and complete A2P Brand and Campaign registration, which is required to text US recipients from 10-digit local numbers.'),
   ('Domains for sites and funnels', 'Settings → Domains & URL Redirects', 'We connect your root domain or subdomain and link it to the right funnel or website, with default and 404 pages set.'),
-  ('Calendars and pipelines', 'Calendars · Opportunities → Pipelines', 'Booking calendars with team availability, plus a sales pipeline with your stages. HighLevel adds Won and Lost stages for you.'),
-  ('Snapshots', 'Sub-Accounts → Actions → Load Snapshot', 'We load your snapshot, pick only the assets you need and check every conflict before anything is replaced.'),
-  ('Users and permissions', 'Settings → My Staff → Roles & Permissions', 'Admin or User roles, module permissions and “Only Assigned Data” so each team member sees what they should.'),
+  ('Calendars and pipelines', 'Calendars · Opportunities → Pipelines', 'Booking calendars with your availability and reminders, connected to Google, Outlook or iCloud to prevent double bookings, plus a sales pipeline with your stages.'),
+  ('Snapshots', 'Sub-Accounts → Manage Client → Actions → Load Snapshot', 'We load your snapshot, pick only the assets you need, and choose Override or Skip for every conflict before anything is replaced.'),
+  ('Users and permissions', 'Settings → Users → Roles & Permissions', 'Admin or User roles, permissions per user, and “Only Assigned Data” so each team member sees only their own records.'),
  ],
  'docs': [
   ('Business Profile settings', H+'48000982605-business-profile-settings'),
@@ -45,12 +45,12 @@ GHL = {
 'funnels-landing-pages': {
  'feat': [
   ('Funnel builder', 'Sites → Funnels', 'Opt-in, booking, sales and checkout steps built in order around one visitor journey, with forms and surveys added inside the builder.'),
-  ('Order forms', 'One-step or two-step order element', 'Products and prices attached, with order bumps, coupon codes and cart mode where they help the offer.'),
-  ('One-click upsells', 'Order Upsell in V2 forms', 'Post-purchase offers that reuse the buyer’s payment details. We keep upsell steps on the same domain so checkout stays reliable.'),
-  ('Payments', 'Stripe, Authorize.net, NMI, PayPal, Square', 'One-time and recurring products sold through the payment provider you already use.'),
-  ('Custom domain', 'Settings → Domains & URL Redirects', 'Your funnel on your own domain. Cloudflare proxy is turned off on these records, because HighLevel doesn’t support it.'),
-  ('Split testing', 'Funnel step → Split test', 'Control vs. variation pages with traffic split and per-page stats. Available on every HighLevel plan.'),
-  ('Post-purchase automation', 'Order Submitted trigger', 'Confirmation, access and fulfilment run automatically, including for bumps and upsells.'),
+  ('Order forms', '1-step or 2-step order forms', 'One-time and recurring products sold on 1-step and 2-step order forms in Funnels version 2.'),
+  ('One-click upsells', 'Order Upsell in V2 forms', 'Post-purchase offers that reuse the buyer’s original payment, so they accept with one click. We keep upsell steps on the same domain, as HighLevel recommends.'),
+  ('Payments', 'Stripe, Authorize.net, NMI, PayPal, Square', 'Checkout through the payment provider you already use, or a custom provider from the Marketplace.'),
+  ('Custom domain', 'Settings → Domains & URL Redirects', 'Your funnel on your own domain. If you use Cloudflare, we set the HighLevel record to DNS only, not Proxied, as HighLevel requires.'),
+  ('Split testing', 'Funnel step → Create Variation', 'Control vs. variation pages with a traffic split and stats for each. Available on all HighLevel plans.'),
+  ('Post-purchase automation', 'Order Submitted trigger', 'Confirmation, access and fulfilment run automatically for every purchase, including bumps and upsells, with Allow Multiple turned on.'),
  ],
  'docs': [
   ('How to launch a HighLevel funnel', H+'155000005057-how-top-launch-a-highlevel-funnel'),
@@ -64,9 +64,9 @@ GHL = {
  ]},
 'ai-voice-agents': {
  'feat': [
-  ('Agent builder', 'AI Agents → Voice AI', 'Built from a template, the custom agent builder or the flow builder, with a welcome message for inbound and outbound calls.'),
+  ('Agent builder', 'AI Agents → Voice AI', 'Built from the Marketplace, the custom agent builder or the flow-based builder, with a welcome message for inbound and outbound calls.'),
   ('Knowledge Base', 'AI Agents → Knowledge Base', 'Your services, prices, FAQs and policies from your website, FAQs and files, so the agent answers with your real information.'),
-  ('Appointment booking', 'Voice AI action: Appointment Booking', 'The agent offers open times and books during the call, on one calendar or across several.'),
+  ('Appointment booking', 'Voice AI action: Appointment Booking', 'The agent books appointments on your calendar during the call.'),
   ('Transfers', 'Call Transfer · Agent Transfer', 'Urgent callers go to a person, and callers can move between specialised AI agents (sales, support, booking) without starting over.'),
   ('After-call actions', 'Send SMS · Update field · Trigger workflow', 'Texts, contact updates, tags and workflows run from the call, so nothing is lost.'),
   ('Deployment', 'Deploy → Answer calls directly or Use as backup', 'Answer every call, or only when your team misses it, on the numbers and hours you choose.'),
@@ -85,11 +85,11 @@ GHL = {
 'conversation-ai-chatbots': {
  'feat': [
   ('Bot setup', 'AI Agents → Conversation AI → Create Bot', 'Guided setup for Q&A and booking bots, or a prompt-based or flow-builder bot for more complex conversations.'),
-  ('Channels', 'SMS · Facebook · Instagram · WhatsApp · Live Chat', 'One bot answers on the channels your leads already use.'),
-  ('Auto-Pilot or Suggestive mode', 'Bot settings', 'Auto-Pilot replies on its own. Suggestive mode drafts replies and actions for your team to approve with “Send & run”.'),
+  ('Channels', 'SMS · Email · Facebook · Instagram · WhatsApp · Live Chat · Chat Widget', 'One bot answers on the channels your leads already use.'),
+  ('Auto-Pilot or Suggestive mode', 'Bot settings', 'Auto-Pilot replies on its own. Suggestive mode creates reply suggestions for your team to review and send.'),
   ('Bot goals', 'Bot Goals tab', 'Collect contact details, ask qualifying questions, book appointments, trigger workflows and notify your team.'),
   ('Knowledge Base', 'AI Agents → Knowledge Base', 'Answers come from your approved business information, not guesses.'),
-  ('Outbound campaigns', 'Deploy → Outbound', 'The AI starts SMS conversations with selected contacts and books the ones who reply.'),
+  ('Outbound campaigns', 'Contacts → AI Campaign', 'The AI starts SMS conversations with contacts you select and keeps talking when they reply, including booking appointments.'),
  ],
  'docs': [
   ('Create and set up a Conversation AI bot', H+'155000004401-setting-up-conversation-ai'),
@@ -104,11 +104,11 @@ GHL = {
 'saas-mode-setup': {
  'feat': [
   ('SaaS Configurator plans', 'Agency View → SaaS Configurator', 'Plans with monthly and annual pricing, features, add-ons and an upgrade path, built through the plan wizard.'),
-  ('Stripe connection', 'Agency View → Settings → Stripe', 'Billing connected so subscriptions, upgrades and downgrades are charged correctly.'),
+  ('Payment connection', 'Agency View → Settings → Stripe (SaaS V1)', 'Stripe for SaaS V1, or a supported provider in your agency sub-account for SaaS V2, so subscriptions are charged correctly.'),
   ('Snapshot on signup', 'Plan → Features & Snapshot', 'A snapshot attached to each plan, so new sign-ups get pipelines, calendars and workflows set up automatically.'),
-  ('Rebilling and markup', 'SaaS Configurator → plan rebilling', 'Phone, email and AI usage passed on to clients, with your markup where your HighLevel plan allows it.'),
-  ('White-label domain and app', 'Agency Settings → Whitelabel · Desktop App', 'Your own login URL (for example app.yourdomain.com), branded links and a branded desktop app.'),
-  ('Existing clients', 'Sub-Account → Switch to SaaS', 'Current sub-accounts moved onto the right SaaS plan, one by one or in bulk.'),
+  ('Rebilling and markup', 'SaaS Configurator → plan rebilling', 'Phone, email and AI usage passed on to clients. Rebilling with markup needs HighLevel’s $497 plan.'),
+  ('White-label domain', 'Settings → Company → Whitelabel', 'Your own login URL on a subdomain you control, for example app.yourdomain.com, plus a branded desktop app.'),
+  ('Existing clients', 'Sub-Accounts → ⋯ → Switch To SaaS', 'Current sub-accounts moved onto the right SaaS plan, one by one or in bulk, with snapshot conflicts handled.'),
  ],
  'docs': [
   ('Getting started with the SaaS Configurator', H+'155000008015-getting-started-with-the-saas-configurator'),
@@ -122,12 +122,12 @@ GHL = {
  ]},
 'dedicated-ghl-va': {
  'feat': [
-  ('Safe access', 'Settings → My Staff → Roles & Permissions', 'Your VA is added as a user with only the modules they need, never your owner login.'),
+  ('Safe access', 'Settings → Users → Roles & Permissions', 'Your VA is added as their own user with only the permissions they need, never your owner login.'),
   ('Pipeline upkeep', 'Opportunities → Bulk actions', 'Stages, owners and tags kept up to date, in cards or list view.'),
   ('Workflow care', 'Automation → Workflows', 'Workflows checked, fixed and updated when your offers, calendars or forms change.'),
   ('SMS compliance checks', 'Settings → Phone System → Trust Center', 'A2P Brand and Campaign status watched, with fixes handled before texting stops.'),
-  ('New client setup', 'Sub-Accounts → Load Snapshot', 'New sub-accounts set up from your snapshot, with conflicts reviewed before launch.'),
-  ('Calendars and team', 'Calendars · My Staff', 'Team availability, calendars and new staff kept current.'),
+  ('New client setup', 'Sub-Accounts → Load Snapshot', 'New sub-accounts set up from your snapshot, with each conflict reviewed before launch.'),
+  ('Calendars and team', 'Calendars · Settings → Users', 'Team availability, calendars and new users kept current.'),
  ],
  'docs': [
   ('Sub-account user roles and permissions', H+'155000002544-sub-account-user-roles-permissions-and-assigned-data'),
