@@ -7,7 +7,7 @@ Contact: hello@ghlarchitects.com · +1 (725) 327-1106 · Book a free consultatio
 # GoHighLevel Sub-Account Setup
 URL: https://ghlarchitects.com/services/gohighlevel-sub-account-setup/
 
-## GoHighLevel setup services for sub-accounts, done properly from day one
+## GoHighLevel setup services for agencies & businesses
 
 Most sub-accounts are half set up: a few pages, a broken form and no follow-up. We configure the whole sub-account so every lead is captured, tracked and followed up from the first day it goes live.
 
@@ -94,7 +94,7 @@ A: Yes, we can write the messages, or use yours.
 # Funnels & Landing Pages
 URL: https://ghlarchitects.com/services/funnels-landing-pages/
 
-## GoHighLevel funnel builder for funnels that convert
+## GoHighLevel funnel builder for lead generation & sales
 
 We design and build funnels inside GoHighLevel that move a visitor towards one clear action, whether that's a booked call, a form or a sale. Every funnel is mobile-ready and connected to your CRM and follow-up.
 
@@ -138,7 +138,7 @@ A: Yes. We connect your domain or subdomain and check that SSL is working.
 # AI Voice Agents
 URL: https://ghlarchitects.com/services/ai-voice-agents/
 
-## GoHighLevel AI voice agent setup that answers every call
+## GoHighLevel AI voice agent setup & automation
 
 Missed calls are missed revenue. We build GoHighLevel Voice AI agents that answer inbound calls, answer common questions, qualify callers and book them straight into your calendar, then start your follow-up workflows after every call.
 
@@ -182,7 +182,7 @@ A: Yes. With HighLevel's Appointment Booking action, it books the caller on your
 # Conversation AI & Chatbots
 URL: https://ghlarchitects.com/services/conversation-ai-chatbots/
 
-## GoHighLevel chatbot setup that replies in seconds
+## GoHighLevel chatbot setup & Conversation AI services
 
 We set up GoHighLevel Conversation AI to reply to website chat, SMS, email, Facebook, Instagram and WhatsApp messages instantly, answer questions from your own content, qualify leads and book them in, handing over to your team when it should.
 
@@ -225,7 +225,7 @@ A: Yes. We set hand-off rules and your team can step in anytime.
 # SaaS Mode Setup
 URL: https://ghlarchitects.com/services/saas-mode-setup/
 
-## GoHighLevel SaaS mode setup to sell it as your own software
+## GoHighLevel SaaS mode setup for agencies
 
 SaaS Mode lets you sell GoHighLevel under your brand on a monthly plan. We configure your plans, pricing, Stripe billing, rebilling for phone, email and AI, and the automatic account creation that happens when someone signs up.
 
@@ -268,7 +268,7 @@ A: Yes. That's part of the setup.
 # Dedicated GHL VA
 URL: https://ghlarchitects.com/services/dedicated-ghl-va/
 
-## A dedicated GoHighLevel virtual assistant for your business
+## Hire a dedicated GoHighLevel virtual assistant
 
 Get a GoHighLevel specialist who knows your account and handles builds, changes, fixes and day-to-day tasks every month, without hiring in-house or chasing a new freelancer each time.
 

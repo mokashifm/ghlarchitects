@@ -189,6 +189,12 @@ a{color:var(--blue2)}img,svg{display:block}
 @keyframes cdIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @keyframes cdDot{0%,80%,100%{opacity:.35;transform:none}40%{opacity:1;transform:translateY(-3px)}}
 @media(max-width:480px){.cd-msgs{height:360px;padding:14px 12px}.cd-b{font-size:14px;max-width:86%}.cd-tag{display:none}}
+.vcmp{display:grid;grid-template-columns:1fr 1fr;gap:22px;max-width:980px;margin:0 auto}
+.vc{background:#fff;border:1px solid var(--line);border-radius:22px;padding:30px;display:flex;flex-direction:column;align-items:flex-start}
+.vc--on{border:2px solid var(--orange);box-shadow:0 24px 50px -30px rgba(255,97,0,.5)}
+.vt{color:#fff;font-size:13px;font-weight:800;border-radius:99px;padding:5px 12px}.vc h3{font-size:22px;margin:14px 0 6px;color:var(--navy)}
+.vc ul{margin:6px 0 22px;padding-left:20px;display:grid;gap:8px;font-size:16px}.vc .btn{margin-top:auto}
+@media(max-width:760px){.vcmp{grid-template-columns:1fr}}
 .rows{display:grid;gap:90px}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
 .row.flip .art{order:2}
@@ -448,6 +454,15 @@ def showcase(title='<span class="hand">Showcase</span> Funnels we\'ve built', su
             f'<div class="arrows"><button class="prev" aria-label="Previous">{ic("arrow")}</button><button class="next" aria-label="Next">{ic("arrow")}</button></div></div>'
             f'<div class="reel">{items}</div></div></section>')
 
+VA_CMP = ('<section class="lav" id="setup-vs-support"><div class="wrap"><div class="head rv"><h2>One-time setup or ongoing monthly support?</h2>'
+          '<p>Two different ways to work with us. Pick the one that fits where your account is today.</p></div><div class="vcmp">'
+          '<div class="vc rv"><span class="vt" style="background:#1E7BFF">One-time project</span><h3>Build it once, hand it over</h3><ul>'
+          '<li>A fixed scope agreed before we start</li><li>One build: a sub-account, funnel, workflow set or SaaS setup</li><li>Tested end to end, then handed over with a walkthrough</li><li>Best when you know exactly what you need built</li></ul>'
+          '<a class="btn btn--ghost" href="/services/">See one-time services</a></div>'
+          '<div class="vc vc--on rv"><span class="vt" style="background:#FF6100">Monthly GHL VA</span><h3>Your own GoHighLevel specialist</h3><ul>'
+          '<li>The same specialist every month, who learns your account</li><li>Send tasks as they come up: fixes, updates, new builds</li><li>Client onboarding and new sub-accounts for agencies</li><li>A monthly summary of everything done</li></ul>'
+          '<a class="btn btn--orange" href="/book/">Talk about monthly support</a></div></div></div></section>')
+
 def chat_demo():
     tabs = ''.join(f'<button class="cd-tab{" on" if i == 0 else ""}" type="button" role="tab" aria-selected="{"true" if i == 0 else "false"}">{t}</button>' for i, t in enumerate(['Website chat', 'Instagram DM', 'SMS']))
     return (f'<div class="cdemo" aria-label="Example AI chat conversation"><div class="cd-card">'
@@ -683,7 +698,7 @@ def build():
     tabs = '<div class="tabs" role="toolbar" aria-label="Filter services"><button class="tab" data-cat="all" aria-pressed="true">All services</button>' + ''.join(
         f'<button class="tab" data-cat="{k}" aria-pressed="false">{E(l)}</button>' for k, l, _ in CATS) + '</div>'
     grid = '<div class="grid" id="explore">' + ''.join(card(s) for s in S) + '</div>'
-    home = head('GoHighLevel Experts | Automation & CRM Services – GHL Architects',
+    home = head('Hire GoHighLevel Experts | CRM & Automation – GHL Architects',
                 'Hire GoHighLevel experts for CRM setup, workflow automation, funnels, AI agents, SaaS configuration and ongoing support. Book a free consultation.', '/') + f"""
 <section class="hero"><div class="wrap"><div>
 <span class="eyebrow">{ic('spark')}GoHighLevel experts</span>
@@ -714,7 +729,7 @@ def build():
 <ul><li><span class="ic-w">{ic('check')}</span>Dedicated GHL VA</li><li><span class="ic-w">{ic('check')}</span>Builds, fixes and daily tasks</li><li><span class="ic-w">{ic('check')}</span>Monthly summary of work</li></ul>
 <a class="btn btn--navy" href="/services/dedicated-ghl-va/">Explore support {ic('arrow')}</a></div></div>
 </div></div></section>
-<section id="explore-services"><div class="wrap"><div class="head rv"><span class="eyebrow">{ic('layers')}All services</span><h2 style="margin-top:10px">Every GoHighLevel service, one team</h2><p>Pick exactly what you need. Every service has its own page.</p></div>{tabs}{grid}</div></section>
+<section id="explore-services"><div class="wrap"><div class="head rv"><span class="eyebrow">{ic('layers')}All services</span><h2 style="margin-top:10px">Professional GoHighLevel services for agencies &amp; businesses</h2><p>Pick exactly what you need. Every service has its own page.</p></div>{tabs}{grid}</div></section>
 <section class="cream" id="how"><div class="wrap"><div class="head rv"><span class="eyebrow">{ic('rocket')}How it works</span><h2 style="margin-top:10px">From first call to launch</h2></div>{steps_html()}</div></section>
 <section><div class="wrap"><div class="head rv"><span class="eyebrow">{ic('team')}Who we work with</span><h2 style="margin-top:10px">Built for businesses and the agencies that serve them</h2></div>
 <div class="whos">
@@ -722,7 +737,7 @@ def build():
 <div class="whoc rv" style="background:var(--orange)">{ic('team')}<h3>Marketing agencies</h3><p>Snapshots, client builds and extra hands. We work behind your brand as your GoHighLevel team.</p></div>
 <div class="whoc rv" style="background:var(--purple)">{ic('cloud')}<h3>SaaS founders</h3><p>Selling GoHighLevel as your own software? We handle SaaS mode, white-label, onboarding and custom apps.</p></div>
 </div></div></section>
-<section class="lav" id="faq"><div class="wrap"><div class="head rv"><span class="eyebrow">{ic('chat')}FAQ</span><h2 style="margin-top:10px">Questions, answered</h2></div>{faq_html(HOME_FAQ)}</div></section>
+<section class="lav" id="faq"><div class="wrap"><div class="head rv"><span class="eyebrow">{ic('chat')}FAQ</span><h2 style="margin-top:10px">Frequently asked questions</h2></div>{faq_html(HOME_FAQ)}</div></section>
 {band()}{faq_ld(HOME_FAQ)}""" + footer()
     write('/', home)
 
@@ -758,6 +773,7 @@ def build():
 <section class="lav"><div class="wrap split">
 <div class="fitbox rv"><h2>Is this right for you?</h2><ul>{''.join(f'<li>{ic("check")}{E(x)}</li>' for x in s['who'])}</ul><a class="btn btn--white" href="{BOOK}">Talk to us about your setup {ic('arrow')}</a></div>
 <div class="rv"><span class="eyebrow">{ic('rocket')}How it works</span><div class="mini" style="margin-top:14px">{''.join(f'<div class="st"><div><h3>{E(a)}</h3><p>{E(b)}</p></div></div>' for a, b in STEPS)}</div></div></div></section>
+{VA_CMP if s['slug'] == 'dedicated-ghl-va' else ''}
 {('<section class="lav" id="live-chat"><div class="wrap"><div class="head rv"><h2><span class="hand">Live</span> Watch the AI book a lead</h2><p>The same agent works across website chat, Instagram, Facebook and SMS.</p></div>' + chat_demo() + '</div></section>') if s['slug'] == 'conversation-ai-chatbots' else ''}
 {automations({'workflow-automation':'Lead follow-up','ai-voice-agents':'AI voice agent','conversation-ai-chatbots':'AI chatbot'}[s['slug']], cls='') if s['slug'] in ('workflow-automation','ai-voice-agents','conversation-ai-chatbots') else ''}
 {showcase('<span class="hand">Our work</span> Funnels and pages we\'ve built', 'Hover or tap a page to scroll through it.', '') if s['slug']=='funnels-landing-pages' else ''}
