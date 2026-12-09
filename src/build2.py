@@ -195,6 +195,11 @@ a{color:var(--blue2)}img,svg{display:block}
 .vt{color:#fff;font-size:13px;font-weight:800;border-radius:99px;padding:5px 12px}.vc h3{font-size:22px;margin:14px 0 6px;color:var(--navy)}
 .vc ul{margin:6px 0 22px;padding-left:20px;display:grid;gap:8px;font-size:16px}.vc .btn{margin-top:auto}
 @media(max-width:760px){.vcmp{grid-template-columns:1fr}}
+.trp{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:4px 0 22px;font-size:15px;color:var(--mut)}
+.trp-b{display:inline-flex;align-items:center;gap:7px;background:#14A800;color:#fff;font-weight:800;border-radius:99px;padding:7px 14px}.trp-b svg{width:16px;height:16px}
+.trp a{color:var(--blue2);font-weight:700}
+.csq{margin:10px 0 24px;padding:22px 26px;border-left:4px solid var(--orange);background:var(--lav);border-radius:0 18px 18px 0;font-size:18px;line-height:1.6;color:var(--navy)}
+.csq cite{display:block;margin-top:10px;font-style:normal;font-size:14px;font-weight:700;color:var(--mut)}
 .rows{display:grid;gap:90px}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
 .row.flip .art{order:2}
@@ -487,7 +492,7 @@ def inside_ghl(s):
     feats = ''.join(f'<div class="gf rv"><h3>{E(a)}</h3><span class="path">{E(b)}</span><p>{E(c)}</p></div>' for a, b, c in g['feat'])
     return (f'<section class="cream" id="inside-ghl"><div class="wrap"><div class="head rv"><h2><span class="hand" style="color:var(--blue2)">Inside</span> GoHighLevel: exactly what we set up</h2>'
             f'<p>Every part of {E(s["name"])} is built with HighLevel\'s own features, so you can find and manage it in your account.</p></div>'
-            f'<div class="gfeat">{feats}</div>{guide_card(s["slug"])}</div></section>')
+            f'<div class="gfeat">{feats}</div>{guide_card(s["slug"])}{cs_card(s["slug"])}</div></section>')
 
 def crumbs_ld(s):
     u = f'{DOMAIN}/services/{s["slug"]}/'
@@ -506,6 +511,12 @@ def guide_card(slug):
     if not g: return ''
     return (f'<a class="gcard rv" href="/guides/{g["slug"]}/"><span class="gico" style="background:{GCOL.get(g["service"], "#FF6100")}">{ic(GICON_ALL.get(g["service"], "book"))}</span><span><small>Free guide · {g["mins"]} min read</small>'
             f'<h3>{E(g["title"])}</h3><p>{E(g["short"])}</p></span><span class="go">Read the guide {ic("arrow")}</span></a>')
+def cs_card(slug):
+    from casestudies import CASES
+    c = next((c for c in CASES if c['service'] == slug), None)
+    if not c: return ''
+    return (f'<a class="gcard rv" href="/case-studies/{c["slug"]}/" style="margin-top:16px"><span class="gico" style="background:#14A800">{ic("star")}</span><span><small>Case study · {E(c["when"])}</small>'
+            f'<h3>{E(c["title"])}</h3><p>{E(c["short"])}</p></span><span class="go">Read the case study {ic("arrow")}</span></a>')
 def guide_body(g, svc):
     out = ''
     for kind, val in g['body']:
@@ -637,7 +648,7 @@ def footer(revs=True):
 <p style="margin:20px 0 0"><a class="btn btn--orange" href="{BOOK}">Book a consultation</a></p></div>
 <div><h4>Build &amp; setup</h4><ul>{lst(['build'])}</ul></div>
 <div><h4>AI, agency &amp; SaaS</h4><ul>{lst(['ai','agency'])}</ul></div>
-<div><h4>More services</h4><ul>{lst(['deliver','connect','support'])}</ul><h4 style="margin-top:22px">Free guides</h4><ul><li><a href="/guides/">All GoHighLevel guides</a></li></ul><h4 style="margin-top:22px">Company</h4><ul><li><a href="/about/">About us</a></li></ul></div>
+<div><h4>More services</h4><ul>{lst(['deliver','connect','support'])}</ul><h4 style="margin-top:22px">Free guides</h4><ul><li><a href="/guides/">All GoHighLevel guides</a></li></ul><h4 style="margin-top:22px">Company</h4><ul><li><a href="/about/">About us</a></li><li><a href="/case-studies/">Case studies</a></li></ul></div>
 </div><div class="legal"><span>© 2026 {BRAND}. All rights reserved. · <a href="/privacy-policy/">Privacy Policy</a> · <a href="/terms/">Terms</a></span><span>GoHighLevel is a trademark of HighLevel, Inc. {BRAND} is an independent service provider.</span></div></div></footer>
 {JS}<script src="https://widgets.leadconnectorhq.com/loader.js" data-resources-url="https://widgets.leadconnectorhq.com/chat-widget/loader.js" data-widget-id="6a33f2be8778a60677396e59"></script></body></html>"""
 
@@ -823,12 +834,13 @@ def build():
     photo = (f'<img src="{PHOTO}" alt="{FOUNDER}, founder of GHL Architects" style="width:100%;max-width:380px;aspect-ratio:4/5;object-fit:cover;border-radius:28px;box-shadow:0 30px 60px -34px rgba(10,21,81,.55)">'
              if PHOTO else mascot('cat-va', 'GHL Architects mascot', eager=True))
     person = {"@context":"https://schema.org","@type":"AboutPage","url":DOMAIN+"/about/","name":"About GHL Architects",
-              "mainEntity":{"@type":"Person","name":FOUNDER,"jobTitle":"Founder","description":"Digital marketing specialist who builds marketing operating systems on GoHighLevel.",
+              "mainEntity":{"@type":"Person","name":FOUNDER,"jobTitle":"Founder","award":"Top Rated Plus on Upwork","description":"Digital marketing specialist who builds marketing operating systems on GoHighLevel.",
                             "worksFor":{"@type":"Organization","name":"GHL Architects","url":DOMAIN},"sameAs":[u for _, u, _ in SOCIAL if 'linkedin' in u]}}
     about = head(f'About GHL Architects | {FOUNDER}, Founder', f'Meet {FOUNDER}, founder of GHL Architects. We design, build and run marketing operating systems on GoHighLevel for growing businesses and agencies.', '/about/') + '<script type="application/ld+json">' + json.dumps(person) + '</script>' + f"""
 <section class="hero"><div class="wrap"><div><span class="eyebrow">{ic('spark')}About us</span>
 <h1>{E(HERO_H1[0])} <span class="grad">{E(HERO_H1[1])}</span></h1>
 <p class="lead">{E(HERO_LEAD)}</p>
+<div class="trp"><span class="trp-b">{ic('star')}Top Rated Plus on Upwork</span><span>Real client reviews below · <a href="/case-studies/">Read our case studies</a></span></div>
 <div class="cta-row"><a class="btn btn--orange" href="{BOOK}">Book a consultation <span class="free">— it's free</span></a></div></div>
 <div class="stage" style="min-height:360px;display:grid;place-items:center">{photo}</div></div></section>
 <section class="cream"><div class="wrap" style="display:block"><div class="article" style="margin:0 auto">
@@ -842,6 +854,37 @@ def build():
 <div class="ty-steps">{''.join(f'<div class="ty-step rv" style="background:{c}"><span class="n">{i+1}</span><h3>{E(a)}</h3><p>{E(b)}</p></div>' for i,(c,(a,b)) in enumerate(zip(['#1E7BFF','#7B2FF2','#FF6100'], VALUES)))}</div></div></section>
 {band()}""" + footer()
     write('/about/', about)
+
+    from casestudies import CASES
+    SVCX = {x['slug']: x for x in S}
+    def cs_ld(c, url):
+        return '<script type="application/ld+json">' + json.dumps({"@context":"https://schema.org","@graph":[
+            {"@type":"Article","headline":c['title'],"description":c['desc'],"url":url,"author":{"@type":"Organization","name":BRAND,"url":DOMAIN+'/'},
+             "publisher":{"@type":"Organization","name":BRAND,"url":DOMAIN+'/'},"about":SVCX[c['service']]['name']},
+            {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":DOMAIN+'/'},
+             {"@type":"ListItem","position":2,"name":"Case studies","item":DOMAIN+'/case-studies/'},{"@type":"ListItem","position":3,"name":c['title'],"item":url}]}]}) + '</script>'
+    cs_items = ''.join(f'<a class="gitem rv" href="/case-studies/{c["slug"]}/"><span class="tag">{E(SVCX[c["service"]]["name"])}</span><h2>{E(c["title"])}</h2><p>{E(c["short"])}</p><span class="meta">Upwork project · {E(c["when"])}</span></a>' for c in CASES)
+    write('/case-studies/', head('GoHighLevel Case Studies – GHL Architects', 'Real GoHighLevel projects from GHL Architects: A2P 10DLC and toll-free setup, ongoing agency support and a cold calling system fix, with client feedback.', '/case-studies/') + f"""
+<section class="hero" style="padding:56px 0 40px"><div class="wrap"><div><span class="eyebrow">{ic('star')}Case studies</span><h1>Real GoHighLevel projects, <span class="grad">in our clients' words.</span></h1>
+<p class="lead">What the client needed, what we did inside GoHighLevel, and what they said when it was done. Every project here is a real Upwork job.</p></div>
+<div class="stage" style="min-height:300px">{mascot('cat-dashboard','GHL Architects mascot with a GoHighLevel dashboard')}</div></div></section>
+<section class="cream"><div class="wrap"><div class="glist">{cs_items}</div></div></section>{band()}""" + footer())
+    for c in CASES:
+        sv = SVCX[c['service']]; path = f'/case-studies/{c["slug"]}/'
+        others = ''.join(f'<li><a href="/case-studies/{o["slug"]}/">{E(o["title"])}</a></li>' for o in CASES if o is not c)
+        write(path, head(c['seo'], c['desc'], path) + cs_ld(c, DOMAIN + path) + f"""
+<section class="hero" style="padding:50px 0 36px"><div class="wrap" style="display:block"><div class="crumbs"><a href="/">Home</a> / <a href="/case-studies/">Case studies</a></div>
+<span class="eyebrow">{ic('star')}Case study · {E(sv['name'])}</span><h1 style="max-width:920px">{E(c['title'])}</h1>
+<div class="byline"><span>Upwork project</span><span>{E(c['when'])}</span><span>{E(c['job'])}</span></div></div></section>
+<section style="padding-top:34px"><div class="wrap" style="display:block"><article class="article">
+<h2>The problem</h2><p>{E(c['problem'])}</p>
+<h2>The goal</h2><p>{E(c['goal'])}</p>
+<h2>What we did</h2><ul>{''.join(f'<li>{E(w)}</li>' for w in c['work'])}</ul>
+<h2>The result</h2><p>{E(c['result'])}</p>
+<h2>What the client said</h2><blockquote class="csq">“{E(c['quote'])}”<cite>Client review on Upwork · {E(c['when'])}</cite></blockquote>
+<p>Need the same kind of help? See our <a href="/services/{sv['slug']}/">{E(sv['name'])} service</a> or <a href="{BOOK}">book a free consultation</a>.</p>
+<h2>More case studies</h2><ul>{others}</ul></article></div></section>
+{band(f'Want results like this for your {E(sv["name"])}?')}""" + footer())
 
     SVC = {x['slug']: x for x in S}
     items = ''.join(f'<a class="gitem rv" href="/guides/{g["slug"]}/"><span class="tag">{E(SVC[g["service"]]["name"])}</span><h2>{E(g["title"])}</h2><p>{E(g["short"])}</p><span class="meta">{g["mins"]} min read · Updated {G_UPD_D}</span></a>' for g in GUIDES)
@@ -874,7 +917,7 @@ def build():
 <p class="lead">The page you're looking for doesn't exist. Try our services or book a call.</p><div class="cta-row"><a class="btn btn--orange" href="/services/">See services {ic('arrow')}</a><a class="btn btn--ghost" href="/">Home</a></div></div>
 <div class="stage" style="min-height:320px">{mascot('cat-wave','GHL Architects mascot waving', eager=True)}</div></div></section>''' + footer(False))
     os.replace(os.path.join(OUT, '404', 'index.html'), os.path.join(OUT, '404.html')); os.rmdir(os.path.join(OUT, '404'))
-    urls = ['/', '/services/', '/book/', '/guides/', '/about/', '/privacy-policy/', '/terms/'] + [f'/guides/{g["slug"]}/' for g in GUIDES] + [f'/services/{s["slug"]}/' for s in S]
+    urls = ['/', '/services/', '/book/', '/guides/', '/about/', '/case-studies/', '/privacy-policy/', '/terms/'] + [f'/case-studies/{c["slug"]}/' for c in CASES] + [f'/guides/{g["slug"]}/' for g in GUIDES] + [f'/services/{s["slug"]}/' for s in S]
     # ---- llms.txt (llmstxt.org format) and llms-full.txt for AI tools
     SVCS = [x for x in S]
     lt = ['# GHL Architects', '',
@@ -884,6 +927,8 @@ def build():
     lt += [f'- [{x["name"]}]({DOMAIN}/services/{x["slug"]}/): {SEO[x["slug"]][1] if x["slug"] in SEO else x["short"]}' for x in SVCS]
     lt += ['', '## Guides', '']
     lt += [f'- [{g["title"]}]({DOMAIN}/guides/{g["slug"]}/): {g["desc"]}' for g in GUIDES]
+    lt += ['', '## Case studies', '']
+    lt += [f'- [{c["title"]}]({DOMAIN}/case-studies/{c["slug"]}/): {c["desc"]}' for c in CASES]
     lt += ['', '## Optional', '',
            f'- [All services]({DOMAIN}/services/): Overview of every GoHighLevel service we offer',
            f'- [All guides]({DOMAIN}/guides/): Free GoHighLevel guides',

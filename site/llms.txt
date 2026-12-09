@@ -27,6 +27,12 @@ Social: Facebook: https://www.facebook.com/ghl.architects/ · Instagram: https:/
 - [GoHighLevel SaaS Mode Setup Guide: Plans, Stripe, Rebilling and White-Label](https://ghlarchitects.com/guides/gohighlevel-saas-mode-setup-guide/): How to set up GoHighLevel SaaS Mode: the plan you need, Stripe, SaaS Configurator plans, snapshots, rebilling, white-label domain and moving existing clients.
 - [How to Hire the Right GoHighLevel Virtual Assistant](https://ghlarchitects.com/guides/hire-gohighlevel-virtual-assistant/): What a GoHighLevel VA should do, the skills to test, how to give safe access with users and permissions, and the red flags to avoid when hiring a GHL VA.
 
+## Case studies
+
+- [Getting a GoHighLevel account ready to text: A2P 10DLC and toll-free setup](https://ghlarchitects.com/case-studies/a2p-10dlc-toll-free-sms-setup/): How GHL Architects handled A2P 10DLC registration and toll-free number setup in GoHighLevel so a client could text their contacts.
+- [Seven months of on-demand GoHighLevel support for an agency](https://ghlarchitects.com/case-studies/gohighlevel-agency-technical-support/): How GHL Architects provided hourly GoHighLevel technical support across an agency account and its sub-accounts for seven months.
+- [Fixing a GoHighLevel cold calling system, including call recording](https://ghlarchitects.com/case-studies/gohighlevel-cold-calling-system/): How GHL Architects found what was broken in a client's GoHighLevel cold calling setup and rebuilt it into a reliable system.
+
 ## Optional
 
 - [All services](https://ghlarchitects.com/services/): Overview of every GoHighLevel service we offer
