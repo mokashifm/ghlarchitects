@@ -2,7 +2,6 @@ name: IndexNow
 on:
   push:
     branches: [main]
-    paths: ['site/**']
 jobs:
   ping:
     runs-on: ubuntu-latest
@@ -13,4 +12,6 @@ jobs:
       - name: Wait for Cloudflare deploy
         run: sleep 120
       - name: Ping IndexNow with changed pages
+        env:
+          INDEXNOW_ALL: ${{ contains(github.event.head_commit.message, '[indexnow-all]') && '1' || '0' }}
         run: python3 tools/indexnow.py "${{ github.event.before }}" "${{ github.sha }}"
