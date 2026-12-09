@@ -154,6 +154,41 @@ a{color:var(--blue2)}img,svg{display:block}
 .dot{position:absolute;border-radius:50%;z-index:0;animation:bob 6s ease-in-out infinite}
 .d1{width:46px;height:46px;background:var(--orange);left:6%;top:52%;animation-delay:.8s}.d2{width:22px;height:22px;background:var(--gold);right:4%;top:44%;animation-delay:1.6s}.d3{width:30px;height:30px;background:var(--purple);opacity:.85;left:42%;top:-2%;animation-delay:.3s}
 /* feature rows */
+.cdemo{position:relative;z-index:1;width:100%;max-width:460px;margin:0 auto}
+.cd-card{background:#fff;border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:0 30px 60px -28px rgba(10,21,81,.35),0 0 0 6px rgba(255,255,255,.6)}
+.cd-head{display:flex;align-items:center;gap:11px;padding:14px 16px;background:var(--navy);color:#fff}
+.cd-av{flex:none;width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#FFB629,#FF6100);display:grid;place-items:center;overflow:hidden}
+.cd-av img{width:120%;height:auto;margin-top:8px}
+.cd-who{min-width:0}.cd-who b{display:block;font-size:15.5px;line-height:1.2}
+.cd-who small{display:flex;align-items:center;gap:6px;font-size:12.5px;color:#B9C0EA;margin-top:3px}
+.cd-who small i{width:8px;height:8px;border-radius:50%;background:#3DDC84;box-shadow:0 0 0 3px rgba(61,220,132,.2)}
+.cd-tag{margin-left:auto;font-size:12px;font-weight:700;background:rgba(255,255,255,.12);border-radius:99px;padding:5px 10px;white-space:nowrap}
+.cd-replay{flex:none;width:32px;height:32px;border-radius:10px;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:16px;cursor:pointer;display:grid;place-items:center}
+.cd-replay:hover{background:rgba(255,255,255,.22)}.cd-replay svg{width:16px;height:16px}
+.cd-tabs{display:flex;gap:6px;padding:10px 12px;border-bottom:1px solid var(--line);background:var(--lav)}
+.cd-tab{flex:1;font:inherit;font-size:13px;font-weight:700;color:var(--mut);background:none;border:0;border-radius:10px;padding:8px 6px;cursor:pointer}
+.cd-tab.on{background:#fff;color:var(--navy);box-shadow:0 2px 8px -2px rgba(10,21,81,.15)}
+.cd-msgs{height:400px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding:18px 16px;background:#fff;scroll-behavior:smooth;scrollbar-width:thin}
+.cd-row{display:flex;animation:cdIn .3s ease both}.cd-row.me{justify-content:flex-end}
+.cd-b{display:block;max-width:80%;padding:10px 14px;font-size:14.5px;line-height:1.45;border-radius:18px}
+.cd-row.me .cd-b{background:var(--blue2);color:#fff;border-bottom-right-radius:6px}
+.cd-row.ai .cd-b{background:var(--lav);color:var(--navy);border-bottom-left-radius:6px}
+.cd-row.ai .cd-b.cd-ok{background:#EAF9EF;border:1px solid #BFEBCD}
+.cd-booked{display:flex;align-items:center;gap:6px;width:max-content;margin-top:8px;font-size:12px;font-weight:800;color:#fff;background:var(--grass);border-radius:99px;padding:5px 10px}
+.cd-booked:before{content:"✓"}
+.cd-dots{display:flex;gap:4px;padding:3px 0}.cd-dots i{width:7px;height:7px;border-radius:50%;background:var(--mut);animation:cdDot 1s infinite}
+.cd-dots i:nth-child(2){animation-delay:.15s}.cd-dots i:nth-child(3){animation-delay:.3s}
+.cd-crm{animation:cdIn .3s ease both;border:1px dashed #F5B98E;background:#FFF6EF;border-radius:16px;padding:12px 14px;margin-top:4px}
+.cd-crm b{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--orange2);margin-bottom:8px}
+.cd-steps{display:flex;flex-wrap:wrap;gap:6px}.cd-steps span{font-size:12.5px;font-weight:700;color:var(--navy);background:#fff;border:1px solid #FFD9BF;border-radius:99px;padding:4px 10px}
+.cd-foot{display:flex;gap:8px;padding:12px 14px;border-top:1px solid var(--line)}
+.cd-in{flex:1;display:flex;align-items:center;min-height:42px;padding:0 14px;border:1px solid var(--line);border-radius:12px;color:var(--mut);font-size:14px}
+.cd-send{flex:none;width:42px;height:42px;border-radius:12px;background:var(--orange);color:#fff;display:grid;place-items:center}.cd-send svg{width:18px;height:18px}
+.cdemo .cd-note,.row .cdemo .cd-note{text-align:center;font-size:13px!important;color:var(--mut);margin:14px 0 0}
+.row .art .cdemo{max-width:440px}
+@keyframes cdIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes cdDot{0%,80%,100%{opacity:.35;transform:none}40%{opacity:1;transform:translateY(-3px)}}
+@media(max-width:480px){.cd-msgs{height:360px;padding:14px 12px}.cd-b{font-size:14px;max-width:86%}.cd-tag{display:none}}
 .rows{display:grid;gap:90px}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
 .row.flip .art{order:2}
@@ -404,6 +439,18 @@ def showcase(title='<span class="hand">Showcase</span> Funnels we\'ve built', su
             f'<div class="arrows"><button class="prev" aria-label="Previous">{ic("arrow")}</button><button class="next" aria-label="Next">{ic("arrow")}</button></div></div>'
             f'<div class="reel">{items}</div></div></section>')
 
+def chat_demo():
+    tabs = ''.join(f'<button class="cd-tab{" on" if i == 0 else ""}" type="button" role="tab" aria-selected="{"true" if i == 0 else "false"}">{t}</button>' for i, t in enumerate(['Website chat', 'Instagram DM', 'SMS']))
+    return (f'<div class="cdemo" aria-label="Example AI chat conversation"><div class="cd-card">'
+            f'<div class="cd-head"><span class="cd-av"><img src="/assets/cat-ai.webp" alt="" loading="lazy" decoding="async"></span>'
+            f'<span class="cd-who"><b>AI Assistant</b><small><i></i>Online · replies instantly</small></span>'
+            f'<span class="cd-tag" hidden></span><button class="cd-replay" style="margin-left:auto" type="button" aria-label="Replay conversation">↻</button></div>'
+            f'<div class="cd-tabs" role="tablist">{tabs}</div>'
+            f'<div class="cd-msgs" aria-live="off"></div>'
+            f'<div class="cd-foot"><span class="cd-in">Type a message…</span><span class="cd-send">{ic("arrow")}</span></div></div>'
+            f'<p class="cd-note">Example conversations. Every agent is trained on your business.</p></div>'
+            f'<script src="/assets/chat-demo.js" defer></script>')
+
 def automations(start='Lead follow-up', title='<span class="hand">Live</span> Automations we build', sub='Pick one and watch it run, step by step.', cls='lav'):
     return (f'<section class="{cls}" id="automations"><div class="wrap"><div class="head rv"><h2>{title}</h2><p>{sub}</p></div>'
             f'<div id="automation-canvas" data-start="{start}"></div></div></section><script src="/assets/automation-canvas.js" defer></script>')
@@ -645,7 +692,7 @@ def build():
 {showcase()}
 {automations()}
 <section><div class="wrap"><div class="rows">
-<div class="row rv"><div class="art" style="--bgc:#FFE1C9">{mascot('cat-ai','GHL Architects mascot with a headset, ready to answer calls')}{chip('c2','phone','#E5329E','Call answered by AI','Booked for Thursday')}</div>
+<div class="row rv"><div class="art" style="--bgc:#FFE1C9">{chat_demo()}</div>
 <div><span class="eyebrow">{ic('spark')}AI agents</span><h2 style="margin-top:10px">Never miss a lead.<br>Day or night.</h2><p>Voice and chat AI that answers calls, replies to messages and books appointments straight into your calendar.</p>
 <ul><li><span class="ic-w">{ic('check')}</span>Voice AI receptionist</li><li><span class="ic-w">{ic('check')}</span>Chat AI on SMS, web chat, Facebook and Instagram</li><li><span class="ic-w">{ic('check')}</span>Hand-off to your team when needed</li></ul>
 <a class="btn btn--navy" href="/services/ai-voice-agents/">Explore AI agents {ic('arrow')}</a></div></div>
@@ -702,6 +749,7 @@ def build():
 <section class="lav"><div class="wrap split">
 <div class="fitbox rv"><h2>Is this right for you?</h2><ul>{''.join(f'<li>{ic("check")}{E(x)}</li>' for x in s['who'])}</ul><a class="btn btn--white" href="{BOOK}">Talk to us about your setup {ic('arrow')}</a></div>
 <div class="rv"><span class="eyebrow">{ic('rocket')}How it works</span><div class="mini" style="margin-top:14px">{''.join(f'<div class="st"><div><h3>{E(a)}</h3><p>{E(b)}</p></div></div>' for a, b in STEPS)}</div></div></div></section>
+{('<section class="lav" id="live-chat"><div class="wrap"><div class="head rv"><h2><span class="hand">Live</span> Watch the AI book a lead</h2><p>The same agent works across website chat, Instagram, Facebook and SMS.</p></div>' + chat_demo() + '</div></section>') if s['slug'] == 'conversation-ai-chatbots' else ''}
 {automations({'workflow-automation':'Lead follow-up','ai-voice-agents':'AI voice agent','conversation-ai-chatbots':'AI chatbot'}[s['slug']], cls='') if s['slug'] in ('workflow-automation','ai-voice-agents','conversation-ai-chatbots') else ''}
 {showcase('<span class="hand">Our work</span> Funnels and pages we\'ve built', 'Hover or tap a page to scroll through it.', '') if s['slug']=='funnels-landing-pages' else ''}
 <section><div class="wrap"><div class="head rv"><span class="eyebrow">{ic('chat')}FAQ</span><h2 style="margin-top:10px">{E(s['name'])} questions</h2></div>{faq_html(faqs)}</div></section>
