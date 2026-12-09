@@ -266,6 +266,15 @@ a.card:hover:after{transform:scaleX(1)}
 @media(max-width:900px){.steps{grid-template-columns:repeat(2,1fr)}.steps:before{display:none}}@media(max-width:520px){.steps{grid-template-columns:1fr}}
 .step{position:relative;z-index:1;text-align:center;padding:0 6px}
 .step .n{width:62px;height:62px;margin:0 auto 18px;border-radius:50%;display:grid;place-items:center;font-size:22px;font-weight:800;color:#fff;box-shadow:0 0 0 8px #fff}
+.step .n{position:relative;animation:stBob 2.8s ease-in-out infinite;animation-delay:var(--d)}
+.step .n:before,.step .n:after{content:"";position:absolute;inset:0;border-radius:50%;border:3px solid var(--c);opacity:0;animation:stRing 2.8s ease-out infinite;animation-delay:var(--d)}
+.step .n:after{animation-delay:calc(var(--d) + .5s)}
+.steps:after{content:"";position:absolute;top:27px;left:12.5%;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:var(--orange);box-shadow:0 0 0 5px rgba(255,97,0,.18);z-index:0;animation:stRun 2.8s linear infinite}
+@keyframes stBob{0%,100%{transform:translateY(0)}20%{transform:translateY(-6px) scale(1.06)}40%{transform:translateY(0) scale(1)}}
+@keyframes stRing{0%{transform:scale(1);opacity:.55}70%,100%{transform:scale(1.9);opacity:0}}
+@keyframes stRun{0%{left:12.5%;background:#FF6100}33%{background:#E5329E}66%{background:#7B2FF2}95%{left:87.5%;opacity:1;background:#1E7BFF}100%{left:87.5%;opacity:0}}
+@media(max-width:900px){.steps:after{display:none}}
+@media(prefers-reduced-motion:reduce){.step .n,.step .n:before,.step .n:after,.steps:after{animation:none}}
 .step h3{font-size:20px}.step p{margin:8px 0 0;font-size:15.5px}
 /* who */
 .whos{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
