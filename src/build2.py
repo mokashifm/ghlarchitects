@@ -18,7 +18,11 @@ I['dollar'] = '<path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H
 I['mic'] = '<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M19 10v1a7 7 0 0 1-14 0v-1M12 18v4"/>'
 I['bolt'] = '<path d="M13 2 3 14h9l-1 8 10-12h-9z"/>'
 
-LOGO = '<a class="logo" href="/" aria-label="GHL Architects home"><img src="/assets/logo.png" alt="GHL Architects" width="244" height="34"></a>'
+LOGO = ('<a class="logo" href="/" aria-label="GHL Architects home"><span class="lg" role="img" aria-label="GHL Architects">'
+        '<img class="l1" src="/assets/logo/dot.png" alt="" style="left:0;width:6.497%">'
+        '<img class="l2" src="/assets/logo/bar1.png" alt="" style="left:6.497%;width:5.684%">'
+        '<img class="l3" src="/assets/logo/bar2.png" alt="" style="left:12.181%;width:7.773%">'
+        '<img class="l4" src="/assets/logo/word.png" alt="" style="left:19.954%;width:80.046%"></span></a>')
 def mascot(name, alt, cls='mascot', eager=False):
     return f'<img class="{cls}" src="/assets/{name}.webp" alt="{E(alt)}" {"" if eager else "loading=\"lazy\" "}decoding="async">'
 
@@ -56,7 +60,7 @@ a{color:var(--blue2)}img,svg{display:block}
 .top{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.86);backdrop-filter:saturate(1.6) blur(12px);-webkit-backdrop-filter:saturate(1.6) blur(12px);border-bottom:1px solid transparent;transition:border-color .2s,box-shadow .2s}
 .top.scrolled{border-color:var(--line);box-shadow:0 6px 20px -16px rgba(10,21,81,.4)}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:16px}
-.logo{display:flex;align-items:center;white-space:nowrap}.logo img{height:34px;width:auto}
+.logo{display:flex;align-items:center;white-space:nowrap}
 .nav{display:flex;align-items:center;gap:6px}
 .nav>a,.ddb{color:var(--ink);text-decoration:none;font:inherit;font-size:15.5px;font-weight:600;background:none;border:0;cursor:pointer;padding:10px 12px;border-radius:10px;display:inline-flex;align-items:center;gap:6px;transition:background .15s,color .15s}
 .nav>a:hover,.ddb:hover,.dd.open .ddb{background:var(--lav);color:var(--blue2)}
@@ -121,7 +125,21 @@ a{color:var(--blue2)}img,svg{display:block}
  .mgrid,.mgrid.g3{grid-template-columns:1fr;gap:14px}
  .mt{width:64px;height:48px}.mt img{width:58px}
 }
-@media(max-width:480px){.logo img{height:28px}.hright .full{display:none}.hright .short{display:inline}.hright .btn{padding:0 14px}}
+@media(max-width:480px){.lg{height:28px}.hright .full{display:none}.hright .short{display:inline}.hright .btn{padding:0 14px}}
+/* animated logo */
+.lg{position:relative;display:block;height:34px;aspect-ratio:862/120}
+.lg img{position:absolute;top:0;height:100%;max-width:none}
+.l1{transform-origin:50% 78%}.l2,.l3{transform-origin:50% 100%}
+.lg-anim .top .l1{animation:lgPop .55s cubic-bezier(.34,1.56,.64,1) both}
+.lg-anim .top .l2{animation:lgRise .55s .12s cubic-bezier(.34,1.56,.64,1) both}
+.lg-anim .top .l3{animation:lgRise .6s .24s cubic-bezier(.34,1.56,.64,1) both}
+.lg-anim .top .l4{animation:lgWord .6s .36s ease-out both}
+.logo:hover .l1{animation:lgHop .5s ease}.logo:hover .l2{animation:lgHop .5s .07s ease}.logo:hover .l3{animation:lgHop .5s .14s ease}
+@keyframes lgPop{0%{transform:scale(0)}100%{transform:scale(1)}}
+@keyframes lgRise{0%{transform:scaleY(0)}100%{transform:scaleY(1)}}
+@keyframes lgWord{0%{opacity:0;transform:translateX(-10px)}100%{opacity:1;transform:none}}
+@keyframes lgHop{0%,100%{transform:translateY(0)}40%{transform:translateY(-16%)}}
+@media(prefers-reduced-motion:reduce){.lg img{animation:none!important}}
 /* hero */
 .hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#F1EEFF 0%,#FBF3FF 45%,#FFF2E8 100%);padding:64px 0 84px}
 .hero:before{content:"";position:absolute;width:640px;height:640px;right:-120px;top:-160px;border-radius:50%;background:radial-gradient(circle,rgba(123,47,242,.16),transparent 65%)}
@@ -516,7 +534,7 @@ def head(title, desc, path):
 <title>{E(title)}</title><meta name="description" content="{E(desc)}">
 <link rel="canonical" href="{DOMAIN}{path}"><meta property="og:url" content="{DOMAIN}{path}"><meta property="og:site_name" content="GHL Architects">{og_tags(path, title)}<link rel="icon" href="/assets/favicon.png"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta name="twitter:description" content="{E(desc)}">
-<script>document.documentElement.classList.add('js')</script>
+<script>document.documentElement.classList.add('js');try{{if(!sessionStorage.getItem('lg')){{document.documentElement.classList.add('lg-anim');sessionStorage.setItem('lg','1')}}}}catch(e){{document.documentElement.classList.add('lg-anim')}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Caveat:wght@700&display=swap" rel="stylesheet">
 <style>{CSS}</style>{'<script type="application/ld+json">' + json.dumps({"@context":"https://schema.org","@type":"Organization","name":"GHL Architects","url":DOMAIN,"logo":DOMAIN+"/assets/icon-512.png","email":EMAIL,"telephone":PHONE,"contactPoint":{"@type":"ContactPoint","telephone":PHONE,"email":EMAIL,"contactType":"customer service"},"sameAs":[u for _, u, _ in SOCIAL]}) + '</script>' if path=='/' else ''}</head><body>
