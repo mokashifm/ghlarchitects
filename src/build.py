@@ -48,15 +48,15 @@ TINT = {'build': ('#E5F4FF', '#0075E3'), 'ai': ('#FFEEE3', '#E05500'), 'agency':
 LOGO = '<a class="logo" href="/" aria-label="GHL Architects home"><img src="/assets/logo.png" alt="GHL Architects" width="244" height="34"></a>'
 
 CAT_BY_SLUG = {
- 'dedicated-ghl-va':'cat-va','white-label-fulfillment-team':'cat-va','training-consulting':'cat-va','audit-troubleshooting':'cat-dashboard',
- 'dashboard-theme-customization':'cat-theme','white-label-branding':'cat-theme','snapshot-creation':'cat-theme','saas-mode-setup':'cat-dashboard',
+ 'dedicated-ghl-va':'cat-va','white-label-fulfillment-team':'cat-va','training-consulting':'cat-va','gohighlevel-troubleshooting':'cat-dashboard',
+ 'dashboard-theme-customization':'cat-theme','white-label-branding':'cat-theme','gohighlevel-snapshot-setup':'cat-theme','saas-mode-setup':'cat-dashboard',
  'client-onboarding-automation':'cat-va','custom-app-development':'cat-design',
  'ai-voice-agents':'cat-ai','conversation-ai-chatbots':'cat-ai','ai-agent-studio':'cat-ai','whatsapp-integration':'cat-ai',
  'funnels-landing-pages':'cat-funnel','ecommerce-payments-setup':'cat-funnel','memberships-courses-communities':'cat-funnel',
  'website-design':'cat-design','calendar-booking-setup':'cat-va','reputation-management':'cat-mail',
- 'email-deliverability':'cat-mail','gohighlevel-a2p-registration':'cat-mail',
+ 'gohighlevel-email-deliverability':'cat-mail','gohighlevel-a2p-registration':'cat-mail',
  'gohighlevel-sub-account-setup':'cat-dashboard','crm-pipeline-setup':'cat-dashboard','reporting-dashboards':'cat-dashboard','workflow-automation':'cat-funnel',
- 'api-integrations':'cat-design','migration-to-gohighlevel':'cat-funnel','account-migration-transfer':'cat-dashboard'}
+ 'gohighlevel-integrations':'cat-design','migration-to-gohighlevel':'cat-funnel','account-migration-transfer':'cat-dashboard'}
 def mascot(name, alt, cls='mascot', eager=False):
     return f'<img class="{cls}" src="/assets/{name}.webp" alt="{E(alt)}" {"" if eager else "loading=\"lazy\" "}decoding="async">'
 

@@ -185,17 +185,19 @@ svc(slug="whatsapp-integration", cat="ai", icon="whatsapp", name="WhatsApp Integ
           ("Can WhatsApp messages be automated?", "Yes, using approved templates in workflows.")])
 
 # ---------------- AGENCY & SAAS ----------------
-svc(slug="snapshot-creation", cat="agency", icon="layers", name="Snapshot Creation & Deployment",
-    short="Niche snapshots with funnels, workflows, pipelines and calendars, ready to load into any account.",
-    h1="Snapshots that launch a client account in minutes",
-    intro="A good snapshot turns a week of setup into a few clicks. We build niche snapshots with funnels, workflows, pipelines, calendars, forms and custom values, then deploy and update them across your client accounts.",
-    pains=[("Every new client starts from scratch", "Onboarding takes days and looks different every time."),
-           ("Your snapshot is out of date", "Old workflows, broken links and leftover test data."),
-           ("Updates don't reach existing clients", "Fixes only exist in one account.")],
-    includes=["Niche snapshot design", "Funnels, websites and forms", "Workflows and pipelines", "Calendars and reminders", "Custom values for quick personalisation", "Snapshot cleanup and testing", "Deployment to sub-accounts", "Snapshot update pushes"],
-    who=["Agencies serving one niche", "SaaS-mode agencies", "Consultants selling a done-for-you system"],
-    faqs=[("Can you clean up a snapshot I bought?", "Yes. We review it, remove what you don't need and fix what's broken."),
-          ("Can I sell the snapshot?", "Yes. It's built for you and you own it.")])
+svc(slug="gohighlevel-snapshot-setup", cat="agency", icon="layers", name="Snapshot Setup & Deployment",
+    short="Snapshots built, loaded, shared and kept up to date across your client sub-accounts.",
+    h1="GoHighLevel snapshot setup, customization & deployment",
+    intro="A good snapshot lets you launch a new client in minutes instead of rebuilding the same funnels, workflows and settings every time. We build your snapshot from a clean source sub-account, load it into client accounts without overwriting the wrong things, and keep every linked sub-account up to date.",
+    pains=[("Every new client is a rebuild", "The same funnels, workflows and pipelines get set up by hand again and again."),
+           ("Loading a snapshot broke a live account", "Assets were overwritten because conflicts weren't checked first."),
+           ("Your clients are on different versions", "Updates made after launch never reached the sub-accounts already using the snapshot.")],
+    includes=["A clean source sub-account to build the snapshot from", "Snapshot creation with only the assets you want", "Loading into existing sub-accounts with every conflict checked", "New sub-accounts created from the snapshot", "Share links for other agencies or buyers", "Refreshing the snapshot after changes", "Pushing selected updates to linked sub-accounts", "Post-load testing of forms, workflows and calendars"],
+    who=["Agencies onboarding clients in one niche", "SaaS Mode agencies", "Anyone selling or sharing snapshots"],
+    faqs=[("Will loading a snapshot overwrite my existing work?", "Only if you choose it. When a snapshot is loaded into an existing sub-account, you pick the assets and decide for each conflict whether to override it or skip it. We check every one before anything is replaced."),
+          ("If I update my snapshot, do my clients get the changes?", "Not automatically. The snapshot is refreshed first, then updates are pushed to linked sub-accounts inside your agency, choosing which assets to send. Agencies you shared it with outside your own need to import the updated snapshot."),
+          ("Can you share my snapshot with another agency?", "Yes. HighLevel lets you share a snapshot with a permanent link for repeated imports or a one-time link you send directly."),
+          ("Can you fix a snapshot someone else built?", "Yes. We review it in a test sub-account, clean it up and rebuild what doesn't work before it goes to clients.")])
 
 svc(slug="saas-mode-setup", cat="agency", icon="cloud", name="SaaS Mode Setup",
     short="Plans, pricing, Stripe rebilling and automatic account creation for reselling GoHighLevel.",
@@ -274,30 +276,35 @@ svc(slug="gohighlevel-a2p-registration", cat="deliver", icon="shield", name="A2P
           ("Do toll-free numbers need A2P 10DLC?", "No. Toll-free numbers use a separate toll-free verification process, not A2P Brand and Campaign registration."),
           ("When can I start texting?", "After approval, each number must be linked to the campaign and finish carrier registration. Wait until the number shows A2P Verified under Settings → Phone System → Phone Numbers.")])
 
-svc(slug="email-deliverability", cat="deliver", icon="mail", name="Email Deliverability Setup",
-    short="Dedicated sending domain, SPF, DKIM and DMARC, and fixes for emails landing in spam.",
-    h1="Get your emails out of spam",
-    intro="Great emails don't matter if they land in spam. We set up a dedicated sending domain, authenticate it with SPF, DKIM and DMARC, clean up your sending practices and check your placement.",
-    pains=[("Your emails land in spam", "Or don't arrive at all."),
-           ("You're sending from a shared domain", "Your reputation depends on everyone else's."),
-           ("DNS records are a mystery", "SPF, DKIM and DMARC are set wrong or missing.")],
-    includes=["Dedicated sending domain setup", "SPF, DKIM and DMARC records", "SMTP or LC Email configuration", "Sender name and reply-to setup", "List hygiene and bounce handling", "Unsubscribe and compliance checks", "Inbox placement testing", "Warm-up guidance"],
-    who=["Businesses sending email campaigns", "Agencies managing many sending domains", "Anyone whose emails go to spam"],
-    faqs=[("Do I need access to my DNS?", "Yes, or you can send us the records to add, and we guide you."),
-          ("Will this fix spam completely?", "It fixes the technical side. Content and list quality also matter, and we advise on both.")])
+svc(slug="gohighlevel-email-deliverability", cat="deliver", icon="mail", name="Email Deliverability Setup",
+    short="Dedicated sending domain, SPF, DKIM and DMARC, and fixes for GoHighLevel emails landing in spam.",
+    h1="GoHighLevel email deliverability setup & troubleshooting",
+    intro="If your GoHighLevel emails land in spam, the cause is usually the setup: no dedicated sending domain, missing DNS records, or a From address that doesn't match the domain you send from. We set up and verify your sending domain, align your From addresses, and fix the authentication problems that hurt inbox placement.",
+    pains=[("Your emails land in spam", "Or don't arrive at all, even to people who asked for them."),
+           ("You're sending without a dedicated domain", "HighLevel says that often sends email to spam, even with good practices."),
+           ("SPF, DKIM and DMARC are a mystery", "Records are missing, duplicated or don't match your From address.")],
+    includes=["Dedicated sending domain on a subdomain like mail.yourdomain.com", "DNS records added and verified in HighLevel", "DMARC record and monitoring", "From addresses aligned with your sending domain", "Default header fallback for mismatched From addresses", "Separate sending domain for calendar emails, if needed", "Test emails checked for SPF and DKIM passes", "Warm-up and list hygiene guidance"],
+    who=["Businesses sending email from GoHighLevel", "Agencies managing many sending domains", "Anyone whose GoHighLevel emails go to spam"],
+    faqs=[("Do I need a dedicated sending domain?", "HighLevel recommends one. It sends email that appears to come from your brand, and HighLevel says not having one often results in emails going to spam despite good practices."),
+          ("Which From email should I use?", "One on the same domain as your sending domain. If you send from mail.yourdomain.com, use name@yourdomain.com or name@mail.yourdomain.com, never an address on a different domain."),
+          ("Do I need access to my DNS?", "Yes, or someone who has it. The records HighLevel gives you have to be added at your domain provider before the domain verifies."),
+          ("I use my own SMTP provider. Can you still help?", "Yes, with the setup in GoHighLevel and your DNS. HighLevel's dedicated sending domains apply to LC Email, so deliverability on a custom SMTP provider also depends on that provider's own rules."),
+          ("Will this stop every email going to spam?", "It fixes the technical side, which is where most problems start. List quality, consent and content also matter, and we advise on those too.")])
 
 # ---------------- CONNECT ----------------
-svc(slug="api-integrations", cat="connect", icon="plug", name="Integrations, API & Webhooks",
-    short="Connect GoHighLevel to your other tools with Zapier, Make, n8n, webhooks or the API.",
-    h1="Connect GoHighLevel to the rest of your stack",
-    intro="We connect GoHighLevel to the tools you already use, from ad platforms and payment tools to accounting, spreadsheets and custom software, using native integrations, Zapier, Make, n8n, webhooks or the API.",
-    pains=[("Your tools don't talk to each other", "Data is copied by hand between systems."),
-           ("Integrations break silently", "Nobody notices until leads go missing."),
-           ("You need two-way sync", "And a simple trigger won't do it.")],
-    includes=["Integration review and mapping", "Native integrations (Facebook, Google, Stripe and more)", "Zapier, Make and n8n scenarios", "Inbound and outbound webhooks", "API connections and custom field mapping", "Two-way data sync", "Error alerts and logging", "Documentation"],
-    who=["Businesses with several tools", "Agencies integrating client systems", "Teams replacing manual data entry"],
-    faqs=[("Which is better, Zapier, Make or n8n?", "It depends on volume, cost and complexity. We recommend the right one for each job."),
-          ("Can you connect a custom database?", "Yes, via webhooks or the API.")])
+svc(slug="gohighlevel-integrations", cat="connect", icon="plug", name="GoHighLevel Integrations",
+    short="Connect GoHighLevel to your other tools with webhooks, the HighLevel API, Zapier, Make or n8n.",
+    h1="GoHighLevel integration services & workflow automation",
+    intro="We connect GoHighLevel to the tools your business already runs on, from payment and booking tools to spreadsheets, other CRMs and custom software. We use HighLevel's own webhook triggers and actions, scoped Private Integration tokens for the API, and Zapier, Make or n8n where they fit best.",
+    pains=[("Your tools don't talk to each other", "Leads and payments are copied between systems by hand, and things get missed."),
+           ("Old integrations are quietly breaking", "Zaps and scripts still use legacy API keys that HighLevel no longer supports."),
+           ("A simple trigger isn't enough", "You need data mapped into the right fields, two-way updates, or a call to a custom API.")],
+    includes=["Integration review: what connects to what", "Inbound Webhook triggers to bring data into workflows", "Custom Webhook actions to send data out", "Private Integration tokens with only the scopes needed", "Moving old API key connections to Private Integrations", "Zapier, Make and n8n scenarios", "Field mapping into contacts, opportunities and custom fields", "End-to-end testing and handover notes"],
+    who=["Businesses running several tools next to GoHighLevel", "Agencies connecting client systems", "Teams replacing manual data entry"],
+    faqs=[("Do you still use HighLevel API keys?", "No, not for new work. HighLevel recommends Private Integration tokens instead of legacy API keys, and says API V1 reached end of support on December 31, 2025. We also move existing connections over."),
+          ("Zapier, Make or n8n: which is best?", "It depends on the job, the volume and what you already pay for. Sometimes the best answer is no middle tool at all, just a webhook straight into a GoHighLevel workflow."),
+          ("Can you connect a custom app or database?", "Yes. GoHighLevel's Custom Webhook action can send GET, POST, PUT and DELETE requests with your headers and data, and the Inbound Webhook trigger can receive data from your system."),
+          ("Is it secure?", "We create Private Integration tokens with only the permissions each integration needs. HighLevel recommends rotating tokens every 90 days, and a token can be expired immediately if it is ever exposed.")])
 
 svc(slug="migration-to-gohighlevel", cat="connect", icon="move", name="Migration to GoHighLevel",
     short="Move funnels, sites, courses, contacts and automations from ClickFunnels, Kajabi, HubSpot and more.",
@@ -324,17 +331,19 @@ svc(slug="account-migration-transfer", cat="connect", icon="copy", name="Account
           ("Will my links still work?", "We re-link forms, calendars and workflows and test them in the new account.")])
 
 # ---------------- SUPPORT ----------------
-svc(slug="audit-troubleshooting", cat="support", icon="search", name="Audit & Troubleshooting",
-    short="A full review of your account with fixes for broken workflows, forms and integrations.",
-    h1="A GoHighLevel audit and fix",
-    intro="Something isn't working and you're not sure what. We review your whole account, from workflows, forms and calendars to integrations, messaging and tracking, find what's broken or missing, and fix it.",
-    pains=[("Leads are going missing", "Forms submit, but nothing happens next."),
-           ("Automations misfire", "Messages send twice, or not at all."),
-           ("You inherited someone else's setup", "Nobody knows how it works.")],
-    includes=["Full account review", "Workflow and trigger audit", "Form, calendar and funnel checks", "Messaging and deliverability check", "Integration and tracking check", "Prioritised list of fixes", "Fixes carried out", "Recorded walkthrough of findings"],
-    who=["Anyone with a messy or broken account", "New owners of an inherited setup", "Agencies reviewing client accounts"],
-    faqs=[("Will you fix the issues or just list them?", "Both. You get a clear list, and we fix the issues."),
-          ("Do I need to be on a call?", "No. We can work from access and send a recorded walkthrough.")])
+svc(slug="gohighlevel-troubleshooting", cat="support", icon="search", name="GoHighLevel Troubleshooting",
+    short="Workflows, calendars, SMS, email, A2P and integrations: we find what's broken and fix it.",
+    h1="GoHighLevel troubleshooting & technical support",
+    intro="Something in your GoHighLevel account isn't working and you need it fixed, not explained. We trace the problem using HighLevel's own logs and settings, fix the cause, test it end to end, and tell you what went wrong so it doesn't happen again.",
+    pains=[("A workflow stopped working", "Contacts aren't entering, or they enter and nothing happens."),
+           ("Texts or emails aren't arriving", "SMS fails, A2P was rejected, or email goes to spam."),
+           ("Something broke and nobody knows why", "A form, calendar, integration or snapshot change caused it, and support tickets go in circles.")],
+    includes=["Workflow checks with Execution Logs and Enrollment History", "Trigger, filter and If/Else logic fixes", "Calendar, form and booking problems", "SMS failures and A2P rejection fixes", "Email authentication and spam issues", "Webhook and integration errors", "Snapshot load and update problems", "Root cause written up, fix tested end to end"],
+    who=["Anyone with something broken in GoHighLevel", "Agencies with a client account on fire", "Owners who inherited someone else's setup"],
+    faqs=[("How do you find what's wrong in a workflow?", "We start with the workflow's Execution Logs and Enrollment History. They show whether a contact entered, every action that ran and why a contact exited, so we fix the real cause instead of guessing."),
+          ("Can you fix it if I don't know what's causing it?", "Yes. Tell us what you expected to happen and what happened instead. Tracing the cause is the job."),
+          ("Do I need to be on a call?", "No. With access to the account we can work on it and send you a recorded walkthrough of what we found and fixed."),
+          ("Can you help with something HighLevel support couldn't fix?", "Often, yes. Many problems are in how the account is set up rather than a platform bug, and that's what we look at.")])
 
 svc(slug="dedicated-ghl-va", cat="support", icon="user", name="Dedicated GHL VA",
     short="A dedicated GoHighLevel specialist on a monthly plan for builds, fixes and daily tasks.",
@@ -376,5 +385,6 @@ assert len({s['slug'] for s in S}) == len(S)
 
 # Services live on the site now. Add a slug here to publish its page.
 LIVE = ["ai-voice-agents", "conversation-ai-chatbots", "workflow-automation", "funnels-landing-pages",
-        "gohighlevel-sub-account-setup", "saas-mode-setup", "dedicated-ghl-va", "gohighlevel-a2p-registration"]
+        "gohighlevel-sub-account-setup", "saas-mode-setup", "dedicated-ghl-va", "gohighlevel-a2p-registration", "gohighlevel-integrations",
+        "gohighlevel-troubleshooting", "gohighlevel-email-deliverability", "gohighlevel-snapshot-setup"]
 assert all(any(x["slug"] == l for x in S) for l in LIVE)

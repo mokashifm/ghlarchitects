@@ -222,6 +222,54 @@ Q: Can my team take over a chat?
 A: Yes. We set hand-off rules and your team can step in anytime.
 
 
+# Snapshot Setup & Deployment
+URL: https://ghlarchitects.com/services/gohighlevel-snapshot-setup/
+
+## GoHighLevel snapshot setup, customization & deployment
+
+A good snapshot lets you launch a new client in minutes instead of rebuilding the same funnels, workflows and settings every time. We build your snapshot from a clean source sub-account, load it into client accounts without overwriting the wrong things, and keep every linked sub-account up to date.
+
+### Common problems
+- Every new client is a rebuild: The same funnels, workflows and pipelines get set up by hand again and again.
+- Loading a snapshot broke a live account: Assets were overwritten because conflicts weren't checked first.
+- Your clients are on different versions: Updates made after launch never reached the sub-accounts already using the snapshot.
+
+### What's included
+- A clean source sub-account to build the snapshot from
+- Snapshot creation with only the assets you want
+- Loading into existing sub-accounts with every conflict checked
+- New sub-accounts created from the snapshot
+- Share links for other agencies or buyers
+- Refreshing the snapshot after changes
+- Pushing selected updates to linked sub-accounts
+- Post-load testing of forms, workflows and calendars
+
+### Who it is for
+- Agencies onboarding clients in one niche
+- SaaS Mode agencies
+- Anyone selling or sharing snapshots
+
+### Inside GoHighLevel: what we set up
+- Create the snapshot (Agency View → Snapshots): Built from a clean source sub-account, choosing all assets or only the ones each client needs.
+- Load into an existing sub-account (Sub-Accounts → Manage Client → Actions → Load Snapshot): We pick the assets to load and choose Override or Skip for every conflict before anything is replaced.
+- New sub-account from a snapshot (When creating a sub-account): A new client account is created with the snapshot applied during setup.
+- Share links (Snapshots → ⋯ → Share Snapshot): A permanent link for repeated imports, or a one-time link sent directly to another agency or buyer.
+- Refresh and push updates (Refresh, then Push Updates): After changes, the snapshot is refreshed and selected updates are pushed to linked sub-accounts in your agency. Outside agencies import the updated snapshot.
+
+### FAQ
+Q: Will loading a snapshot overwrite my existing work?
+A: Only if you choose it. When a snapshot is loaded into an existing sub-account, you pick the assets and decide for each conflict whether to override it or skip it. We check every one before anything is replaced.
+
+Q: If I update my snapshot, do my clients get the changes?
+A: Not automatically. The snapshot is refreshed first, then updates are pushed to linked sub-accounts inside your agency, choosing which assets to send. Agencies you shared it with outside your own need to import the updated snapshot.
+
+Q: Can you share my snapshot with another agency?
+A: Yes. HighLevel lets you share a snapshot with a permanent link for repeated imports or a one-time link you send directly.
+
+Q: Can you fix a snapshot someone else built?
+A: Yes. We review it in a test sub-account, clean it up and rebuild what doesn't work before it goes to clients.
+
+
 # SaaS Mode Setup
 URL: https://ghlarchitects.com/services/saas-mode-setup/
 
@@ -319,6 +367,156 @@ A: No. Toll-free numbers use a separate toll-free verification process, not A2P 
 
 Q: When can I start texting?
 A: After approval, each number must be linked to the campaign and finish carrier registration. Wait until the number shows A2P Verified under Settings → Phone System → Phone Numbers.
+
+
+# Email Deliverability Setup
+URL: https://ghlarchitects.com/services/gohighlevel-email-deliverability/
+
+## GoHighLevel email deliverability setup & troubleshooting
+
+If your GoHighLevel emails land in spam, the cause is usually the setup: no dedicated sending domain, missing DNS records, or a From address that doesn't match the domain you send from. We set up and verify your sending domain, align your From addresses, and fix the authentication problems that hurt inbox placement.
+
+### Common problems
+- Your emails land in spam: Or don't arrive at all, even to people who asked for them.
+- You're sending without a dedicated domain: HighLevel says that often sends email to spam, even with good practices.
+- SPF, DKIM and DMARC are a mystery: Records are missing, duplicated or don't match your From address.
+
+### What's included
+- Dedicated sending domain on a subdomain like mail.yourdomain.com
+- DNS records added and verified in HighLevel
+- DMARC record and monitoring
+- From addresses aligned with your sending domain
+- Default header fallback for mismatched From addresses
+- Separate sending domain for calendar emails, if needed
+- Test emails checked for SPF and DKIM passes
+- Warm-up and list hygiene guidance
+
+### Who it is for
+- Businesses sending email from GoHighLevel
+- Agencies managing many sending domains
+- Anyone whose GoHighLevel emails go to spam
+
+### Inside GoHighLevel: what we set up
+- Dedicated sending domain (Settings → Email Services → Dedicated Domain and IP): We add a sending subdomain such as mail.yourdomain.com so email comes from your brand, not a shared domain.
+- DNS records (Your domain provider): The records HighLevel generates, including SPF and DKIM, added at your DNS host until the domain shows as verified in HighLevel.
+- DMARC (Your domain provider): A DMARC record so receiving servers know what to do when checks fail, with reports to monitor deliverability.
+- From address alignment (Email templates, campaigns and workflows): Every From address uses the same domain as your sending domain. HighLevel warns that a mismatched From email can hurt deliverability.
+- Default headers (Dedicated sending domain settings): A fallback From name and email so a campaign with a mismatched From address is still sent in a DMARC-compliant way.
+- Test and warm up (Before larger sends): Test emails checked for SPF and DKIM passes, then a gradual warm-up of the new domain before emailing large lists.
+
+### FAQ
+Q: Do I need a dedicated sending domain?
+A: HighLevel recommends one. It sends email that appears to come from your brand, and HighLevel says not having one often results in emails going to spam despite good practices.
+
+Q: Which From email should I use?
+A: One on the same domain as your sending domain. If you send from mail.yourdomain.com, use name@yourdomain.com or name@mail.yourdomain.com, never an address on a different domain.
+
+Q: Do I need access to my DNS?
+A: Yes, or someone who has it. The records HighLevel gives you have to be added at your domain provider before the domain verifies.
+
+Q: I use my own SMTP provider. Can you still help?
+A: Yes, with the setup in GoHighLevel and your DNS. HighLevel's dedicated sending domains apply to LC Email, so deliverability on a custom SMTP provider also depends on that provider's own rules.
+
+Q: Will this stop every email going to spam?
+A: It fixes the technical side, which is where most problems start. List quality, consent and content also matter, and we advise on those too.
+
+
+# GoHighLevel Integrations
+URL: https://ghlarchitects.com/services/gohighlevel-integrations/
+
+## GoHighLevel integration services & workflow automation
+
+We connect GoHighLevel to the tools your business already runs on, from payment and booking tools to spreadsheets, other CRMs and custom software. We use HighLevel's own webhook triggers and actions, scoped Private Integration tokens for the API, and Zapier, Make or n8n where they fit best.
+
+### Common problems
+- Your tools don't talk to each other: Leads and payments are copied between systems by hand, and things get missed.
+- Old integrations are quietly breaking: Zaps and scripts still use legacy API keys that HighLevel no longer supports.
+- A simple trigger isn't enough: You need data mapped into the right fields, two-way updates, or a call to a custom API.
+
+### What's included
+- Integration review: what connects to what
+- Inbound Webhook triggers to bring data into workflows
+- Custom Webhook actions to send data out
+- Private Integration tokens with only the scopes needed
+- Moving old API key connections to Private Integrations
+- Zapier, Make and n8n scenarios
+- Field mapping into contacts, opportunities and custom fields
+- End-to-end testing and handover notes
+
+### Who it is for
+- Businesses running several tools next to GoHighLevel
+- Agencies connecting client systems
+- Teams replacing manual data entry
+
+### Inside GoHighLevel: what we set up
+- Inbound Webhook trigger (Automation → Workflows → Add Trigger): Each trigger gets its own webhook URL that accepts POST, GET or PUT requests, so another app can start a workflow and pass in its data. If a URL ever leaks, we replace the trigger.
+- Custom Webhook action (Workflow action: Custom Webhook): Sends GET, POST, PUT or DELETE requests to another system, with headers, authentication, query parameters and JSON or form data built from contact values.
+- Webhook action (Workflow action: Webhook): A simpler outbound webhook that posts contact data to a URL, tested with Test Workflow before it goes live.
+- Private Integrations (Settings → Private Integrations): A token for the HighLevel API with only the scopes the integration needs. HighLevel recommends these over legacy API keys, and API V1 reached end of support on December 31, 2025.
+- Token rotation (Settings → Private Integrations): HighLevel recommends rotating tokens every 90 days. A scheduled rotation keeps the old and new token working for seven days, and a compromised token can be expired immediately.
+- Zapier, Make and n8n (Connected with a Private Integration or webhook): Where a middle tool makes sense, we build the scenario and connect it with a scoped token or a webhook, and move any old API key connections across.
+
+### FAQ
+Q: Do you still use HighLevel API keys?
+A: No, not for new work. HighLevel recommends Private Integration tokens instead of legacy API keys, and says API V1 reached end of support on December 31, 2025. We also move existing connections over.
+
+Q: Zapier, Make or n8n: which is best?
+A: It depends on the job, the volume and what you already pay for. Sometimes the best answer is no middle tool at all, just a webhook straight into a GoHighLevel workflow.
+
+Q: Can you connect a custom app or database?
+A: Yes. GoHighLevel's Custom Webhook action can send GET, POST, PUT and DELETE requests with your headers and data, and the Inbound Webhook trigger can receive data from your system.
+
+Q: Is it secure?
+A: We create Private Integration tokens with only the permissions each integration needs. HighLevel recommends rotating tokens every 90 days, and a token can be expired immediately if it is ever exposed.
+
+
+# GoHighLevel Troubleshooting
+URL: https://ghlarchitects.com/services/gohighlevel-troubleshooting/
+
+## GoHighLevel troubleshooting & technical support
+
+Something in your GoHighLevel account isn't working and you need it fixed, not explained. We trace the problem using HighLevel's own logs and settings, fix the cause, test it end to end, and tell you what went wrong so it doesn't happen again.
+
+### Common problems
+- A workflow stopped working: Contacts aren't entering, or they enter and nothing happens.
+- Texts or emails aren't arriving: SMS fails, A2P was rejected, or email goes to spam.
+- Something broke and nobody knows why: A form, calendar, integration or snapshot change caused it, and support tickets go in circles.
+
+### What's included
+- Workflow checks with Execution Logs and Enrollment History
+- Trigger, filter and If/Else logic fixes
+- Calendar, form and booking problems
+- SMS failures and A2P rejection fixes
+- Email authentication and spam issues
+- Webhook and integration errors
+- Snapshot load and update problems
+- Root cause written up, fix tested end to end
+
+### Who it is for
+- Anyone with something broken in GoHighLevel
+- Agencies with a client account on fire
+- Owners who inherited someone else's setup
+
+### Inside GoHighLevel: what we set up
+- Execution Logs (Workflows → open workflow → Execution Logs → View Details): Every action that ran for a contact, when it ran and any error, so we can see exactly where a workflow failed.
+- Enrollment History (Workflows → open workflow → Enrollment History): Whether a contact entered the workflow at all, and the status explaining why they exited or completed it.
+- From a conversation (Conversations → message details → Workflow → Execution Details): When a message went out wrong, we jump straight to the workflow run that sent it.
+- A2P rejections (Settings → Phone System → Trust Center): For rejected campaigns we work through "View required fixes" on every reason before resubmitting.
+- Email authentication (Settings → Email Services): Sending domain verification, DNS records and From address alignment when emails go to spam.
+- Webhooks and integrations (Workflow triggers and actions): Inbound Webhook and Custom Webhook steps checked for the right URL, method, headers and data.
+
+### FAQ
+Q: How do you find what's wrong in a workflow?
+A: We start with the workflow's Execution Logs and Enrollment History. They show whether a contact entered, every action that ran and why a contact exited, so we fix the real cause instead of guessing.
+
+Q: Can you fix it if I don't know what's causing it?
+A: Yes. Tell us what you expected to happen and what happened instead. Tracing the cause is the job.
+
+Q: Do I need to be on a call?
+A: No. With access to the account we can work on it and send you a recorded walkthrough of what we found and fixed.
+
+Q: Can you help with something HighLevel support couldn't fix?
+A: Often, yes. Many problems are in how the account is set up rather than a platform bug, and that's what we look at.
 
 
 # Dedicated GHL VA
@@ -755,4 +953,78 @@ A: Give them the User role with only the permissions they need. Only Assigned Da
 
 Q: What is the difference between a general VA and a GoHighLevel VA?
 A: A GHL VA already knows the platform: workflows, A2P, snapshots, funnels and permissions. A general VA usually needs training before they can safely build in HighLevel.
+
+
+# GoHighLevel A2P Campaign Rejected? Causes and Fixes
+URL: https://ghlarchitects.com/guides/gohighlevel-a2p-campaign-rejected/
+Updated: December 8, 2026
+
+A rejected A2P 10DLC campaign means you can't text US contacts from your 10-digit local numbers yet. The good news: most rejections are about fixable details on your website, opt-in form or sample messages. This guide shows where HighLevel tells you what went wrong and how to fix it, using HighLevel's own help center as the source.
+
+## 1. Find every rejection reason
+
+Go to Settings → Phone System → Trust Center, open Brands & Campaigns, select the Campaigns tab, and click "View required fixes →" next to the rejection reason. HighLevel shows the error code, what it means and the correction needed.
+
+Tip: A campaign can have more than one rejection reason. HighLevel says to correct every listed issue before you resubmit, not just the first one.
+
+## 2. Fix your opt-in and consent
+
+These are some of the most common reasons, with HighLevel's error codes:
+
+- 30925: the SMS checkbox is missing or pre-selected. Add an unchecked, SMS-specific checkbox.
+- 30923: consent is bundled into mandatory terms. The SMS opt-in must be separate and optional, so people can decline and still use your service.
+- 30924: disclosures are missing. Near the checkbox, include the message type, frequency, "message and data rates may apply" and STOP instructions.
+- 30913: marketing consent isn't collected separately from transactional consent. Add separate promotional consent, or state that you only send transactional messages.
+- 30932: your privacy policy allows sharing opt-in data with third parties for marketing. Update it to say mobile information isn't shared for marketing.
+- 30890: your HELP reply doesn't include a brand name, phone number or email. Add at least one.
+
+## 3. Fix your website
+
+- 30919 and 30920: the site doesn't show enough about the business. Add your company name, what you do, contact details, your privacy policy and a mention of your SMS program.
+- 30921: the site needs a login. Create a public page describing the business and messaging program.
+- 30908: the privacy policy is missing or hard to find. Link it directly in the message flow.
+- 30907: the website doesn't match the brand or campaign. Align them.
+
+## 4. Fix your business details
+
+- 30971 and 30881: the contact or support email uses a personal domain like Gmail or Yahoo. Use a business email on your own domain.
+- 30918: your DBA doesn't match the legal name on file. Add the DBA to the brand registration.
+- 30915: a Sole Proprietor registration uses a corporate name. HighLevel says to re-register as a Standard Brand with your EIN.
+
+HighLevel's rule for brand type: a business with an EIN, Tax ID, Business Number or another accepted registration number registers as a Standard Brand. Sole Proprietor is only for individuals or one-person businesses without one.
+
+## 5. Fix your description and sample messages
+
+- 30886: the description is vague or doesn't match the use case. Make it accurate and detailed.
+- 30893: samples are missing, unclear or mismatched. Use brackets for templated fields like [First Name], and include your business name and opt-out language.
+- 30892: samples use a URL shortener or a non-secure link. Use full HTTPS links only.
+- 30911: fields or samples are identical. Make each one unique.
+
+## 6. Resubmit, or create a new campaign?
+
+HighLevel splits it like this:
+
+- Pending: wait. Don't resubmit or create another campaign while it's under review.
+- Rejected with a correctable error: fix every listed issue, review the whole campaign and resubmit.
+- Rejected and a required field can't be edited (such as the use case or opt-in message): fix the issue and create a new campaign if needed.
+- Rejected for forbidden or high-risk content: don't resubmit the same campaign. These codes are not eligible for resubmission.
+
+Before submitting, use Review Application. HighLevel's AI Compliance Review flags issues so you can fix them before the campaign goes to review.
+
+## 7. After approval
+
+An approved campaign isn't the last step. Each number must be linked and finish carrier registration. Check Settings → Phone System → Phone Numbers and wait for A2P Verified before you send. If texts still fail after approval, HighLevel says to confirm the sending number is linked to the approved campaign, then troubleshoot the SMS error separately.
+
+## FAQ
+Q: Who rejected my A2P campaign?
+A: HighLevel says carriers decide whether a Brand or Campaign meets the requirements. HighLevel shows you the reason and the fix, but can't override the decision.
+
+Q: Do I pay the vetting fee again when I resubmit?
+A: HighLevel says eligible rejected campaigns can be corrected and resubmitted without another Campaign Vetting Fee. Fee handling can vary by rejection type, so check the current fees article before creating a new campaign.
+
+Q: What if I think the rejection was wrong?
+A: HighLevel says to contact support with the subject "10DLC Campaign Appeal for [your business name or number]". Support can't guarantee approval.
+
+Q: Do toll-free numbers need A2P 10DLC?
+A: No. Toll-free numbers follow a separate toll-free verification process.
 

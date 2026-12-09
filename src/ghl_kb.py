@@ -149,4 +149,43 @@ GHL = {
   ('Numbers verified', 'Settings → Phone System → Phone Numbers', 'After approval, each number is linked to the campaign. We confirm it shows A2P Verified before you start sending.'),
  ],
  'docs': []},
+'gohighlevel-integrations': {
+ 'feat': [
+  ('Inbound Webhook trigger', 'Automation → Workflows → Add Trigger', 'Each trigger gets its own webhook URL that accepts POST, GET or PUT requests, so another app can start a workflow and pass in its data. If a URL ever leaks, we replace the trigger.'),
+  ('Custom Webhook action', 'Workflow action: Custom Webhook', 'Sends GET, POST, PUT or DELETE requests to another system, with headers, authentication, query parameters and JSON or form data built from contact values.'),
+  ('Webhook action', 'Workflow action: Webhook', 'A simpler outbound webhook that posts contact data to a URL, tested with Test Workflow before it goes live.'),
+  ('Private Integrations', 'Settings → Private Integrations', 'A token for the HighLevel API with only the scopes the integration needs. HighLevel recommends these over legacy API keys, and API V1 reached end of support on December 31, 2025.'),
+  ('Token rotation', 'Settings → Private Integrations', 'HighLevel recommends rotating tokens every 90 days. A scheduled rotation keeps the old and new token working for seven days, and a compromised token can be expired immediately.'),
+  ('Zapier, Make and n8n', 'Connected with a Private Integration or webhook', 'Where a middle tool makes sense, we build the scenario and connect it with a scoped token or a webhook, and move any old API key connections across.'),
+ ],
+ 'docs': []},
+'gohighlevel-snapshot-setup': {
+ 'feat': [
+  ('Create the snapshot', 'Agency View → Snapshots', 'Built from a clean source sub-account, choosing all assets or only the ones each client needs.'),
+  ('Load into an existing sub-account', 'Sub-Accounts → Manage Client → Actions → Load Snapshot', 'We pick the assets to load and choose Override or Skip for every conflict before anything is replaced.'),
+  ('New sub-account from a snapshot', 'When creating a sub-account', 'A new client account is created with the snapshot applied during setup.'),
+  ('Share links', 'Snapshots → ⋯ → Share Snapshot', 'A permanent link for repeated imports, or a one-time link sent directly to another agency or buyer.'),
+  ('Refresh and push updates', 'Refresh, then Push Updates', 'After changes, the snapshot is refreshed and selected updates are pushed to linked sub-accounts in your agency. Outside agencies import the updated snapshot.'),
+ ],
+ 'docs': []},
+'gohighlevel-email-deliverability': {
+ 'feat': [
+  ('Dedicated sending domain', 'Settings → Email Services → Dedicated Domain and IP', 'We add a sending subdomain such as mail.yourdomain.com so email comes from your brand, not a shared domain.'),
+  ('DNS records', 'Your domain provider', 'The records HighLevel generates, including SPF and DKIM, added at your DNS host until the domain shows as verified in HighLevel.'),
+  ('DMARC', 'Your domain provider', 'A DMARC record so receiving servers know what to do when checks fail, with reports to monitor deliverability.'),
+  ('From address alignment', 'Email templates, campaigns and workflows', 'Every From address uses the same domain as your sending domain. HighLevel warns that a mismatched From email can hurt deliverability.'),
+  ('Default headers', 'Dedicated sending domain settings', 'A fallback From name and email so a campaign with a mismatched From address is still sent in a DMARC-compliant way.'),
+  ('Test and warm up', 'Before larger sends', 'Test emails checked for SPF and DKIM passes, then a gradual warm-up of the new domain before emailing large lists.'),
+ ],
+ 'docs': []},
+'gohighlevel-troubleshooting': {
+ 'feat': [
+  ('Execution Logs', 'Workflows → open workflow → Execution Logs → View Details', 'Every action that ran for a contact, when it ran and any error, so we can see exactly where a workflow failed.'),
+  ('Enrollment History', 'Workflows → open workflow → Enrollment History', 'Whether a contact entered the workflow at all, and the status explaining why they exited or completed it.'),
+  ('From a conversation', 'Conversations → message details → Workflow → Execution Details', 'When a message went out wrong, we jump straight to the workflow run that sent it.'),
+  ('A2P rejections', 'Settings → Phone System → Trust Center', 'For rejected campaigns we work through "View required fixes" on every reason before resubmitting.'),
+  ('Email authentication', 'Settings → Email Services', 'Sending domain verification, DNS records and From address alignment when emails go to spam.'),
+  ('Webhooks and integrations', 'Workflow triggers and actions', 'Inbound Webhook and Custom Webhook steps checked for the right URL, method, headers and data.'),
+ ],
+ 'docs': []},
 }
