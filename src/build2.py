@@ -82,6 +82,30 @@ a{color:var(--blue2)}img,svg{display:block}
 .mi span{display:block;color:var(--mut);font-size:13.5px;line-height:1.45}
 .mi:hover b{color:var(--blue2)}
 .mgrid.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.mega-g{padding:0}
+.gwrap{display:flex;max-width:1440px;margin:0 auto}
+.gside{flex:0 0 calc(max(24px,(100vw - 1160px)/2) + 290px);box-sizing:border-box;background:#F6F7FC;padding:30px 24px 30px max(24px,calc((100vw - 1160px)/2));display:flex;flex-direction:column;gap:6px;border-right:1px solid var(--line)}
+.gbrowse{font-size:13.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--navy);margin:0 0 14px 4px}
+.gcat{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;font:inherit;font-size:15.5px;font-weight:600;color:var(--navy);background:none;border:0;border-radius:12px;padding:11px 14px;cursor:pointer;white-space:nowrap}
+.gcat .chr{width:16px;height:16px;opacity:.7}
+.gcat:hover,.gcat.on{background:#E9ECFB;color:var(--blue2)}
+.gall{margin-top:auto;padding:18px 16px 0;border-top:1px solid var(--line);font-weight:700;color:var(--blue2);text-decoration:none;display:flex;justify-content:space-between;align-items:center;font-size:15px}.gall svg{width:16px;height:16px}
+.gmain{flex:1;padding:30px max(24px,calc((100vw - 1160px)/2)) 26px 40px;min-width:0}
+.gpane{display:none}.gpane.on{display:block}
+.ggrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 30px}
+.gi{display:flex;gap:14px;align-items:flex-start;text-decoration:none;padding:8px;margin:-8px;border-radius:12px;transition:background .15s}
+.gi:hover{background:var(--lav)}
+.gic{flex:none;width:42px;height:42px;border-radius:12px;background:#E6F2FF;color:var(--blue2);display:grid;place-items:center;box-shadow:inset 0 0 0 1px rgba(10,21,81,.06)}
+.gic svg{width:20px;height:20px}
+.gi b{display:block;color:var(--navy);font-size:15.5px;margin:2px 0 3px}.gi:hover b{color:var(--blue2)}
+.gi>span>span{display:block;color:var(--mut);font-size:13.5px;line-height:1.45}
+.gstrip{margin-top:28px;background:#F6F7FC;border-radius:16px;padding:14px 18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.gstrip b{color:var(--navy);margin-right:8px;font-size:15px}
+.gstrip a{font-size:14px;font-weight:600;color:var(--navy);text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:99px;padding:7px 14px}
+.gstrip a:hover{border-color:var(--blue2);color:var(--blue2)}
+.gstrip .gcta{margin-left:auto;border:0;background:none;color:var(--blue2);font-weight:700;display:inline-flex;gap:6px;align-items:center;padding:7px 0}.gstrip .gcta svg{width:16px;height:16px}
+@media(max-width:1180px){.ggrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:980px){.gwrap{display:block}.gside{display:none}.gmain{padding:12px 0 8px}.gpane{display:none!important}.gpane[data-pane="feat"]{display:block!important}.ggrid{grid-template-columns:1fr;gap:14px}.gstrip{display:none}}
 @media(max-width:1180px){.mgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:980px){
  .burger{display:grid}
@@ -413,6 +437,7 @@ def guide_ld(g, url):
     return ''.join('<script type="application/ld+json">' + json.dumps(x) + '</script>' for x in d)
 
 JS = r"""<script>{
+document.querySelectorAll('.gcat').forEach(b=>{const sw=()=>{const m=b.closest('.mega');m.querySelectorAll('.gcat').forEach(x=>x.classList.toggle('on',x===b));m.querySelectorAll('.gpane').forEach(p=>p.classList.toggle('on',p.dataset.pane===b.dataset.pane))};b.addEventListener('mouseenter',sw);b.addEventListener('click',sw);b.addEventListener('focus',sw)});
 {const top=document.querySelector('.top'),dds=[...document.querySelectorAll('[data-dd]')],bg=document.querySelector('.burger');
 const wide=()=>matchMedia('(min-width:981px)').matches;let t;
 const close=(x)=>dds.forEach(d=>{if(d!==x){d.classList.remove('open');d.querySelector('.ddb').setAttribute('aria-expanded','false')}});
@@ -434,6 +459,7 @@ const tabs=document.querySelectorAll('.tab');tabs.forEach(t=>t.addEventListener(
 
 MT_BG = ['linear-gradient(135deg,#FF8A3D,#FF6100)','linear-gradient(135deg,#3FB2FF,#0075E3)','linear-gradient(135deg,#A46BFF,#6C2BD9)',
          'linear-gradient(135deg,#8FD14F,#4F9A12)','linear-gradient(135deg,#FF7AB8,#E5329E)','linear-gradient(135deg,#3A4A9C,#0A1551)','linear-gradient(135deg,#FFD15C,#F2A900)']
+CHEV_R = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="chr"><path d="M9 6l6 6-6 6"/></svg>'
 CHEV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>'
 def _mega_nav():
     from guides import GUIDES as _G
@@ -444,8 +470,33 @@ def _mega_nav():
     def dd(key, label, head, allurl, alltxt, items, cls=''):
         return (f'<div class="dd" data-dd><button class="ddb" type="button" aria-expanded="false" aria-controls="mm-{key}">{label}{CHEV}</button>'
                 f'<div class="mega" id="mm-{key}"><div class="wrap"><div class="mh"><b>{head}</b><a href="{allurl}">{alltxt} {ic("arrow")}</a></div><div class="mgrid {cls}">{items}</div></div></div></div>')
+    GICON = {'gohighlevel-sub-account-setup': ('settings', 'Sub-account setup'), 'workflow-automation': ('workflow', 'Workflows'),
+             'funnels-landing-pages': ('funnel', 'Funnels'), 'ai-voice-agents': ('phone', 'AI voice agents'),
+             'conversation-ai-chatbots': ('chat', 'Conversation AI'), 'saas-mode-setup': ('cloud', 'SaaS Mode'), 'dedicated-ghl-va': ('team', 'Team & VA')}
+    SVCN = {x['slug']: x for x in S}
+    def gitem(g):
+        icn = GICON.get(g['service'], ('book', ''))[0]
+        return (f'<a class="gi" href="/guides/{g["slug"]}/"><span class="gic">{ic(icn)}</span><span><b>{E(g.get("nav", g["title"]))}</b>'
+                f'<span>{E(g["short"])}</span></span></a>')
+    side = '<button class="gcat on" type="button" data-pane="feat">Featured guides' + CHEV_R + '</button>'
+    panes = f'<div class="gpane on" data-pane="feat"><div class="mh"><b>Featured guides</b><a href="/guides/">See all {ic("arrow")}</a></div><div class="ggrid">{"".join(gitem(g) for g in _G)}</div></div>'
+    for svc_slug, (icn, label) in GICON.items():
+        gs = [g for g in _G if g['service'] == svc_slug]
+        if not gs or svc_slug not in SVCN: continue
+        side += f'<button class="gcat" type="button" data-pane="{svc_slug}">{E(label)}{CHEV_R}</button>'
+        sv = SVCN[svc_slug]
+        panes += (f'<div class="gpane" data-pane="{svc_slug}"><div class="mh"><b>{E(label)} guides</b><a href="/guides/">All guides {ic("arrow")}</a></div>'
+                  f'<div class="ggrid">{"".join(gitem(g) for g in gs)}'
+                  f'<a class="gi gsvc" href="/services/{svc_slug}/"><span class="gic" style="background:#FFF1E8;color:#FF6100">{ic("rocket")}</span><span><b>Done for you: {E(sv["name"])}</b><span>{E(sv["short"])}</span></span></a></div></div>')
+    side += f'<a class="gall" href="/guides/">See all guides {ic("arrow")}</a>'
+    strip = (f'<div class="gstrip"><b>Popular topics</b>' + ''.join(f'<a href="/guides/{g["slug"]}/">{E(t)}</a>' for t, g in
+             zip(['A2P & SMS setup', 'Workflow fixes', 'Funnel checkout', 'Voice AI', 'SaaS Mode'], [_G[0], _G[1], _G[2], _G[3], _G[5]]))
+             + f'<a class="gcta" href="{BOOK}">Rather have it done for you? Book a free call {ic("arrow")}</a></div>')
+    guides_dd = (f'<div class="dd" data-dd><button class="ddb" type="button" aria-expanded="false" aria-controls="mm-guides">Guides{CHEV}</button>'
+                 f'<div class="mega mega-g" id="mm-guides"><div class="gwrap"><div class="gside"><b class="gbrowse">Browse</b>{side}</div>'
+                 f'<div class="gmain">{panes}{strip}</div></div></div></div>')
     return (dd('services', 'Services', 'Services', '/services/', 'See all services', svc)
-            + dd('guides', 'Guides', 'Free GoHighLevel guides', '/guides/', 'All guides', gd)
+            + guides_dd
             + '<a href="/#demo">What we build</a><a href="/about/">About</a><span class="nsep" aria-hidden="true"></span>')
 
 OG_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'assets', 'og')
