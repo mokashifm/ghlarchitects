@@ -30,6 +30,7 @@ Social: Facebook: https://www.facebook.com/ghl.architects/ · Instagram: https:/
 
 - [All services](https://ghlarchitects.com/services/): Overview of every GoHighLevel service we offer
 - [All guides](https://ghlarchitects.com/guides/): Free GoHighLevel guides
+- [About](https://ghlarchitects.com/about/): Who we are and how we work
 - [Full text for AI tools](https://ghlarchitects.com/llms-full.txt): Every service page and guide as plain text
 - [Privacy Policy](https://ghlarchitects.com/privacy-policy/)
 - [Terms of Service](https://ghlarchitects.com/terms/)

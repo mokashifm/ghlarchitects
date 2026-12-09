@@ -16,6 +16,7 @@ def pages():
     p = [('/', 'GoHighLevel experts', 'CRM setup, automation & growth, built right.', 'cat-dashboard'),
          ('/services/', 'GoHighLevel services', 'Setup, automation, funnels, AI agents, SaaS Mode and ongoing support.', 'cat-funnel'),
          ('/guides/', 'Free GoHighLevel guides', 'Step-by-step guides from people who build in HighLevel every day.', 'cat-design'),
+         ('/about/', 'About us', 'The people behind your GoHighLevel system.', 'cat-va'),
          ('/book/', 'Book a free consultation', 'Talk through your GoHighLevel setup and get a clear plan and quote.', 'cat-wave')]
     for s in S:
         if s['slug'] in LIVE:

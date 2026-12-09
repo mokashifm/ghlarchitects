@@ -410,7 +410,7 @@ def head(title, desc, path):
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Caveat:wght@700&display=swap" rel="stylesheet">
 <style>{CSS}</style>{'<script type="application/ld+json">' + json.dumps({"@context":"https://schema.org","@type":"Organization","name":"GHL Architects","url":DOMAIN,"logo":DOMAIN+"/assets/icon-512.png","email":EMAIL,"telephone":PHONE,"contactPoint":{"@type":"ContactPoint","telephone":PHONE,"email":EMAIL,"contactType":"customer service"},"sameAs":[u for _, u, _ in SOCIAL]}) + '</script>' if path=='/' else ''}</head><body>
 <header class="top"><div class="wrap">{LOGO}
-<nav class="nav"><a href="/services/">Services</a><a href="/#demo">What we build</a><a href="/#how">How it works</a><a href="/guides/">Guides</a><a href="/#faq">FAQ</a>
+<nav class="nav"><a href="/services/">Services</a><a href="/#demo">What we build</a><a href="/#how">How it works</a><a href="/guides/">Guides</a><a href="/about/">About</a>
 <a class="btn btn--orange" href="{BOOK}"><span>Book a<span class="full"> consultation</span><span class="short"> call</span></span></a></nav></div></header>
 """
 
@@ -430,7 +430,7 @@ def footer(revs=True):
 <p style="margin:20px 0 0"><a class="btn btn--orange" href="{BOOK}">Book a consultation</a></p></div>
 <div><h4>Build &amp; setup</h4><ul>{lst(['build'])}</ul></div>
 <div><h4>AI, agency &amp; SaaS</h4><ul>{lst(['ai','agency'])}</ul></div>
-<div><h4>More services</h4><ul>{lst(['deliver','connect','support'])}</ul><h4 style="margin-top:22px">Free guides</h4><ul><li><a href="/guides/">All GoHighLevel guides</a></li></ul></div>
+<div><h4>More services</h4><ul>{lst(['deliver','connect','support'])}</ul><h4 style="margin-top:22px">Free guides</h4><ul><li><a href="/guides/">All GoHighLevel guides</a></li></ul><h4 style="margin-top:22px">Company</h4><ul><li><a href="/about/">About us</a></li></ul></div>
 </div><div class="legal"><span>© 2026 {BRAND}. All rights reserved. · <a href="/privacy-policy/">Privacy Policy</a> · <a href="/terms/">Terms</a></span><span>GoHighLevel is a trademark of HighLevel, Inc. {BRAND} is an independent service provider.</span></div></div></footer>
 {JS}<script src="https://widgets.leadconnectorhq.com/loader.js" data-resources-url="https://widgets.leadconnectorhq.com/chat-widget/loader.js" data-widget-id="6a33f2be8778a60677396e59"></script></body></html>"""
 
@@ -610,6 +610,28 @@ def build():
 <div class="cta-row" style="justify-content:center;margin-top:18px"><a class="btn btn--orange" href="{BOOK}">Book a follow-up call {ic('arrow')}</a></div><p style="margin-top:22px">Or reach us directly:</p><div class="reach"><a class="btn btn--white" href="mailto:{EMAIL}">{ic('mail')}{EMAIL}</a><a class="btn btn--white" href="tel:{PHONE}">{ic('phone')}{PHONE_D}</a></div></div></div></section>""" + footer()
     write('/welcome/', wl)
 
+    from about import FOUNDER, PHOTO, LETTER, VALUES
+    photo = (f'<img src="{PHOTO}" alt="{FOUNDER}, founder of GHL Architects" style="width:100%;max-width:380px;aspect-ratio:4/5;object-fit:cover;border-radius:28px;box-shadow:0 30px 60px -34px rgba(10,21,81,.55)">'
+             if PHOTO else mascot('cat-va', 'GHL Architects mascot', eager=True))
+    person = {"@context":"https://schema.org","@type":"AboutPage","url":DOMAIN+"/about/","name":"About GHL Architects",
+              "mainEntity":{"@type":"Person","name":FOUNDER,"jobTitle":"Founder","description":"Digital marketing specialist who builds marketing operating systems on GoHighLevel.",
+                            "worksFor":{"@type":"Organization","name":"GHL Architects","url":DOMAIN},"sameAs":[u for _, u, _ in SOCIAL if 'linkedin' in u]}}
+    about = head(f'About GHL Architects | {FOUNDER}, Founder', f'Meet {FOUNDER}, founder of GHL Architects: a digital marketing specialist who builds marketing operating systems on GoHighLevel for growing businesses.', '/about/') + '<script type="application/ld+json">' + json.dumps(person) + '</script>' + f"""
+<section class="hero"><div class="wrap"><div><span class="eyebrow">{ic('spark')}About us</span>
+<h1>The people behind <span class="grad">your GoHighLevel system.</span></h1>
+<p class="lead">GHL Architects builds marketing operating systems on GoHighLevel for agencies and growing businesses, and keeps them running.</p>
+<div class="cta-row"><a class="btn btn--orange" href="{BOOK}">Book a consultation <span class="free">— it's free</span></a></div></div>
+<div class="stage" style="min-height:360px;display:grid;place-items:center">{photo}</div></div></section>
+<section class="cream"><div class="wrap" style="display:block"><div class="article" style="margin:0 auto">
+<span class="hand" style="color:var(--orange);font-size:34px">A note from our founder</span>
+{''.join(f'<p>{E(x)}</p>' for x in LETTER)}
+<p style="margin-top:28px"><span class="hand" style="font-size:40px;color:var(--navy)">{FOUNDER}</span><br><b>Founder, GHL Architects</b></p>
+</div></div></section>
+<section><div class="wrap"><div class="head rv"><h2><span class="hand" style="color:var(--orange)">How we work</span> What you can count on</h2></div>
+<div class="ty-steps">{''.join(f'<div class="ty-step rv" style="background:{c}"><span class="n">{i+1}</span><h3>{E(a)}</h3><p>{E(b)}</p></div>' for i,(c,(a,b)) in enumerate(zip(['#1E7BFF','#7B2FF2','#FF6100'], VALUES)))}</div></div></section>
+{band()}""" + footer()
+    write('/about/', about)
+
     SVC = {x['slug']: x for x in S}
     items = ''.join(f'<a class="gitem rv" href="/guides/{g["slug"]}/"><span class="tag">{E(SVC[g["service"]]["name"])}</span><h2>{E(g["title"])}</h2><p>{E(g["short"])}</p><span class="meta">{g["mins"]} min read · Updated {G_UPD_D}</span></a>' for g in GUIDES)
     write('/guides/', head('GoHighLevel Guides & Tutorials – GHL Architects', 'Free GoHighLevel guides from GHL Architects: sub-account setup, workflow fixes, funnels, AI voice agents, Conversation AI, SaaS Mode and hiring a GHL VA.', '/guides/') + f"""
@@ -641,7 +663,7 @@ def build():
 <p class="lead">The page you're looking for doesn't exist. Try our services or book a call.</p><div class="cta-row"><a class="btn btn--orange" href="/services/">See services {ic('arrow')}</a><a class="btn btn--ghost" href="/">Home</a></div></div>
 <div class="stage" style="min-height:320px">{mascot('cat-wave','GHL Architects mascot waving', eager=True)}</div></div></section>''' + footer(False))
     os.replace(os.path.join(OUT, '404', 'index.html'), os.path.join(OUT, '404.html')); os.rmdir(os.path.join(OUT, '404'))
-    urls = ['/', '/services/', '/book/', '/guides/', '/privacy-policy/', '/terms/'] + [f'/guides/{g["slug"]}/' for g in GUIDES] + [f'/services/{s["slug"]}/' for s in S]
+    urls = ['/', '/services/', '/book/', '/guides/', '/about/', '/privacy-policy/', '/terms/'] + [f'/guides/{g["slug"]}/' for g in GUIDES] + [f'/services/{s["slug"]}/' for s in S]
     # ---- llms.txt (llmstxt.org format) and llms-full.txt for AI tools
     SVCS = [x for x in S]
     lt = ['# GHL Architects', '',
@@ -654,6 +676,7 @@ def build():
     lt += ['', '## Optional', '',
            f'- [All services]({DOMAIN}/services/): Overview of every GoHighLevel service we offer',
            f'- [All guides]({DOMAIN}/guides/): Free GoHighLevel guides',
+           f'- [About]({DOMAIN}/about/): Who we are and how we work',
            f'- [Full text for AI tools]({DOMAIN}/llms-full.txt): Every service page and guide as plain text',
            f'- [Privacy Policy]({DOMAIN}/privacy-policy/)', f'- [Terms of Service]({DOMAIN}/terms/)', '']
     with open(os.path.join(OUT, 'llms.txt'), 'w') as f: f.write('\n'.join(lt))
