@@ -610,16 +610,16 @@ def build():
 <div class="cta-row" style="justify-content:center;margin-top:18px"><a class="btn btn--orange" href="{BOOK}">Book a follow-up call {ic('arrow')}</a></div><p style="margin-top:22px">Or reach us directly:</p><div class="reach"><a class="btn btn--white" href="mailto:{EMAIL}">{ic('mail')}{EMAIL}</a><a class="btn btn--white" href="tel:{PHONE}">{ic('phone')}{PHONE_D}</a></div></div></div></section>""" + footer()
     write('/welcome/', wl)
 
-    from about import FOUNDER, PHOTO, LETTER, VALUES
+    from about import FOUNDER, PHOTO, LETTER, VALUES, PILLARS, HERO_H1, HERO_LEAD
     photo = (f'<img src="{PHOTO}" alt="{FOUNDER}, founder of GHL Architects" style="width:100%;max-width:380px;aspect-ratio:4/5;object-fit:cover;border-radius:28px;box-shadow:0 30px 60px -34px rgba(10,21,81,.55)">'
              if PHOTO else mascot('cat-va', 'GHL Architects mascot', eager=True))
     person = {"@context":"https://schema.org","@type":"AboutPage","url":DOMAIN+"/about/","name":"About GHL Architects",
               "mainEntity":{"@type":"Person","name":FOUNDER,"jobTitle":"Founder","description":"Digital marketing specialist who builds marketing operating systems on GoHighLevel.",
                             "worksFor":{"@type":"Organization","name":"GHL Architects","url":DOMAIN},"sameAs":[u for _, u, _ in SOCIAL if 'linkedin' in u]}}
-    about = head(f'About GHL Architects | {FOUNDER}, Founder', f'Meet {FOUNDER}, founder of GHL Architects: a digital marketing specialist who builds marketing operating systems on GoHighLevel for growing businesses.', '/about/') + '<script type="application/ld+json">' + json.dumps(person) + '</script>' + f"""
+    about = head(f'About GHL Architects | {FOUNDER}, Founder', f'Meet {FOUNDER}, founder of GHL Architects. We design, build and run marketing operating systems on GoHighLevel for growing businesses and agencies.', '/about/') + '<script type="application/ld+json">' + json.dumps(person) + '</script>' + f"""
 <section class="hero"><div class="wrap"><div><span class="eyebrow">{ic('spark')}About us</span>
-<h1>The people behind <span class="grad">your GoHighLevel system.</span></h1>
-<p class="lead">GHL Architects builds marketing operating systems on GoHighLevel for agencies and growing businesses, and keeps them running.</p>
+<h1>{E(HERO_H1[0])} <span class="grad">{E(HERO_H1[1])}</span></h1>
+<p class="lead">{E(HERO_LEAD)}</p>
 <div class="cta-row"><a class="btn btn--orange" href="{BOOK}">Book a consultation <span class="free">— it's free</span></a></div></div>
 <div class="stage" style="min-height:360px;display:grid;place-items:center">{photo}</div></div></section>
 <section class="cream"><div class="wrap" style="display:block"><div class="article" style="margin:0 auto">
@@ -627,6 +627,8 @@ def build():
 {''.join(f'<p>{E(x)}</p>' for x in LETTER)}
 <p style="margin-top:28px"><span class="hand" style="font-size:40px;color:var(--navy)">{FOUNDER}</span><br><b>Founder, GHL Architects</b></p>
 </div></div></section>
+<section class="dark"><div class="wrap"><div class="head rv"><h2 style="color:#fff"><span class="hand" style="color:#FFB629">One system</span> Everything your business runs on</h2><p style="color:#C9CCEA">A marketing operating system connects every part of how you win and serve customers, in one GoHighLevel account.</p></div>
+<div class="gfeat">{''.join(f'<div class="gf rv"><span class="gico" style="display:inline-grid;place-items:center;width:46px;height:46px;border-radius:14px;background:#E6F2FF;color:var(--blue2)">{ic(i)}</span><h3 style="margin-top:14px;color:var(--navy)">{E(a)}</h3><p style="color:var(--text)">{E(b)}</p></div>' for a,b,i in PILLARS)}</div></div></section>
 <section><div class="wrap"><div class="head rv"><h2><span class="hand" style="color:var(--orange)">How we work</span> What you can count on</h2></div>
 <div class="ty-steps">{''.join(f'<div class="ty-step rv" style="background:{c}"><span class="n">{i+1}</span><h3>{E(a)}</h3><p>{E(b)}</p></div>' for i,(c,(a,b)) in enumerate(zip(['#1E7BFF','#7B2FF2','#FF6100'], VALUES)))}</div></div></section>
 {band()}""" + footer()
