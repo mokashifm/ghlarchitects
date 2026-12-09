@@ -384,12 +384,23 @@ document.querySelectorAll('.rv').forEach((el,i)=>{const sib=el.parentElement?[..
 const tabs=document.querySelectorAll('.tab');tabs.forEach(t=>t.addEventListener('click',()=>{tabs.forEach(x=>x.setAttribute('aria-pressed',x===t));const c=t.dataset.cat;document.querySelectorAll('#explore .card').forEach(k=>{k.hidden=!(c==='all'||k.dataset.cat===c)})}));
 }</script>"""
 
+OG_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'assets', 'og')
+def og_tags(path, title):
+    k = 'home' if path == '/' else path.strip('/').replace('/', '-')
+    if not os.path.exists(os.path.join(OG_DIR, k + '.jpg')): k = 'home'
+    img = f'{DOMAIN}/assets/og/{k}.jpg'
+    typ = 'article' if path.startswith('/guides/') and path != '/guides/' else 'website'
+    return (f'<meta property="og:type" content="{typ}"><meta property="og:locale" content="en_US">'
+            f'<meta property="og:image" content="{img}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'
+            f'<meta property="og:image:alt" content="{E(title)}"><meta name="twitter:card" content="summary_large_image">'
+            f'<meta name="twitter:title" content="{E(title)}"><meta name="twitter:image" content="{img}">')
+
 def head(title, desc, path):
     return f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{E(title)}</title><meta name="description" content="{E(desc)}">
-<link rel="canonical" href="{DOMAIN}{path}"><meta property="og:url" content="{DOMAIN}{path}"><meta property="og:type" content="website"><meta property="og:site_name" content="GHL Architects"><meta property="og:image" content="{DOMAIN}/assets/icon-512.png"><link rel="icon" href="/assets/favicon.png"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}">
+<link rel="canonical" href="{DOMAIN}{path}"><meta property="og:url" content="{DOMAIN}{path}"><meta property="og:site_name" content="GHL Architects">{og_tags(path, title)}<link rel="icon" href="/assets/favicon.png"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta name="twitter:description" content="{E(desc)}">
 <script>document.documentElement.classList.add('js')</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Caveat:wght@700&display=swap" rel="stylesheet">
@@ -627,6 +638,43 @@ def build():
 <div class="stage" style="min-height:320px">{mascot('cat-wave','GHL Architects mascot waving', eager=True)}</div></div></section>''' + footer(False))
     os.replace(os.path.join(OUT, '404', 'index.html'), os.path.join(OUT, '404.html')); os.rmdir(os.path.join(OUT, '404'))
     urls = ['/', '/services/', '/book/', '/guides/', '/privacy-policy/', '/terms/'] + [f'/guides/{g["slug"]}/' for g in GUIDES] + [f'/services/{s["slug"]}/' for s in S]
+    # ---- llms.txt (llmstxt.org format) and llms-full.txt for AI tools
+    SVCS = [x for x in S]
+    lt = ['# GHL Architects', '',
+          '> GHL Architects is a GoHighLevel (HighLevel) services agency. We set up, automate and support GoHighLevel accounts for agencies and businesses: sub-account setup, workflow automation, funnels, AI voice agents, Conversation AI chatbots, SaaS Mode and a dedicated GoHighLevel VA. GHL Architects is an independent service provider and is not owned by or affiliated with HighLevel, Inc.', '',
+          f'Contact: {EMAIL} · {PHONE_D} · Book a free consultation: {DOMAIN}/book/', '',
+          '## Services', '']
+    lt += [f'- [{x["name"]}]({DOMAIN}/services/{x["slug"]}/): {SEO[x["slug"]][1] if x["slug"] in SEO else x["short"]}' for x in SVCS]
+    lt += ['', '## Guides', '']
+    lt += [f'- [{g["title"]}]({DOMAIN}/guides/{g["slug"]}/): {g["desc"]}' for g in GUIDES]
+    lt += ['', '## Optional', '',
+           f'- [All services]({DOMAIN}/services/): Overview of every GoHighLevel service we offer',
+           f'- [All guides]({DOMAIN}/guides/): Free GoHighLevel guides',
+           f'- [Full text for AI tools]({DOMAIN}/llms-full.txt): Every service page and guide as plain text',
+           f'- [Privacy Policy]({DOMAIN}/privacy-policy/)', f'- [Terms of Service]({DOMAIN}/terms/)', '']
+    with open(os.path.join(OUT, 'llms.txt'), 'w') as f: f.write('\n'.join(lt))
+    ft = lt[:5] + ['']
+    for x in SVCS:
+        h1 = SEO[x['slug']][2] if x['slug'] in SEO else x['h1']
+        ft += [f'# {x["name"]}', f'URL: {DOMAIN}/services/{x["slug"]}/', '', f'## {h1}', '', x['intro'], '', '### Common problems']
+        ft += [f'- {a}: {b}' for a, b in x['pains']]
+        ft += ['', "### What's included"] + [f'- {i}' for i in x['includes']]
+        ft += ['', '### Who it is for'] + [f'- {w}' for w in x['who']]
+        g = GHL.get(x['slug'])
+        if g:
+            ft += ['', '### Inside GoHighLevel: what we set up'] + [f'- {a} ({b}): {c}' for a, b, c in g['feat']]
+        ft += ['', '### FAQ'] + sum([[f'Q: {q}', f'A: {a}', ''] for q, a in x['faqs']], []) + ['']
+    for g in GUIDES:
+        ft += [f'# {g["title"]}', f'URL: {DOMAIN}/guides/{g["slug"]}/', f'Updated: {G_UPD_D}', '']
+        for kind, val in g['body']:
+            if kind == 'p': ft += [val, '']
+            elif kind == 'h2': ft += [f'## {val}', '']
+            elif kind == 'h3': ft += [f'### {val}', '']
+            elif kind == 'ul': ft += [f'- {v}' for v in val] + ['']
+            elif kind == 'ol': ft += [f'{i+1}. {v}' for i, v in enumerate(val)] + ['']
+            elif kind == 'tip': ft += [f'Tip: {val}', '']
+        ft += ['## FAQ'] + sum([[f'Q: {q}', f'A: {a}', ''] for q, a in g['faqs']], []) + ['']
+    with open(os.path.join(OUT, 'llms-full.txt'), 'w') as f: f.write('\n'.join(ft))
     with open(os.path.join(OUT, 'robots.txt'), 'w') as f:
         f.write('User-agent: *\nAllow: /\n' + (f'Sitemap: {DOMAIN}/sitemap.xml\n' if DOMAIN else ''))
     if DOMAIN:
