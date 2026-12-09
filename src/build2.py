@@ -675,6 +675,9 @@ def build():
             elif kind == 'tip': ft += [f'Tip: {val}', '']
         ft += ['## FAQ'] + sum([[f'Q: {q}', f'A: {a}', ''] for q, a in g['faqs']], []) + ['']
     with open(os.path.join(OUT, 'llms-full.txt'), 'w') as f: f.write('\n'.join(ft))
+    # ---- IndexNow key file (Bing, Yandex etc.)
+    _k = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'indexnow_key.txt')).read().strip()
+    with open(os.path.join(OUT, _k + '.txt'), 'w') as f: f.write(_k)
     with open(os.path.join(OUT, 'robots.txt'), 'w') as f:
         f.write('User-agent: *\nAllow: /\n' + (f'Sitemap: {DOMAIN}/sitemap.xml\n' if DOMAIN else ''))
     if DOMAIN:
