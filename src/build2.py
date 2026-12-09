@@ -526,6 +526,7 @@ def guide_ld(g, url):
     return ''.join('<script type="application/ld+json">' + json.dumps(x) + '</script>' for x in d)
 
 JS = r"""<script>{
+document.querySelectorAll('.rtrack').forEach(t=>{const c=document.createElement('div');c.style.display='contents';c.setAttribute('aria-hidden','true');c.innerHTML=t.innerHTML;c.querySelectorAll('a,button').forEach(x=>x.tabIndex=-1);t.appendChild(c)});
 document.querySelectorAll('.gcat').forEach(b=>{const sw=()=>{const m=b.closest('.mega');m.querySelectorAll('.gcat').forEach(x=>x.classList.toggle('on',x===b));m.querySelectorAll('.gpane').forEach(p=>p.classList.toggle('on',p.dataset.pane===b.dataset.pane))};b.addEventListener('mouseenter',sw);b.addEventListener('click',sw);b.addEventListener('focus',sw)});
 {const top=document.querySelector('.top'),dds=[...document.querySelectorAll('[data-dd]')],bg=document.querySelector('.burger');
 const wide=()=>matchMedia('(min-width:981px)').matches;let t;
@@ -623,10 +624,10 @@ def head(title, desc, path):
 from reviews import REVIEWS
 def reviews_html():
     cards = ''.join(f'<figure class="rev"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote>“{E(q)}”</blockquote>'
-                    f'<figcaption><b>{E(t)}</b>{E(d)}<br><span class="src">✓ Verified client review</span></figcaption></figure>' for t, d, q in REVIEWS)
+                    f'<figcaption><b>{E(t)}</b>{E(d)}<br><span class="src">Client review on Upwork</span></figcaption></figure>' for t, d, q in REVIEWS)
     return (f'<section class="revs" aria-label="Client reviews"><div class="wrap"><div class="head rv"><h2><span class="hand" style="color:var(--orange)">Reviews</span> What clients say</h2>'
-            f'<div class="score"><span class="stars">★★★★★</span>5.0 from every client on Upwork</div></div></div>'
-            f'<div class="marquee"><div class="rtrack">{cards}<div style="display:contents" aria-hidden="true">{cards}</div></div></div></section>')
+            f'<div class="score"><span class="stars">★★★★★</span>Reviews from our Upwork clients</div></div></div>'
+            f'<div class="marquee"><div class="rtrack">{cards}</div></div></section>')
 
 def footer(revs=True):
     def lst(keys): return ''.join(f'<li><a href="/services/{s["slug"]}/">{E(s["name"])}</a></li>' for s in S if s['cat'] in keys)
