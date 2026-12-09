@@ -11,6 +11,9 @@ DOMAIN = 'https://ghlarchitects.com'
 EMAIL = 'hello@ghlarchitects.com'
 PHONE = '+17253271106'
 PHONE_D = '+1 (725) 327-1106'
+SOCIAL = [('Facebook', 'https://www.facebook.com/ghl.architects/', '<path d="M14 8h3V4h-3c-2.8 0-4 1.8-4 4.3V10H7v4h3v8h4v-8h3l1-4h-4V8.5c0-.3.2-.5.5-.5z"/>'),
+          ('Instagram', 'https://www.instagram.com/ghl.architects/', '<rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2"/>'),
+          ('LinkedIn', 'https://www.linkedin.com/company/ghl-architects', '<path d="M4 9h4v12H4zM6 3a2 2 0 110 4 2 2 0 010-4zM10 9h3.8v1.7h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.6c0-1.3 0-3-1.9-3s-2.2 1.5-2.2 2.9V21h-4z"/>')]
 I['dollar'] = '<path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>'
 I['mic'] = '<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M19 10v1a7 7 0 0 1-14 0v-1M12 18v4"/>'
 I['bolt'] = '<path d="M13 2 3 14h9l-1 8 10-12h-9z"/>'
@@ -291,6 +294,7 @@ footer a{color:var(--text);text-decoration:none}footer a:hover{color:var(--blue2
 .article .acta{background:var(--lav);border-radius:20px;padding:26px 28px;margin:34px 0;display:flex;gap:20px;align-items:center;flex-wrap:wrap}.article .acta p{margin:0;flex:1 1 280px;font-weight:600;color:var(--navy);line-height:1.6}
 .byline{display:flex;gap:18px;flex-wrap:wrap;color:var(--mut);font-weight:600;font-size:14.5px;margin-top:14px}
 @media (max-width:700px){.gcard{flex-direction:column;align-items:flex-start}.gcard .go{margin-left:0}.byline{justify-content:center}}
+.fsocial{display:flex;gap:10px;margin-top:16px}.fsocial a{width:40px;height:40px;border-radius:50%;background:#fff;border:1px solid var(--line);display:grid;place-items:center;color:var(--navy);transition:.2s}.fsocial a:hover{background:var(--navy);color:#fff}.fsocial svg{width:18px;height:18px}
 /* showcase */
 .show-top{display:flex;justify-content:space-between;align-items:end;gap:18px;flex-wrap:wrap;margin-bottom:26px}.show-top .head{margin:0;text-align:left}
 .arrows{display:flex;gap:10px}.arrows button{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--navy);cursor:pointer;display:grid;place-items:center;transition:.2s}.arrows button:hover{background:var(--navy);color:#fff}.arrows svg{width:20px;height:20px}
@@ -404,7 +408,7 @@ def head(title, desc, path):
 <script>document.documentElement.classList.add('js')</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Caveat:wght@700&display=swap" rel="stylesheet">
-<style>{CSS}</style>{'<script type="application/ld+json">' + json.dumps({"@context":"https://schema.org","@type":"Organization","name":"GHL Architects","url":DOMAIN,"logo":DOMAIN+"/assets/icon-512.png","email":EMAIL,"telephone":PHONE,"contactPoint":{"@type":"ContactPoint","telephone":PHONE,"email":EMAIL,"contactType":"customer service"}}) + '</script>' if path=='/' else ''}</head><body>
+<style>{CSS}</style>{'<script type="application/ld+json">' + json.dumps({"@context":"https://schema.org","@type":"Organization","name":"GHL Architects","url":DOMAIN,"logo":DOMAIN+"/assets/icon-512.png","email":EMAIL,"telephone":PHONE,"contactPoint":{"@type":"ContactPoint","telephone":PHONE,"email":EMAIL,"contactType":"customer service"},"sameAs":[u for _, u, _ in SOCIAL]}) + '</script>' if path=='/' else ''}</head><body>
 <header class="top"><div class="wrap">{LOGO}
 <nav class="nav"><a href="/services/">Services</a><a href="/#demo">What we build</a><a href="/#how">How it works</a><a href="/guides/">Guides</a><a href="/#faq">FAQ</a>
 <a class="btn btn--orange" href="{BOOK}"><span>Book a<span class="full"> consultation</span><span class="short"> call</span></span></a></nav></div></header>
@@ -422,7 +426,7 @@ def footer(revs=True):
     def lst(keys): return ''.join(f'<li><a href="/services/{s["slug"]}/">{E(s["name"])}</a></li>' for s in S if s['cat'] in keys)
     return (reviews_html() if revs else '') + f"""<footer><div class="wrap"><div class="fgrid">
 <div>{LOGO}<p style="margin:16px 0 0;max-width:300px">GoHighLevel setup, automation, AI and support for agencies and businesses.</p>
-<ul class="fcontact"><li><a href="mailto:{EMAIL}">{ic('mail')}{EMAIL}</a></li><li><a href="tel:{PHONE}">{ic('phone')}{PHONE_D}</a></li></ul>
+<ul class="fcontact"><li><a href="mailto:{EMAIL}">{ic('mail')}{EMAIL}</a></li><li><a href="tel:{PHONE}">{ic('phone')}{PHONE_D}</a></li></ul><div class="fsocial">{''.join(f'<a href="{u}" target="_blank" rel="noopener me" aria-label="GHL Architects on {n}"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">{p}</svg></a>' for n, u, p in SOCIAL)}</div>
 <p style="margin:20px 0 0"><a class="btn btn--orange" href="{BOOK}">Book a consultation</a></p></div>
 <div><h4>Build &amp; setup</h4><ul>{lst(['build'])}</ul></div>
 <div><h4>AI, agency &amp; SaaS</h4><ul>{lst(['ai','agency'])}</ul></div>
@@ -642,7 +646,7 @@ def build():
     SVCS = [x for x in S]
     lt = ['# GHL Architects', '',
           '> GHL Architects is a GoHighLevel (HighLevel) services agency. We set up, automate and support GoHighLevel accounts for agencies and businesses: sub-account setup, workflow automation, funnels, AI voice agents, Conversation AI chatbots, SaaS Mode and a dedicated GoHighLevel VA. GHL Architects is an independent service provider and is not owned by or affiliated with HighLevel, Inc.', '',
-          f'Contact: {EMAIL} · {PHONE_D} · Book a free consultation: {DOMAIN}/book/', '',
+          f'Contact: {EMAIL} · {PHONE_D} · Book a free consultation: {DOMAIN}/book/', '', 'Social: ' + ' · '.join(f'{n}: {u}' for n, u, _ in SOCIAL), '',
           '## Services', '']
     lt += [f'- [{x["name"]}]({DOMAIN}/services/{x["slug"]}/): {SEO[x["slug"]][1] if x["slug"] in SEO else x["short"]}' for x in SVCS]
     lt += ['', '## Guides', '']
