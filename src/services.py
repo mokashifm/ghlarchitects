@@ -258,17 +258,21 @@ svc(slug="custom-app-development", cat="agency", icon="code", name="Custom App D
           ("How long does a custom app take?", "It depends on scope. We give you a timeline after scoping.")])
 
 # ---------------- DELIVERABILITY ----------------
-svc(slug="a2p-10dlc-registration", cat="deliver", icon="shield", name="A2P 10DLC Registration",
-    short="Brand and campaign registration, compliant opt-ins and fixes for rejected applications.",
-    h1="A2P 10DLC registration that gets approved",
-    intro="US carriers filter texts from unregistered numbers. We prepare and submit your A2P 10DLC brand and campaign registration, make your website and forms compliant, and fix rejected applications so your SMS reaches people.",
-    pains=[("Your texts aren't being delivered", "Messages fail or get filtered by carriers."),
-           ("Your registration was rejected", "And the reason isn't clear."),
-           ("Compliance rules are confusing", "Opt-in language, privacy policy and sample messages all matter.")],
-    includes=["Brand registration preparation", "Campaign use-case and sample messages", "Opt-in language on forms", "Privacy policy and terms updates", "Submission in your account", "Rejection review and resubmission", "Toll-free verification (if needed)", "SMS testing after approval"],
-    who=["Any business texting US customers", "Agencies registering client accounts", "Businesses with rejected applications"],
-    faqs=[("How long does approval take?", "It varies by carrier review. We make sure the submission is complete so it isn't delayed by fixable issues."),
-          ("Can you fix a rejected registration?", "Yes. We review the rejection, correct the issues and resubmit.")])
+svc(slug="gohighlevel-a2p-registration", cat="deliver", icon="shield", name="A2P 10DLC Registration",
+    short="A2P Brand and Campaign registration in your Trust Center, compliant opt-ins, and fixes for rejected campaigns.",
+    h1="GoHighLevel A2P 10DLC registration & setup services",
+    intro="To text US contacts from a 10-digit local number in GoHighLevel, your business needs an approved A2P 10DLC Brand and Campaign. We prepare your website and opt-in forms, submit the registration in your Trust Center, and work through every rejection reason until your numbers show A2P Verified.",
+    pains=[("Your A2P campaign was rejected", "You have an error code and a list of fixes, and it isn't clear which ones matter or which fields can still be edited."),
+           ("You're not sure which registration you need", "Standard Brand or Sole Proprietor, Low Volume or High Volume, Chat Widget Setup or Manual Setup."),
+           ("Your opt-in and website don't pass review", "Missing checkbox disclosures, consent bundled into your terms, or a privacy policy that allows sharing mobile numbers.")],
+    includes=["Standard or Sole Proprietor Brand, chosen correctly", "Business details matched to your official records", "Campaign use case, description and sample messages", "SMS opt-in checkbox and consent wording on your forms", "Privacy policy and terms checked for SMS requirements", "Submission in Settings → Phone System → Trust Center", "Every rejection reason fixed and resubmitted", "Numbers linked and checked for A2P Verified"],
+    who=["Businesses texting US contacts from GoHighLevel", "Agencies registering client sub-accounts", "Anyone with a rejected A2P Brand or Campaign"],
+    faqs=[("Do you guarantee A2P approval?", "No one can. Carriers and the registration partner make the final decision. We make sure your Brand, website, opt-in and sample messages meet the requirements HighLevel lists, so you are not rejected for problems that can be fixed."),
+          ("Should I register as a Standard Brand or a Sole Proprietor?", "HighLevel's rule is simple: if your business has an EIN, Tax ID, Business Number or another accepted registration number, it registers as a Standard Brand. Sole Proprietor is for individuals or one-person businesses without one, and uses a single phone number."),
+          ("My campaign was rejected. Do I have to pay the vetting fee again?", "HighLevel says eligible rejected campaigns can be corrected and resubmitted without another Campaign Vetting Fee. Some fields, like the use case or parts of the opt-in, can't be edited, and then a new campaign may be needed. Campaigns rejected for forbidden content are not eligible for resubmission."),
+          ("Do I need a website to register?", "Yes. HighLevel requires a live, public website that identifies your business and matches your Brand, with your Privacy Policy and Terms & Conditions accessible."),
+          ("Do toll-free numbers need A2P 10DLC?", "No. Toll-free numbers use a separate toll-free verification process, not A2P Brand and Campaign registration."),
+          ("When can I start texting?", "After approval, each number must be linked to the campaign and finish carrier registration. Wait until the number shows A2P Verified under Settings → Phone System → Phone Numbers.")])
 
 svc(slug="email-deliverability", cat="deliver", icon="mail", name="Email Deliverability Setup",
     short="Dedicated sending domain, SPF, DKIM and DMARC, and fixes for emails landing in spam.",
@@ -372,5 +376,5 @@ assert len({s['slug'] for s in S}) == len(S)
 
 # Services live on the site now. Add a slug here to publish its page.
 LIVE = ["ai-voice-agents", "conversation-ai-chatbots", "workflow-automation", "funnels-landing-pages",
-        "gohighlevel-sub-account-setup", "saas-mode-setup", "dedicated-ghl-va"]
+        "gohighlevel-sub-account-setup", "saas-mode-setup", "dedicated-ghl-va", "gohighlevel-a2p-registration"]
 assert all(any(x["slug"] == l for x in S) for l in LIVE)

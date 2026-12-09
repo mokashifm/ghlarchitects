@@ -54,7 +54,7 @@ CAT_BY_SLUG = {
  'ai-voice-agents':'cat-ai','conversation-ai-chatbots':'cat-ai','ai-agent-studio':'cat-ai','whatsapp-integration':'cat-ai',
  'funnels-landing-pages':'cat-funnel','ecommerce-payments-setup':'cat-funnel','memberships-courses-communities':'cat-funnel',
  'website-design':'cat-design','calendar-booking-setup':'cat-va','reputation-management':'cat-mail',
- 'email-deliverability':'cat-mail','a2p-10dlc-registration':'cat-mail',
+ 'email-deliverability':'cat-mail','gohighlevel-a2p-registration':'cat-mail',
  'gohighlevel-sub-account-setup':'cat-dashboard','crm-pipeline-setup':'cat-dashboard','reporting-dashboards':'cat-dashboard','workflow-automation':'cat-funnel',
  'api-integrations':'cat-design','migration-to-gohighlevel':'cat-funnel','account-migration-transfer':'cat-dashboard'}
 def mascot(name, alt, cls='mascot', eager=False):

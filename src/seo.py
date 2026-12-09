@@ -21,4 +21,7 @@ SEO = {
  'dedicated-ghl-va': ('Hire a GoHighLevel Virtual Assistant | GHL Architects',
    'Hire a dedicated GoHighLevel virtual assistant for CRM management, workflow care, funnel updates, troubleshooting and client onboarding. Book a free call.',
    'Hire a dedicated GoHighLevel virtual assistant'),
+ 'gohighlevel-a2p-registration': ('GoHighLevel A2P Registration & Setup | GHL Architects',
+   'Get expert help with GoHighLevel A2P 10DLC registration: Brand and Campaign setup, compliant opt-ins, rejection fixes and resubmission. Book a free call.',
+   'GoHighLevel A2P 10DLC registration & setup services'),
 }

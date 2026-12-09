@@ -265,6 +265,62 @@ Q: Can you set up my pricing page and checkout?
 A: Yes. That's part of the setup.
 
 
+# A2P 10DLC Registration
+URL: https://ghlarchitects.com/services/gohighlevel-a2p-registration/
+
+## GoHighLevel A2P 10DLC registration & setup services
+
+To text US contacts from a 10-digit local number in GoHighLevel, your business needs an approved A2P 10DLC Brand and Campaign. We prepare your website and opt-in forms, submit the registration in your Trust Center, and work through every rejection reason until your numbers show A2P Verified.
+
+### Common problems
+- Your A2P campaign was rejected: You have an error code and a list of fixes, and it isn't clear which ones matter or which fields can still be edited.
+- You're not sure which registration you need: Standard Brand or Sole Proprietor, Low Volume or High Volume, Chat Widget Setup or Manual Setup.
+- Your opt-in and website don't pass review: Missing checkbox disclosures, consent bundled into your terms, or a privacy policy that allows sharing mobile numbers.
+
+### What's included
+- Standard or Sole Proprietor Brand, chosen correctly
+- Business details matched to your official records
+- Campaign use case, description and sample messages
+- SMS opt-in checkbox and consent wording on your forms
+- Privacy policy and terms checked for SMS requirements
+- Submission in Settings → Phone System → Trust Center
+- Every rejection reason fixed and resubmitted
+- Numbers linked and checked for A2P Verified
+
+### Who it is for
+- Businesses texting US contacts from GoHighLevel
+- Agencies registering client sub-accounts
+- Anyone with a rejected A2P Brand or Campaign
+
+### Inside GoHighLevel: what we set up
+- Trust Center (Settings → Phone System → Trust Center): Registration starts under A2P Messaging (SMS). Your Brand says who is sending, and your Campaign says what you send and how people agreed to receive it.
+- Standard or Sole Proprietor Brand (Trust Center → A2P Messaging (SMS)): Standard Brands are for businesses with an EIN or other registration number and choose Low Volume or High Volume. Sole Proprietor is for one-person businesses with no Tax ID and uses a single number.
+- Chat Widget or Manual Setup (Campaign registration): Chat Widget Setup is the default when HighLevel's chat widget collects SMS consent. Manual Setup covers your own website forms, paper forms, QR codes, kiosks or verbal consent.
+- Opt-in and website (Your forms, Privacy Policy and Terms): An unchecked, SMS-only checkbox that people can skip, with message type, frequency, "message and data rates may apply" and STOP and HELP wording beside it.
+- Review Application (Before you submit): HighLevel's AI Compliance Review flags problems before submission. We fix each one and run the review again until it passes.
+- Required fixes (Trust Center → Brands & Campaigns → Campaigns): For a rejected campaign we open "View required fixes" on every reason, correct all of them, and resubmit or create a new campaign when a locked field must change.
+- Numbers verified (Settings → Phone System → Phone Numbers): After approval, each number is linked to the campaign. We confirm it shows A2P Verified before you start sending.
+
+### FAQ
+Q: Do you guarantee A2P approval?
+A: No one can. Carriers and the registration partner make the final decision. We make sure your Brand, website, opt-in and sample messages meet the requirements HighLevel lists, so you are not rejected for problems that can be fixed.
+
+Q: Should I register as a Standard Brand or a Sole Proprietor?
+A: HighLevel's rule is simple: if your business has an EIN, Tax ID, Business Number or another accepted registration number, it registers as a Standard Brand. Sole Proprietor is for individuals or one-person businesses without one, and uses a single phone number.
+
+Q: My campaign was rejected. Do I have to pay the vetting fee again?
+A: HighLevel says eligible rejected campaigns can be corrected and resubmitted without another Campaign Vetting Fee. Some fields, like the use case or parts of the opt-in, can't be edited, and then a new campaign may be needed. Campaigns rejected for forbidden content are not eligible for resubmission.
+
+Q: Do I need a website to register?
+A: Yes. HighLevel requires a live, public website that identifies your business and matches your Brand, with your Privacy Policy and Terms & Conditions accessible.
+
+Q: Do toll-free numbers need A2P 10DLC?
+A: No. Toll-free numbers use a separate toll-free verification process, not A2P Brand and Campaign registration.
+
+Q: When can I start texting?
+A: After approval, each number must be linked to the campaign and finish carrier registration. Wait until the number shows A2P Verified under Settings → Phone System → Phone Numbers.
+
+
 # Dedicated GHL VA
 URL: https://ghlarchitects.com/services/dedicated-ghl-va/
 

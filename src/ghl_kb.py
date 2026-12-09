@@ -138,4 +138,15 @@ GHL = {
   ('Getting started with workflows', H+'155000002288-getting-started-with-workflows'),
   ('How to import and load snapshots', H+'155000007995-how-to-import-snapshots-in-highlevel'),
  ]},
+'gohighlevel-a2p-registration': {
+ 'feat': [
+  ('Trust Center', 'Settings → Phone System → Trust Center', 'Registration starts under A2P Messaging (SMS). Your Brand says who is sending, and your Campaign says what you send and how people agreed to receive it.'),
+  ('Standard or Sole Proprietor Brand', 'Trust Center → A2P Messaging (SMS)', 'Standard Brands are for businesses with an EIN or other registration number and choose Low Volume or High Volume. Sole Proprietor is for one-person businesses with no Tax ID and uses a single number.'),
+  ('Chat Widget or Manual Setup', 'Campaign registration', 'Chat Widget Setup is the default when HighLevel\'s chat widget collects SMS consent. Manual Setup covers your own website forms, paper forms, QR codes, kiosks or verbal consent.'),
+  ('Opt-in and website', 'Your forms, Privacy Policy and Terms', 'An unchecked, SMS-only checkbox that people can skip, with message type, frequency, "message and data rates may apply" and STOP and HELP wording beside it.'),
+  ('Review Application', 'Before you submit', 'HighLevel\'s AI Compliance Review flags problems before submission. We fix each one and run the review again until it passes.'),
+  ('Required fixes', 'Trust Center → Brands & Campaigns → Campaigns', 'For a rejected campaign we open "View required fixes" on every reason, correct all of them, and resubmit or create a new campaign when a locked field must change.'),
+  ('Numbers verified', 'Settings → Phone System → Phone Numbers', 'After approval, each number is linked to the campaign. We confirm it shows A2P Verified before you start sending.'),
+ ],
+ 'docs': []},
 }
