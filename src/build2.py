@@ -57,14 +57,47 @@ a{color:var(--blue2)}img,svg{display:block}
 .top.scrolled{border-color:var(--line);box-shadow:0 6px 20px -16px rgba(10,21,81,.4)}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:16px}
 .logo{display:flex;align-items:center;white-space:nowrap}.logo img{height:34px;width:auto}
-.nav{display:flex;align-items:center;gap:28px}
-.nav a{color:var(--ink);text-decoration:none;font-size:15.5px;font-weight:600;position:relative}
-.nav a:not(.btn):after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--orange),var(--pink),var(--purple));transform:scaleX(0);transition:transform .25s}
-.nav a:not(.btn):hover:after{transform:scaleX(1)}
-.nav .btn{min-height:44px;padding:0 18px;font-size:15px;color:#fff}
-.nav .short{display:none}
-@media(max-width:860px){.nav a:not(.btn){display:none}}
-@media(max-width:480px){.logo img{height:28px}.nav .full{display:none}.nav .short{display:inline}}
+.nav{display:flex;align-items:center;gap:6px}
+.nav>a,.ddb{color:var(--ink);text-decoration:none;font:inherit;font-size:15.5px;font-weight:600;background:none;border:0;cursor:pointer;padding:10px 12px;border-radius:10px;display:inline-flex;align-items:center;gap:6px;transition:background .15s,color .15s}
+.nav>a:hover,.ddb:hover,.dd.open .ddb{background:var(--lav);color:var(--blue2)}
+.ddb svg{width:14px;height:14px;transition:transform .2s}.dd.open .ddb svg{transform:rotate(180deg)}
+.nsep{width:1px;height:28px;background:var(--line);margin:0 8px}
+.hright{display:flex;align-items:center;gap:10px}
+.hright .btn{min-height:44px;padding:0 20px;font-size:15px;color:#fff;white-space:nowrap}
+.hright .short{display:none}
+.burger{display:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:#fff;cursor:pointer;place-items:center;color:var(--navy)}
+.burger svg{width:22px;height:22px}
+.mega{position:absolute;left:0;right:0;top:100%;background:#fff;border-top:1px solid var(--line);box-shadow:0 30px 50px -30px rgba(10,21,81,.35);opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .18s,transform .18s,visibility .18s}
+.dd.open .mega{opacity:1;visibility:visible;transform:none}
+.mega .wrap{display:block!important;height:auto!important;padding-top:30px;padding-bottom:36px}
+.mh{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
+.mh b{font-size:13.5px;letter-spacing:.06em;color:var(--navy);text-transform:uppercase}
+.mh a{font-size:14.5px;font-weight:700;color:var(--blue2);text-decoration:none;display:inline-flex;gap:6px;align-items:center}.mh a svg{width:16px;height:16px}
+.mgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 28px}
+.mi{display:flex;gap:14px;align-items:flex-start;text-decoration:none;padding:8px;margin:-8px;border-radius:14px;transition:background .15s}
+.mi:hover{background:var(--lav)}
+.mt{flex:none;width:98px;height:72px;border-radius:10px;display:grid;place-items:end center;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(10,21,81,.06)}
+.mt img{width:88px;height:auto;display:block}
+.mi b{display:block;color:var(--navy);font-size:15.5px;margin:4px 0 4px}
+.mi span{display:block;color:var(--mut);font-size:13.5px;line-height:1.45}
+.mi:hover b{color:var(--blue2)}
+.mgrid.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:1180px){.mgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:980px){
+ .burger{display:grid}
+ .nav{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;border-top:1px solid var(--line);flex-direction:column;align-items:stretch;gap:0;padding:10px 20px 24px;max-height:calc(100vh - 72px);overflow:auto;box-shadow:0 30px 50px -30px rgba(10,21,81,.35)}
+ .top.menu-open .nav{display:flex}
+ .nav>a,.ddb{width:100%;justify-content:space-between;padding:14px 6px;font-size:17px;border-radius:0;border-bottom:1px solid var(--line)}
+ .nav>a:hover,.ddb:hover,.dd.open .ddb{background:none}
+ .nsep{display:none}
+ .mega{position:static;box-shadow:none;border:0;opacity:1;visibility:visible;transform:none;display:none}
+ .dd.open .mega{display:block}
+ .mega .wrap{padding:12px 0 8px}
+ .mh{margin-bottom:12px}
+ .mgrid,.mgrid.g3{grid-template-columns:1fr;gap:14px}
+ .mt{width:64px;height:48px}.mt img{width:58px}
+}
+@media(max-width:480px){.logo img{height:28px}.hright .full{display:none}.hright .short{display:inline}.hright .btn{padding:0 14px}}
 /* hero */
 .hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#F1EEFF 0%,#FBF3FF 45%,#FFF2E8 100%);padding:64px 0 84px}
 .hero:before{content:"";position:absolute;width:640px;height:640px;right:-120px;top:-160px;border-radius:50%;background:radial-gradient(circle,rgba(123,47,242,.16),transparent 65%)}
@@ -380,6 +413,17 @@ def guide_ld(g, url):
     return ''.join('<script type="application/ld+json">' + json.dumps(x) + '</script>' for x in d)
 
 JS = r"""<script>{
+{const top=document.querySelector('.top'),dds=[...document.querySelectorAll('[data-dd]')],bg=document.querySelector('.burger');
+const wide=()=>matchMedia('(min-width:981px)').matches;let t;
+const close=(x)=>dds.forEach(d=>{if(d!==x){d.classList.remove('open');d.querySelector('.ddb').setAttribute('aria-expanded','false')}});
+const open=(d,on)=>{close(d);d.classList.toggle('open',on);d.querySelector('.ddb').setAttribute('aria-expanded',on)};
+dds.forEach(d=>{const b=d.querySelector('.ddb');
+ b.addEventListener('click',()=>open(d,!d.classList.contains('open')));
+ d.addEventListener('mouseenter',()=>{if(wide()&&matchMedia('(hover:hover)').matches){clearTimeout(t);open(d,true)}});
+ d.addEventListener('mouseleave',()=>{if(wide()&&matchMedia('(hover:hover)').matches){t=setTimeout(()=>open(d,false),180)}});});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){close();top.classList.remove('menu-open');bg&&bg.setAttribute('aria-expanded','false')}});
+document.addEventListener('click',e=>{if(!top.contains(e.target)){close();top.classList.remove('menu-open');bg&&bg.setAttribute('aria-expanded','false')}});
+bg&&bg.addEventListener('click',()=>{const on=!top.classList.contains('menu-open');top.classList.toggle('menu-open',on);bg.setAttribute('aria-expanded',on);if(!on)close()});}
 const canHover=matchMedia('(hover:hover)').matches;document.querySelectorAll('.shot').forEach(f=>f.addEventListener('click',()=>{if(canHover)return;const on=!f.classList.contains('play');document.querySelectorAll('.shot.play').forEach(x=>x.classList.remove('play'));f.classList.toggle('play',on)}));
 document.querySelectorAll('.reel-wrap').forEach(w=>{const r=w.querySelector('.reel');w.querySelectorAll('.arrows button').forEach(b=>b.addEventListener('click',()=>r.scrollBy({left:(b.classList.contains('prev')?-1:1)*(r.querySelector('.shot').offsetWidth+22),behavior:'smooth'})))});
 const h=document.querySelector('.top');const onS=()=>h.classList.toggle('scrolled',scrollY>8);addEventListener('scroll',onS,{passive:true});onS();
@@ -387,6 +431,22 @@ const io=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting){e
 document.querySelectorAll('.rv').forEach((el,i)=>{const sib=el.parentElement?[...el.parentElement.children].indexOf(el):0;el.style.transitionDelay=Math.min(sib,6)*70+'ms';io.observe(el)});
 const tabs=document.querySelectorAll('.tab');tabs.forEach(t=>t.addEventListener('click',()=>{tabs.forEach(x=>x.setAttribute('aria-pressed',x===t));const c=t.dataset.cat;document.querySelectorAll('#explore .card').forEach(k=>{k.hidden=!(c==='all'||k.dataset.cat===c)})}));
 }</script>"""
+
+MT_BG = ['linear-gradient(135deg,#FF8A3D,#FF6100)','linear-gradient(135deg,#3FB2FF,#0075E3)','linear-gradient(135deg,#A46BFF,#6C2BD9)',
+         'linear-gradient(135deg,#8FD14F,#4F9A12)','linear-gradient(135deg,#FF7AB8,#E5329E)','linear-gradient(135deg,#3A4A9C,#0A1551)','linear-gradient(135deg,#FFD15C,#F2A900)']
+CHEV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>'
+def _mega_nav():
+    from guides import GUIDES as _G
+    svc = ''.join(f'<a class="mi" href="/services/{x["slug"]}/"><span class="mt" style="background:{MT_BG[i % len(MT_BG)]}"><img src="/assets/{CAT_BY_SLUG.get(x["slug"], "cat-dashboard")}.webp" alt="" loading="lazy" decoding="async"></span>'
+                  f'<span><b>{E(x["name"])}</b><span>{E(x["short"])}</span></span></a>' for i, x in enumerate(S))
+    gd = ''.join(f'<a class="mi" href="/guides/{g["slug"]}/"><span class="mt" style="background:{MT_BG[(i + 3) % len(MT_BG)]}"><img src="/assets/{CAT_BY_SLUG.get(g["service"], "cat-design")}.webp" alt="" loading="lazy" decoding="async"></span>'
+                 f'<span><b>{E(g.get("nav", g["title"]))}</b><span>{E(g["short"])}</span></span></a>' for i, g in enumerate(_G))
+    def dd(key, label, head, allurl, alltxt, items, cls=''):
+        return (f'<div class="dd" data-dd><button class="ddb" type="button" aria-expanded="false" aria-controls="mm-{key}">{label}{CHEV}</button>'
+                f'<div class="mega" id="mm-{key}"><div class="wrap"><div class="mh"><b>{head}</b><a href="{allurl}">{alltxt} {ic("arrow")}</a></div><div class="mgrid {cls}">{items}</div></div></div></div>')
+    return (dd('services', 'Services', 'Services', '/services/', 'See all services', svc)
+            + dd('guides', 'Guides', 'Free GoHighLevel guides', '/guides/', 'All guides', gd)
+            + '<a href="/#demo">What we build</a><a href="/about/">About</a><span class="nsep" aria-hidden="true"></span>')
 
 OG_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'assets', 'og')
 def og_tags(path, title):
@@ -410,8 +470,9 @@ def head(title, desc, path):
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Caveat:wght@700&display=swap" rel="stylesheet">
 <style>{CSS}</style>{'<script type="application/ld+json">' + json.dumps({"@context":"https://schema.org","@type":"Organization","name":"GHL Architects","url":DOMAIN,"logo":DOMAIN+"/assets/icon-512.png","email":EMAIL,"telephone":PHONE,"contactPoint":{"@type":"ContactPoint","telephone":PHONE,"email":EMAIL,"contactType":"customer service"},"sameAs":[u for _, u, _ in SOCIAL]}) + '</script>' if path=='/' else ''}</head><body>
 <header class="top"><div class="wrap">{LOGO}
-<nav class="nav"><a href="/services/">Services</a><a href="/#demo">What we build</a><a href="/#how">How it works</a><a href="/guides/">Guides</a><a href="/about/">About</a>
-<a class="btn btn--orange" href="{BOOK}"><span>Book a<span class="full"> consultation</span><span class="short"> call</span></span></a></nav></div></header>
+<nav class="nav" id="nav" aria-label="Main">{_mega_nav()}</nav>
+<div class="hright"><a class="btn btn--orange" href="{BOOK}"><span>Book a<span class="full"> consultation</span><span class="short"> call</span></span></a>
+<button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div></div></header>
 """
 
 from reviews import REVIEWS

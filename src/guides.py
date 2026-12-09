@@ -8,6 +8,7 @@ UPDATED_D = 'December 8, 2026'
 GUIDES = [
 {
  'slug': 'gohighlevel-sub-account-setup-checklist',
+ 'nav': 'Sub-account setup checklist',
  'service': 'gohighlevel-sub-account-setup',
  'title': 'GoHighLevel Sub-Account Setup Checklist: 10 Steps Before You Launch',
  'seo': 'GoHighLevel Sub-Account Setup Checklist (10 Steps) – GHL Architects',
@@ -64,6 +65,7 @@ GUIDES = [
 },
 {
  'slug': 'gohighlevel-workflow-not-triggering',
+ 'nav': 'Workflow not triggering? 9 fixes',
  'service': 'workflow-automation',
  'title': 'GoHighLevel Workflow Not Triggering? 9 Checks That Find the Problem',
  'seo': 'GoHighLevel Workflow Not Triggering? 9 Checks – GHL Architects',
@@ -109,6 +111,7 @@ GUIDES = [
 },
 {
  'slug': 'gohighlevel-funnel-mistakes',
+ 'nav': '7 funnel mistakes to avoid',
  'service': 'funnels-landing-pages',
  'title': '7 GoHighLevel Funnel Mistakes That Cost You Sales (and How to Fix Them)',
  'seo': '7 GoHighLevel Funnel Mistakes and How to Fix Them – GHL Architects',
@@ -149,6 +152,7 @@ GUIDES = [
 },
 {
  'slug': 'gohighlevel-ai-voice-agent-setup',
+ 'nav': 'Set up an AI voice agent',
  'service': 'ai-voice-agents',
  'title': 'How to Set Up a GoHighLevel AI Voice Agent (Step by Step)',
  'seo': 'How to Set Up a GoHighLevel AI Voice Agent – GHL Architects',
@@ -191,6 +195,7 @@ GUIDES = [
 },
 {
  'slug': 'gohighlevel-conversation-ai-setup',
+ 'nav': 'Set up Conversation AI',
  'service': 'conversation-ai-chatbots',
  'title': 'How to Set Up GoHighLevel Conversation AI to Reply and Book Appointments',
  'seo': 'GoHighLevel Conversation AI Setup Guide – GHL Architects',
@@ -225,6 +230,7 @@ GUIDES = [
 },
 {
  'slug': 'gohighlevel-saas-mode-setup-guide',
+ 'nav': 'SaaS Mode setup guide',
  'service': 'saas-mode-setup',
  'title': 'GoHighLevel SaaS Mode Setup Guide: Plans, Stripe, Rebilling and White-Label',
  'seo': 'GoHighLevel SaaS Mode Setup Guide – GHL Architects',
@@ -261,6 +267,7 @@ GUIDES = [
 },
 {
  'slug': 'hire-gohighlevel-virtual-assistant',
+ 'nav': 'Hire the right GHL VA',
  'service': 'dedicated-ghl-va',
  'title': 'How to Hire the Right GoHighLevel Virtual Assistant',
  'seo': 'How to Hire a GoHighLevel Virtual Assistant – GHL Architects',
