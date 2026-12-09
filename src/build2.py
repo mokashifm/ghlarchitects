@@ -99,7 +99,7 @@ a{color:var(--blue2)}img,svg{display:block}
 .ggrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 30px}
 .gi{display:flex;gap:14px;align-items:flex-start;text-decoration:none;padding:8px;margin:-8px;border-radius:12px;transition:background .15s}
 .gi:hover{background:var(--lav)}
-.gic{flex:none;width:42px;height:42px;border-radius:12px;background:#E6F2FF;color:var(--blue2);display:grid;place-items:center;box-shadow:inset 0 0 0 1px rgba(10,21,81,.06)}
+.gic{flex:none;width:42px;height:42px;border-radius:12px;background:#0075E3;color:#fff;display:grid;place-items:center;box-shadow:inset 0 0 0 1px rgba(10,21,81,.06)}
 .gic svg{width:20px;height:20px}
 .gi b{display:block;color:var(--navy);font-size:15.5px;margin:2px 0 3px}.gi:hover b{color:var(--blue2)}
 .gi>span>span{display:block;color:var(--mut);font-size:13.5px;line-height:1.45}
@@ -433,7 +433,7 @@ G_BY_SERVICE = {g['service']: g for g in GUIDES}
 def guide_card(slug):
     g = G_BY_SERVICE.get(slug)
     if not g: return ''
-    return (f'<a class="gcard rv" href="/guides/{g["slug"]}/"><span class="gico">{ic("book")}</span><span><small>Free guide · {g["mins"]} min read</small>'
+    return (f'<a class="gcard rv" href="/guides/{g["slug"]}/"><span class="gico" style="background:{GCOL.get(g["service"], "#FF6100")}">{ic(GICON_ALL.get(g["service"], "book"))}</span><span><small>Free guide · {g["mins"]} min read</small>'
             f'<h3>{E(g["title"])}</h3><p>{E(g["short"])}</p></span><span class="go">Read the guide {ic("arrow")}</span></a>')
 def guide_body(g, svc):
     out = ''
@@ -494,7 +494,7 @@ def _mega_nav():
     SVCN = {x['slug']: x for x in S}
     def gitem(g):
         icn = GICON.get(g['service'], ('book', ''))[0]
-        return (f'<a class="gi" href="/guides/{g["slug"]}/"><span class="gic">{ic(icn)}</span><span><b>{E(g.get("nav", g["title"]))}</b>'
+        return (f'<a class="gi" href="/guides/{g["slug"]}/"><span class="gic" style="background:{GCOL.get(g["service"], "#0075E3")}">{ic(icn)}</span><span><b>{E(g.get("nav", g["title"]))}</b>'
                 f'<span>{E(g["short"])}</span></span></a>')
     side = '<button class="gcat on" type="button" data-pane="feat">Featured guides' + CHEV_R + '</button>'
     panes = f'<div class="gpane on" data-pane="feat"><div class="mh"><b>Featured guides</b><a href="/guides/">See all {ic("arrow")}</a></div><div class="ggrid">{"".join(gitem(g) for g in _G)}</div></div>'
@@ -505,7 +505,7 @@ def _mega_nav():
         sv = SVCN[svc_slug]
         panes += (f'<div class="gpane" data-pane="{svc_slug}"><div class="mh"><b>{E(label)} guides</b><a href="/guides/">All guides {ic("arrow")}</a></div>'
                   f'<div class="ggrid">{"".join(gitem(g) for g in gs)}'
-                  f'<a class="gi gsvc" href="/services/{svc_slug}/"><span class="gic" style="background:#FFF1E8;color:#FF6100">{ic("rocket")}</span><span><b>Done for you: {E(sv["name"])}</b><span>{E(sv["short"])}</span></span></a></div></div>')
+                  f'<a class="gi gsvc" href="/services/{svc_slug}/"><span class="gic" style="background:#FF6100">{ic("rocket")}</span><span><b>Done for you: {E(sv["name"])}</b><span>{E(sv["short"])}</span></span></a></div></div>')
     side += f'<a class="gall" href="/guides/">See all guides {ic("arrow")}</a>'
     strip = (f'<div class="gstrip"><b>Popular topics</b>' + ''.join(f'<a href="/guides/{g["slug"]}/">{E(t)}</a>' for t, g in
              zip(['A2P & SMS setup', 'Workflow fixes', 'Funnel checkout', 'Voice AI', 'SaaS Mode'], [_G[0], _G[1], _G[2], _G[3], _G[5]]))
@@ -516,6 +516,11 @@ def _mega_nav():
     return (dd('services', 'Services', 'Services', '/services/', 'See all services', svc)
             + guides_dd
             + '<a href="/#demo">What we build</a><a href="/about/">About</a><span class="nsep" aria-hidden="true"></span>')
+
+GCOL = {'gohighlevel-sub-account-setup': '#0075E3', 'workflow-automation': '#7B4DFF', 'funnels-landing-pages': '#FF6100',
+        'ai-voice-agents': '#E5266B', 'conversation-ai-chatbots': '#00A86B', 'saas-mode-setup': '#0AA3C2', 'dedicated-ghl-va': '#F2A100'}
+GICON_ALL = {'gohighlevel-sub-account-setup': 'settings', 'workflow-automation': 'workflow', 'funnels-landing-pages': 'funnel',
+             'ai-voice-agents': 'phone', 'conversation-ai-chatbots': 'chat', 'saas-mode-setup': 'cloud', 'dedicated-ghl-va': 'team'}
 
 OG_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'assets', 'og')
 def og_tags(path, title):
