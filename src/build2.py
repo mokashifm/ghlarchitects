@@ -1,7 +1,7 @@
 import json
 """GHL Architects site v2: Jotform-style polish (gradient hero, floating UI cards, bold colour-block demo cards,
 handwritten accents, scroll reveals, marquee). Content comes from services.py."""
-import os, json, shutil
+import os, json, shutil, re
 from services import S as ALL_S, CATS as ALL_CATS, LIVE
 S = [x for x in ALL_S if x['slug'] in LIVE]
 CATS = [c for c in ALL_CATS if any(x['cat'] == c[0] for x in S)]
