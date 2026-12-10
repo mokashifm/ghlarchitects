@@ -198,6 +198,7 @@ a{color:var(--blue2)}img,svg{display:block}
 .trp{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:4px 0 22px;font-size:15px;color:var(--mut)}
 .trp-b{display:inline-flex;align-items:center;gap:7px;background:#14A800;color:#fff;font-weight:800;border-radius:99px;padding:7px 14px}.trp-b svg{width:16px;height:16px}
 .trp a{color:var(--blue2);font-weight:700}
+.trp-c{display:inline-flex;align-items:center;gap:7px;background:var(--navy);color:#fff;font-weight:800;border-radius:99px;padding:6px 14px 6px 8px}.trp-c img{height:22px;width:auto;border-radius:50%;background:#fff}
 .csq{margin:10px 0 24px;padding:22px 26px;border-left:4px solid var(--orange);background:var(--lav);border-radius:0 18px 18px 0;font-size:18px;line-height:1.6;color:var(--navy)}
 .csq cite{display:block;margin-top:10px;font-style:normal;font-size:14px;font-weight:700;color:var(--mut)}
 .nfg{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
@@ -208,6 +209,14 @@ a{color:var(--blue2)}img,svg{display:block}
 .nfi{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;color:#fff}.nfi svg{width:22px;height:22px}
 .nf h3{font-size:18px;margin:14px 0 6px}.nf p{font-size:14.5px;line-height:1.5;color:var(--mut);margin:0}
 @media(max-width:1100px){.nfg{grid-template-columns:repeat(2,1fr)}}@media(max-width:640px){.nfg{grid-template-columns:1fr 1fr}}@media(max-width:420px){.nfg{grid-template-columns:1fr}}
+.badges{padding:34px 0 30px;background:#fff;border-top:1px solid var(--line)}
+.badges p{text-align:center;margin:0 0 18px;font-size:15px;color:var(--ink)}
+.brow{overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.btrack{display:flex;align-items:center;gap:44px;width:max-content;padding-right:44px;animation:tmove 40s linear infinite}
+.brow:hover .btrack{animation-play-state:paused}
+.btrack img{height:110px;width:auto;transition:transform .2s}.btrack img:hover{transform:scale(1.08)}
+@media(max-width:600px){.btrack img{height:84px}.btrack{gap:28px;padding-right:28px}}
+@media(prefers-reduced-motion:reduce){.btrack{animation:none;flex-wrap:wrap;width:auto;justify-content:center}}
 .rows{display:grid;gap:90px}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
 .row.flip .art{order:2}
@@ -563,6 +572,7 @@ def guide_ld(g, url):
 
 JS = r"""<script>{
 document.querySelectorAll('.track').forEach(t=>{t.innerHTML+=t.innerHTML.replace(/<span class="tool">/g,'<span class="tool" aria-hidden="true">')});
+document.querySelectorAll('.btrack').forEach(t=>{t.innerHTML+=t.innerHTML.replace(/<img /g,'<img aria-hidden="true" ')});
 document.querySelectorAll('.rtrack').forEach(t=>{const c=document.createElement('div');c.style.display='contents';c.setAttribute('aria-hidden','true');c.innerHTML=t.innerHTML;c.querySelectorAll('a,button').forEach(x=>x.tabIndex=-1);t.appendChild(c)});
 document.querySelectorAll('.gcat').forEach(b=>{const sw=()=>{const m=b.closest('.mega');m.querySelectorAll('.gcat').forEach(x=>x.classList.toggle('on',x===b));m.querySelectorAll('.gpane').forEach(p=>p.classList.toggle('on',p.dataset.pane===b.dataset.pane))};b.addEventListener('mouseenter',sw);b.addEventListener('click',sw);b.addEventListener('focus',sw)});
 {const top=document.querySelector('.top'),dds=[...document.querySelectorAll('[data-dd]')],bg=document.querySelector('.burger');
@@ -666,9 +676,17 @@ def reviews_html():
             f'<div class="score"><span class="stars">★★★★★</span>Reviews from our Upwork clients</div></div></div>'
             f'<div class="marquee"><div class="rtrack">{cards}</div></div></section>')
 
+BADGES = [('certified-admin', 'HighLevel Certified Admin'), ('ai-voice', 'HighLevel AI Voice skills badge'), ('ai-employee', 'HighLevel AI Employee skills badge'),
+          ('funnel-builder', 'HighLevel Funnel Builder skills badge'), ('a2p', 'HighLevel A2P skills badge'), ('whatsapp', 'HighLevel WhatsApp skills badge'),
+          ('ai-tech-stack', 'HighLevel AI Tech Stack skills badge'), ('local-hero', 'HighLevel Local Hero skills badge')]
+def badges_html():
+    items = ''.join(f'<img src="/assets/badges/{f}.webp" alt="{E(a)}" title="{E(a)}" width="100" height="110" loading="lazy" decoding="async">' for f, a in BADGES)
+    return (f'<section class="badges" aria-label="HighLevel certifications and skills badges"><div class="wrap"><p><b>HighLevel Certified Admin</b> with official HighLevel skills badges</p></div>'
+            f'<div class="brow"><div class="btrack">{items}</div></div></section>')
+
 def footer(revs=True):
     def lst(keys): return ''.join(f'<li><a href="/services/{s["slug"]}/">{E(s["name"])}</a></li>' for s in S if s['cat'] in keys)
-    return (reviews_html() if revs else '') + f"""<footer><div class="wrap"><div class="fgrid">
+    return (reviews_html() if revs else '') + badges_html() + f"""<footer><div class="wrap"><div class="fgrid">
 <div>{LOGO}<p style="margin:16px 0 0;max-width:300px">GoHighLevel setup, automation, AI and support for agencies and businesses.</p>
 <ul class="fcontact"><li><a href="mailto:{EMAIL}">{ic('mail')}{EMAIL}</a></li><li><a href="tel:{PHONE}">{ic('phone')}{PHONE_D}</a></li></ul><div class="fsocial">{''.join(f'<a href="{u}" target="_blank" rel="noopener me" aria-label="GHL Architects on {n}"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">{p}</svg></a>' for n, u, p in SOCIAL)}</div>
 <p style="margin:20px 0 0"><a class="btn btn--orange" href="{BOOK}">Book a consultation</a></p></div>
@@ -763,13 +781,13 @@ def build():
     home = head('Hire GoHighLevel Experts | CRM & Automation – GHL Architects',
                 'Hire GoHighLevel experts for CRM setup, workflow automation, funnels, AI agents, SaaS configuration and ongoing support. Book a free consultation.', '/') + f"""
 <section class="hero"><div class="wrap"><div>
-<span class="eyebrow">{ic('spark')}Top Rated Plus GoHighLevel specialists</span>
+<span class="eyebrow">{ic('spark')}HighLevel Certified Admin · Top Rated Plus</span>
 <h1>Hire GoHighLevel experts for <span class="grad">CRM setup, automation &amp; growth.</span></h1>
 <p class="lead"><b>Experienced GoHighLevel specialists, not part-timers or beginners learning on your account.</b> We build, automate and manage GoHighLevel for agencies and businesses: CRM, workflows, funnels, AI agents and SaaS Mode.</p>
 <div class="cta-row"><a class="btn btn--orange" href="{BOOK}">Book a consultation <span class="free">— it's free</span> {ic('arrow')}</a><a class="btn btn--ghost" href="#explore-services">Explore our services</a></div>
 <span class="note hand">{SQUIGGLE}free call, clear quote</span>
 <ul class="ticks"><li>{ic('check')}Work inside your own account</li><li>{ic('check')}Scope agreed before we start</li><li>{ic('check')}Tested before handover</li></ul>
-<div class="trp" style="margin-top:18px"><span class="trp-b">{ic('star')}Top Rated Plus on Upwork</span><span>GoHighLevel specialists, not generalists · <a href="/case-studies/">See real client results</a></span></div>
+<div class="trp" style="margin-top:18px"><span class="trp-b">{ic('star')}Top Rated Plus on Upwork</span><span class="trp-c"><img src="/assets/badges/certified-admin.webp" alt="" width="18" height="22">HighLevel Certified Admin</span><span>GoHighLevel specialists, not generalists · <a href="/case-studies/">See real client results</a></span></div>
 </div><div class="stage"><i class="dot d1"></i><i class="dot d2"></i><i class="dot d3"></i>{mascot('cat-dashboard','GHL Architects mascot showing a CRM dashboard', eager=True)}
 {chip('c1','phone','#22B455','Missed call texted back','Just now')}{chip('c2','calendar','#7B2FF2','Appointment booked','Thu, 1:00 PM')}
 {chip('c3','star','#F59E0B','New 5-star review','Google')}{chip('c4','dollar','#E5329E','Invoice paid','via text-to-pay')}
@@ -885,13 +903,13 @@ def build():
     photo = (f'<img src="{PHOTO}" alt="{FOUNDER}, founder of GHL Architects" style="width:100%;max-width:380px;aspect-ratio:4/5;object-fit:cover;border-radius:28px;box-shadow:0 30px 60px -34px rgba(10,21,81,.55)">'
              if PHOTO else mascot('cat-va', 'GHL Architects mascot', eager=True))
     person = {"@context":"https://schema.org","@type":"AboutPage","url":DOMAIN+"/about/","name":"About GHL Architects",
-              "mainEntity":{"@type":"Person","name":FOUNDER,"jobTitle":"Founder","award":"Top Rated Plus on Upwork","description":"Digital marketing specialist who builds marketing operating systems on GoHighLevel.",
+              "mainEntity":{"@type":"Person","name":FOUNDER,"jobTitle":"Founder","award":["Top Rated Plus on Upwork","HighLevel Certified Admin"],"hasCredential":[{"@type":"EducationalOccupationalCredential","name":n,"recognizedBy":{"@type":"Organization","name":"HighLevel"}} for n in ["HighLevel Certified Admin"] + [a.replace('HighLevel ', '').replace(' skills badge', '') + ' Skills Badge (HighLevel)' for _, a in BADGES[1:]]],"description":"Digital marketing specialist who builds marketing operating systems on GoHighLevel.",
                             "worksFor":{"@type":"Organization","name":"GHL Architects","url":DOMAIN},"sameAs":[u for _, u, _ in SOCIAL if 'linkedin' in u]}}
     about = head(f'About GHL Architects | {FOUNDER}, Founder', f'Meet {FOUNDER}, founder of GHL Architects. We design, build and run marketing operating systems on GoHighLevel for growing businesses and agencies.', '/about/') + '<script type="application/ld+json">' + json.dumps(person) + '</script>' + f"""
 <section class="hero"><div class="wrap"><div><span class="eyebrow">{ic('spark')}About us</span>
 <h1>{E(HERO_H1[0])} <span class="grad">{E(HERO_H1[1])}</span></h1>
 <p class="lead">{E(HERO_LEAD)}</p>
-<div class="trp"><span class="trp-b">{ic('star')}Top Rated Plus on Upwork</span><span>Real client reviews below · <a href="/case-studies/">Read our case studies</a></span></div>
+<div class="trp"><span class="trp-b">{ic('star')}Top Rated Plus on Upwork</span><span class="trp-c"><img src="/assets/badges/certified-admin.webp" alt="" width="18" height="22">HighLevel Certified Admin</span><span>Real client reviews below · <a href="/case-studies/">Read our case studies</a></span></div>
 <div class="cta-row"><a class="btn btn--orange" href="{BOOK}">Book a consultation <span class="free">— it's free</span></a></div></div>
 <div class="stage" style="min-height:360px;display:grid;place-items:center">{photo}</div></div></section>
 <section class="cream"><div class="wrap" style="display:block"><div class="article" style="margin:0 auto">
