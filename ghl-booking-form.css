@@ -1,0 +1,166 @@
+/* GHL Architects – booking form styles
+   Paste into: Sites → Forms → open form → Styles & Options → Styles → Advanced → Custom CSS */
+
+@import url('https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700;800&display=swap');
+
+/* Base */
+body, form, .form-builder, .form-builder--wrap, #_builder-form {
+  font-family: 'Figtree', Arial, sans-serif !important;
+  color: #0A1551 !important;
+  background: transparent !important;
+}
+
+/* Labels */
+label, .label, .form-builder--item label, .field-label {
+  color: #0A1551 !important;
+  font-weight: 700 !important;
+  font-size: 15px !important;
+  margin-bottom: 8px !important;
+}
+
+/* Inputs, textareas, dropdown boxes */
+input[type="text"], input[type="email"], input[type="tel"], input[type="number"], input[type="url"],
+textarea, select, .form-control, .multiselect__tags {
+  font-family: 'Figtree', Arial, sans-serif !important;
+  font-size: 15px !important;
+  color: #0A1551 !important;
+  background: #FFFFFF !important;
+  border: 1.5px solid #E3E5F5 !important;
+  border-radius: 12px !important;
+  min-height: 48px !important;
+  padding: 12px 14px !important;
+  box-shadow: none !important;
+  transition: border-color .2s, box-shadow .2s !important;
+}
+.multiselect__tags { padding: 10px 40px 0 14px !important; }
+textarea { min-height: 120px !important; line-height: 1.5 !important; }
+
+/* Dropdown wrapper: no second box, no blue focus outline */
+.multiselect, .multiselect:focus, .multiselect:focus-within, .multiselect--active {
+  border: 0 !important;
+  outline: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  min-height: 48px !important;
+}
+/* Hidden search input inside dropdowns (was showing as a vertical line) */
+.multiselect__input, .multiselect__input:focus, .multiselect__input:hover,
+.multiselect__single, .multiselect__tags input {
+  border: 0 !important;
+  box-shadow: none !important;
+  outline: none !important;
+  background: transparent !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  font-size: 15px !important;
+  color: #0A1551 !important;
+}
+
+/* Search caret: hidden when closed, normal size when typing */
+.multiselect:not(.multiselect--active) .multiselect__input {
+  position: absolute !important; width: 0 !important; height: 0 !important; opacity: 0 !important;
+}
+html body .multiselect.multiselect--active .multiselect__input {
+  position: static !important; width: 100% !important; height: 24px !important; min-height: 24px !important;
+  line-height: 24px !important; opacity: 1 !important; caret-color: #FF6100 !important; margin-bottom: 10px !important;
+}
+
+/* Force orange (not blue) on open dropdowns: higher specificity than the theme */
+html body .multiselect.multiselect--active .multiselect__tags,
+html body .multiselect.multiselect--active.multiselect--above .multiselect__tags {
+  border: 1.5px solid #FF6100 !important;
+  box-shadow: 0 0 0 4px rgba(255, 97, 0, .14) !important;
+}
+html body .multiselect.multiselect--active,
+html body .multiselect.multiselect--active:focus { border-color: transparent !important; box-shadow: none !important; outline: none !important; }
+
+/* Theme colour variables used by the form builder */
+:root, body, .form-builder {
+  --primary: #FF6100; --primary-color: #FF6100; --primary-600: #FF6100; --primary-500: #FF6100;
+  --focus-color: #FF6100; --input-focus-border-color: #FF6100; --blue: #FF6100;
+}
+
+/* Kill any remaining blue browser/theme focus rings */
+*:focus, *:focus-visible { outline: none !important; }
+.multiselect__option--highlight span, .multiselect__option--selected span { color: inherit !important; }
+
+/* Placeholders */
+input::placeholder, textarea::placeholder, .multiselect__placeholder {
+  color: #8A90B8 !important;
+  opacity: 1 !important;
+}
+
+/* Hover + focus */
+input:hover, textarea:hover, select:hover, .multiselect:hover .multiselect__tags { border-color: #B9BEE0 !important; }
+input:focus, textarea:focus, select:focus, .multiselect--active .multiselect__tags {
+  outline: none !important;
+  border-color: #FF6100 !important;
+  box-shadow: 0 0 0 4px rgba(255, 97, 0, .14) !important;
+}
+
+/* Dropdown list */
+.multiselect__content-wrapper {
+  border: 1.5px solid #E3E5F5 !important;
+  border-radius: 12px !important;
+  margin-top: 6px !important;
+  box-shadow: 0 18px 40px -18px rgba(10, 21, 81, .35) !important;
+  overflow: hidden !important;
+}
+.multiselect__option { color: #0A1551 !important; font-size: 15px !important; padding: 12px 14px !important; }
+.multiselect__option--highlight, .multiselect__option--highlight:after {
+  background: #FFF1E8 !important;
+  color: #FF6100 !important;
+}
+.multiselect__option--selected, .multiselect__option--selected.multiselect__option--highlight {
+  background: #FF6100 !important;
+  color: #FFFFFF !important;
+  font-weight: 700 !important;
+}
+.multiselect { position: relative !important; }
+.multiselect__select {
+  position: absolute !important; top: 0 !important; right: 0 !important; bottom: auto !important;
+  width: 44px !important; height: 48px !important; padding: 0 !important; margin: 0 !important;
+  display: flex !important; align-items: center !important; justify-content: center !important;
+  background: transparent !important; z-index: 2 !important;
+}
+.multiselect__select:before { position: static !important; margin: 0 !important; border-color: #0A1551 transparent transparent !important; }
+.multiselect--active .multiselect__select { transform: rotate(180deg) !important; }
+
+/* Selected chips in multi-select (was blue) */
+.multiselect__tag {
+  background: #FFF1E8 !important; color: #FF6100 !important; border: 1px solid #FFD3B8 !important;
+  border-radius: 99px !important; font-weight: 700 !important; font-size: 14px !important;
+  padding: 5px 28px 5px 12px !important; margin: 0 6px 8px 0 !important;
+}
+.multiselect__tag-icon { border-radius: 0 99px 99px 0 !important; background: transparent !important; }
+.multiselect__tag-icon:after { color: #FF6100 !important; font-size: 15px !important; }
+.multiselect__tag-icon:hover { background: #FF6100 !important; }
+.multiselect__tag-icon:hover:after { color: #FFFFFF !important; }
+
+/* Checkboxes and radios */
+input[type="checkbox"], input[type="radio"] {
+  accent-color: #FF6100 !important;
+  width: 18px !important;
+  height: 18px !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+}
+
+/* Submit button */
+button[type="submit"], .btn, .ghl-btn, .form-builder--item .btn-dark, .button-element {
+  font-family: 'Figtree', Arial, sans-serif !important;
+  background: #FF6100 !important;
+  border: 0 !important;
+  border-radius: 12px !important;
+  color: #FFFFFF !important;
+  font-size: 17px !important;
+  font-weight: 800 !important;
+  min-height: 54px !important;
+  box-shadow: 0 14px 30px -12px rgba(255, 97, 0, .6) !important;
+  transition: transform .15s, background .15s !important;
+}
+button[type="submit"]:hover, .btn:hover, .ghl-btn:hover { background: #E85700 !important; transform: translateY(-1px) !important; }
+
+/* Errors */
+.error, .text-danger, .field-error { color: #E5329E !important; font-size: 13px !important; font-weight: 600 !important; }

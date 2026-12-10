@@ -312,7 +312,7 @@ GUIDES = [
 ]
 
 GUIDES.append(dict(
-    slug='gohighlevel-a2p-campaign-rejected', nav='A2P campaign rejected: fixes', service='gohighlevel-a2p-registration',
+    slug='gohighlevel-a2p-campaign-rejected', date='2026-12-09', nav='A2P campaign rejected: fixes', service='gohighlevel-a2p-registration',
     title='GoHighLevel A2P Campaign Rejected? Causes and Fixes',
     seo='GoHighLevel A2P Campaign Rejected: Causes & Fixes – GHL Architects',
     desc='Why GoHighLevel A2P 10DLC campaigns get rejected and how to fix them: where to find required fixes, the most common error codes, and when to resubmit or create a new campaign.',
@@ -366,7 +366,7 @@ GUIDES.append(dict(
 NEWF_SVC = 'gohighlevel-vibe-coding'
 
 GUIDES.append(dict(
-    slug='how-to-use-gohighlevel-meeting-room', nav='How to use Meeting Room', service='gohighlevel-sub-account-setup',
+    slug='how-to-use-gohighlevel-meeting-room', date='2026-12-10', nav='How to use Meeting Room', service='gohighlevel-sub-account-setup',
     title='How to Use GoHighLevel Meeting Room: Rooms, Links, Transcripts & AI Summaries',
     seo='How to Use GoHighLevel Meeting Room (Step by Step) – GHL Architects',
     desc='Step-by-step guide to GoHighLevel Meeting Room: create your room, start instant meetings, use links with calendars, turn on transcription and AI summaries, and connect courses, events and webinars.',
@@ -421,7 +421,7 @@ GUIDES.append(dict(
           ('Can I still use Zoom or Google Meet?', 'Yes. Meeting Room can replace them, but you can still use external providers.')]))
 
 GUIDES.append(dict(
-    slug='how-to-use-gohighlevel-ai-studio', nav='How to use AI Studio', service=NEWF_SVC,
+    slug='how-to-use-gohighlevel-ai-studio', date='2026-12-10', nav='How to use AI Studio', service=NEWF_SVC,
     title='How to Use GoHighLevel AI Studio: Build, Connect and Publish AI Websites',
     seo='How to Use GoHighLevel AI Studio (Step by Step) – GHL Architects',
     desc='Step-by-step guide to GoHighLevel AI Studio: write prompts, choose a design, edit visually, connect forms and calendars to your CRM, trigger workflows and publish on your own domain.',
@@ -479,7 +479,7 @@ GUIDES.append(dict(
           ('Can I connect a domain without opening AI Studio?', 'Yes. Go to Settings → Domains & URL Redirects, click + Connect a domain and choose AI Studio.')]))
 
 GUIDES.append(dict(
-    slug='how-to-use-gohighlevel-creator-studio', nav='How to use Creator Studio', service=NEWF_SVC,
+    slug='how-to-use-gohighlevel-creator-studio', date='2026-12-10', nav='How to use Creator Studio', service=NEWF_SVC,
     title='How to Use GoHighLevel Creator Studio: AI Posts, Ads, Flyers and Videos',
     seo='How to Use GoHighLevel Creator Studio (Step by Step) – GHL Architects',
     desc='Step-by-step guide to GoHighLevel Creator Studio: enable it in Labs, write prompts that work, edit designs layer by layer, create short videos, and keep usage costs under control.',
@@ -521,7 +521,7 @@ GUIDES.append(dict(
           ('Does it affect my AI Studio or Ask AI allowance?', 'No. HighLevel says each has its own allowance.')]))
 
 GUIDES.append(dict(
-    slug='how-to-use-gohighlevel-content-ai', nav='How to use Content AI', service=NEWF_SVC,
+    slug='how-to-use-gohighlevel-content-ai', date='2026-12-10', nav='How to use Content AI', service=NEWF_SVC,
     title='How to Use GoHighLevel Content AI: Social Posts, Blogs and Brand Voice',
     seo='How to Use GoHighLevel Content AI (Step by Step) – GHL Architects',
     desc='Step-by-step guide to GoHighLevel Content AI: set up Brand Voice, create social posts with guided questions in Social Planner, and write full SEO blog posts with Blog Post AI.',
@@ -563,7 +563,7 @@ GUIDES.append(dict(
           ('Can I regenerate just one paragraph?', 'Yes. Hover over it and choose Regenerate, Rewrite or Adjust Tone.')]))
 
 GUIDES.append(dict(
-    slug='how-to-use-gohighlevel-client-app-builder', nav='How to use Client App Builder', service=NEWF_SVC,
+    slug='how-to-use-gohighlevel-client-app-builder', date='2026-12-10', nav='How to use Client App Builder', service=NEWF_SVC,
     title='How to Use GoHighLevel Client App Builder: Build Web Portals and Android Apps with AI',
     seo='How to Use GoHighLevel Client App Builder (Step by Step) – GHL Architects',
     desc='Step-by-step guide to GoHighLevel Client App Builder: enable it, describe your app, choose Web or Mobile, edit with chat and visual edits, publish your portal and generate an Android APK.',
@@ -620,3 +620,8 @@ GUIDES.append(dict(
           ('Can I use my existing courses and communities?', 'Yes, through supported Client Portal features.'),
           ('Can I turn a web app into a mobile app later?', 'No. Create a new mobile app instead.'),
           ('Can I publish to the App Store or Google Play?', 'Not yet. HighLevel currently supports downloading a signed Android APK only.')]))
+
+import datetime as _dt
+for _g in GUIDES:
+    _g.setdefault('date', UPDATED)
+    _g['date_d'] = _dt.date.fromisoformat(_g['date']).strftime('%B %-d, %Y')

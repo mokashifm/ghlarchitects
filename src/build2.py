@@ -563,7 +563,7 @@ def guide_body(g, svc):
                                      f'<a class="btn btn--orange" href="/services/{svc["slug"]}/">See the service {ic("arrow")}</a></div>')
     return out
 def guide_ld(g, url):
-    d = [{"@context":"https://schema.org","@type":"Article","headline":g["title"],"description":g["desc"],"datePublished":G_UPD,"dateModified":G_UPD,
+    d = [{"@context":"https://schema.org","@type":"Article","headline":g["title"],"description":g["desc"],"datePublished":g["date"],"dateModified":g["date"],
           "author":{"@type":"Organization","name":"GHL Architects","url":DOMAIN},"publisher":{"@type":"Organization","name":"GHL Architects","logo":{"@type":"ImageObject","url":DOMAIN+"/assets/icon-512.png"}},
           "mainEntityOfPage":url},
          {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":DOMAIN+"/"},
@@ -955,7 +955,7 @@ def build():
 {band(f'Want results like this for your {E(sv["name"])}?')}""" + footer())
 
     SVC = {x['slug']: x for x in S}
-    items = ''.join(f'<a class="gitem rv" href="/guides/{g["slug"]}/"><span class="tag">{E(SVC[g["service"]]["name"])}</span><h2>{E(g["title"])}</h2><p>{E(g["short"])}</p><span class="meta">{g["mins"]} min read · Updated {G_UPD_D}</span></a>' for g in GUIDES)
+    items = ''.join(f'<a class="gitem rv" href="/guides/{g["slug"]}/"><span class="tag">{E(SVC[g["service"]]["name"])}</span><h2>{E(g["title"])}</h2><p>{E(g["short"])}</p><span class="meta">{g["mins"]} min read · Updated {g["date_d"]}</span></a>' for g in GUIDES)
     write('/guides/', head('GoHighLevel Guides & Tutorials – GHL Architects', 'Free GoHighLevel guides from GHL Architects: sub-account setup, workflow fixes, funnels, AI voice agents, Conversation AI, SaaS Mode and hiring a GHL VA.', '/guides/') + f"""
 <section class="hero" style="padding:56px 0 40px"><div class="wrap"><div><span class="eyebrow">{ic('book')}Free guides</span><h1>GoHighLevel guides <span class="grad">from people who build it daily.</span></h1>
 <p class="lead">Step-by-step guides for setting up, fixing and growing your GoHighLevel account. Written from real client builds.</p></div>
@@ -967,7 +967,7 @@ def build():
         write(path, head(g['seo'], g['desc'], path) + guide_ld(g, DOMAIN + path) + f"""
 <section class="hero" style="padding:50px 0 36px"><div class="wrap" style="display:block"><div class="crumbs"><a href="/">Home</a> / <a href="/guides/">Guides</a></div>
 <span class="eyebrow">{ic('book')}Guide · {E(svc['name'])}</span><h1 style="max-width:900px">{E(g['title'])}</h1>
-<div class="byline"><span>By GHL Architects</span><span>Updated {G_UPD_D}</span><span>{g['mins']} min read</span></div></div></section>
+<div class="byline"><span>By GHL Architects</span><span>Updated {g['date_d']}</span><span>{g['mins']} min read</span></div></div></section>
 <section style="padding-top:34px"><div class="wrap" style="display:block"><article class="article">{guide_body(g, svc)}
 <h2>Frequently asked questions</h2>{faq_html(g['faqs'])}
 <h2>More GoHighLevel guides</h2><ul>{others}</ul></article></div></section>
@@ -1019,7 +1019,7 @@ def build():
             ft += ['', '### Inside GoHighLevel: what we set up'] + [f'- {a} ({b}): {c}' for a, b, c in g['feat']]
         ft += ['', '### FAQ'] + sum([[f'Q: {q}', f'A: {a}', ''] for q, a in x['faqs']], []) + ['']
     for g in GUIDES:
-        ft += [f'# {g["title"]}', f'URL: {DOMAIN}/guides/{g["slug"]}/', f'Updated: {G_UPD_D}', '']
+        ft += [f'# {g["title"]}', f'URL: {DOMAIN}/guides/{g["slug"]}/', f'Updated: {g["date_d"]}', '']
         for kind, val in g['body']:
             if kind == 'p': ft += [val, '']
             elif kind == 'h2': ft += [f'## {val}', '']
@@ -1037,6 +1037,9 @@ def build():
     if DOMAIN:
         with open(os.path.join(OUT, 'sitemap.xml'), 'w') as f:
             f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join(f'<url><loc>{DOMAIN}{u}</loc></url>' for u in urls) + '</urlset>\n')
+    import schema
+    from casestudies import CASES as _CASES
+    schema.run(OUT, S, GUIDES, _CASES)
     print('pages:', 4 + len(S))
 
 if __name__ == '__main__':

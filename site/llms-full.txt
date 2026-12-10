@@ -1009,7 +1009,7 @@ A: A GHL VA already knows the platform: workflows, A2P, snapshots, funnels and p
 
 # GoHighLevel A2P Campaign Rejected? Causes and Fixes
 URL: https://ghlarchitects.com/guides/gohighlevel-a2p-campaign-rejected/
-Updated: December 8, 2026
+Updated: December 9, 2026
 
 A rejected A2P 10DLC campaign means you can't text US contacts from your 10-digit local numbers yet. The good news: most rejections are about fixable details on your website, opt-in form or sample messages. This guide shows where HighLevel tells you what went wrong and how to fix it, using HighLevel's own help center as the source.
 
@@ -1083,7 +1083,7 @@ A: No. Toll-free numbers follow a separate toll-free verification process.
 
 # How to Use GoHighLevel Meeting Room: Rooms, Links, Transcripts & AI Summaries
 URL: https://ghlarchitects.com/guides/how-to-use-gohighlevel-meeting-room/
-Updated: December 8, 2026
+Updated: December 10, 2026
 
 Meeting Room is HighLevel's built-in video conferencing for client calls, team meetings and training. You host calls inside HighLevel instead of a separate video tool, with transcripts and AI meeting summaries in the same place.
 
@@ -1164,7 +1164,7 @@ A: Yes. Meeting Room can replace them, but you can still use external providers.
 
 # How to Use GoHighLevel AI Studio: Build, Connect and Publish AI Websites
 URL: https://ghlarchitects.com/guides/how-to-use-gohighlevel-ai-studio/
-Updated: December 8, 2026
+Updated: December 10, 2026
 
 AI Studio is HighLevel's conversational, AI-powered builder. You describe a page or site and it builds it, then you refine it by chatting, editing visually or editing the code. It is built for lead capture, booking and simple websites, and it can also build multi-step surveys, branded forms and booking flows.
 
@@ -1250,7 +1250,7 @@ A: Yes. Go to Settings → Domains & URL Redirects, click + Connect a domain and
 
 # How to Use GoHighLevel Creator Studio: AI Posts, Ads, Flyers and Videos
 URL: https://ghlarchitects.com/guides/how-to-use-gohighlevel-creator-studio/
-Updated: December 8, 2026
+Updated: December 10, 2026
 
 Creator Studio is HighLevel's AI design studio. From one prompt it creates social media posts, ad designs, flyers, AI images and short promotional video clips. Results usually appear within 2 to 3 minutes and each one is saved as a project.
 
@@ -1309,7 +1309,7 @@ A: No. HighLevel says each has its own allowance.
 
 # How to Use GoHighLevel Content AI: Social Posts, Blogs and Brand Voice
 URL: https://ghlarchitects.com/guides/how-to-use-gohighlevel-content-ai/
-Updated: December 8, 2026
+Updated: December 10, 2026
 
 Content AI writes social posts, emails, website headlines and blogs inside HighLevel. The secret to good output is setting up your Brand Voice first, then giving each tool a clear goal.
 
@@ -1366,7 +1366,7 @@ A: Yes. Hover over it and choose Regenerate, Rewrite or Adjust Tone.
 
 # How to Use GoHighLevel Client App Builder: Build Web Portals and Android Apps with AI
 URL: https://ghlarchitects.com/guides/how-to-use-gohighlevel-client-app-builder/
-Updated: December 8, 2026
+Updated: December 10, 2026
 
 Client App Builder creates branded web portals and Android apps from a description, without code. Apps run on your HighLevel Client Portal, so members, courses, communities and supported CRM data are already there.
 
