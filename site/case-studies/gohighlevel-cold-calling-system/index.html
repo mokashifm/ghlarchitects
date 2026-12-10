@@ -207,7 +207,11 @@ a{color:var(--blue2)}img,svg{display:block}
 /* marquee */
 .tools{padding:30px 0 34px;border-bottom:1px solid var(--line);background:#fff}
 .tools p{text-align:center;margin:0 0 16px;font-size:15px;font-weight:700;color:var(--ink)}
-.track{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;max-width:1100px;margin:0 auto;padding:0 20px}
+.trow{overflow:hidden;padding:5px 0;-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.track{display:flex;gap:10px;width:max-content;padding-right:10px;animation:tmove 70s linear infinite}.track.tr2{animation-direction:reverse;animation-duration:80s}
+.trow:hover .track{animation-play-state:paused}.track>*,.track>div>*{margin-right:0}
+@keyframes tmove{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.track{animation:none;flex-wrap:wrap;width:auto;justify-content:center}}
 .tool{transition:transform .2s,border-color .2s;display:flex;align-items:center;gap:9px;padding:10px 18px;border:1px solid var(--line);border-radius:999px;font-weight:700;color:var(--ink);font-size:15px;white-space:nowrap;background:#fff}
 .tool:hover{transform:translateY(-2px);border-color:#B9BEE0}
 .tool i{width:10px;height:10px;border-radius:50%;display:block}
@@ -447,6 +451,7 @@ footer a{color:var(--text);text-decoration:none}footer a:hover{color:var(--blue2
 <div><h4>More services</h4><ul><li><a href="/services/gohighlevel-a2p-registration/">A2P 10DLC Registration</a></li><li><a href="/services/gohighlevel-email-deliverability/">Email Deliverability Setup</a></li><li><a href="/services/gohighlevel-integrations/">GoHighLevel Integrations</a></li><li><a href="/services/gohighlevel-troubleshooting/">GoHighLevel Troubleshooting</a></li><li><a href="/services/dedicated-ghl-va/">Dedicated GHL VA</a></li></ul><h4 style="margin-top:22px">Free guides</h4><ul><li><a href="/guides/">All GoHighLevel guides</a></li></ul><h4 style="margin-top:22px">Company</h4><ul><li><a href="/about/">About us</a></li><li><a href="/case-studies/">Case studies</a></li></ul></div>
 </div><div class="legal"><span>© 2026 GHL Architects. All rights reserved. · <a href="/privacy-policy/">Privacy Policy</a> · <a href="/terms/">Terms</a></span><span>GoHighLevel is a trademark of HighLevel, Inc. GHL Architects is an independent service provider.</span></div></div></footer>
 <script>{
+document.querySelectorAll('.track').forEach(t=>{t.innerHTML+=t.innerHTML.replace(/<span class="tool">/g,'<span class="tool" aria-hidden="true">')});
 document.querySelectorAll('.rtrack').forEach(t=>{const c=document.createElement('div');c.style.display='contents';c.setAttribute('aria-hidden','true');c.innerHTML=t.innerHTML;c.querySelectorAll('a,button').forEach(x=>x.tabIndex=-1);t.appendChild(c)});
 document.querySelectorAll('.gcat').forEach(b=>{const sw=()=>{const m=b.closest('.mega');m.querySelectorAll('.gcat').forEach(x=>x.classList.toggle('on',x===b));m.querySelectorAll('.gpane').forEach(p=>p.classList.toggle('on',p.dataset.pane===b.dataset.pane))};b.addEventListener('mouseenter',sw);b.addEventListener('click',sw);b.addEventListener('focus',sw)});
 {const top=document.querySelector('.top'),dds=[...document.querySelectorAll('[data-dd]')],bg=document.querySelector('.burger');

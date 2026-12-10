@@ -229,7 +229,11 @@ a{color:var(--blue2)}img,svg{display:block}
 /* marquee */
 .tools{padding:30px 0 34px;border-bottom:1px solid var(--line);background:#fff}
 .tools p{text-align:center;margin:0 0 16px;font-size:15px;font-weight:700;color:var(--ink)}
-.track{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;max-width:1100px;margin:0 auto;padding:0 20px}
+.trow{overflow:hidden;padding:5px 0;-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.track{display:flex;gap:10px;width:max-content;padding-right:10px;animation:tmove 70s linear infinite}.track.tr2{animation-direction:reverse;animation-duration:80s}
+.trow:hover .track{animation-play-state:paused}.track>*,.track>div>*{margin-right:0}
+@keyframes tmove{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.track{animation:none;flex-wrap:wrap;width:auto;justify-content:center}}
 .tool{transition:transform .2s,border-color .2s;display:flex;align-items:center;gap:9px;padding:10px 18px;border:1px solid var(--line);border-radius:999px;font-weight:700;color:var(--ink);font-size:15px;white-space:nowrap;background:#fff}
 .tool:hover{transform:translateY(-2px);border-color:#B9BEE0}
 .tool i{width:10px;height:10px;border-radius:50%;display:block}
@@ -537,6 +541,7 @@ def guide_ld(g, url):
     return ''.join('<script type="application/ld+json">' + json.dumps(x) + '</script>' for x in d)
 
 JS = r"""<script>{
+document.querySelectorAll('.track').forEach(t=>{t.innerHTML+=t.innerHTML.replace(/<span class="tool">/g,'<span class="tool" aria-hidden="true">')});
 document.querySelectorAll('.rtrack').forEach(t=>{const c=document.createElement('div');c.style.display='contents';c.setAttribute('aria-hidden','true');c.innerHTML=t.innerHTML;c.querySelectorAll('a,button').forEach(x=>x.tabIndex=-1);t.appendChild(c)});
 document.querySelectorAll('.gcat').forEach(b=>{const sw=()=>{const m=b.closest('.mega');m.querySelectorAll('.gcat').forEach(x=>x.classList.toggle('on',x===b));m.querySelectorAll('.gpane').forEach(p=>p.classList.toggle('on',p.dataset.pane===b.dataset.pane))};b.addEventListener('mouseenter',sw);b.addEventListener('click',sw);b.addEventListener('focus',sw)});
 {const top=document.querySelector('.top'),dds=[...document.querySelectorAll('[data-dd]')],bg=document.querySelector('.burger');
@@ -671,11 +676,19 @@ STEP_C = ['#FF6100', '#E5329E', '#7B2FF2', '#1E7BFF']
 def steps_html():
     return '<div class="steps">' + ''.join(f'<div class="step rv"><div class="n" style="background:{STEP_C[i]};--c:{STEP_C[i]};--d:{round(i*0.88,2)}s">{i+1}</div><h3>{E(a)}</h3><p>{E(b)}</p></div>' for i, (a, b) in enumerate(STEPS)) + '</div>'
 
-TOOLS = [("GoHighLevel", "#FF6100"), ("Zapier", "#FF4F00"), ("Make", "#7B2FF2"), ("n8n", "#E5329E"), ("Stripe", "#635BFF"), ("Twilio / LC Phone", "#F22F46"),
-         ("Google Business Profile", "#1E7BFF"), ("Meta & Instagram", "#0099FF"), ("WhatsApp", "#22B455"), ("OpenAI", "#0A1551"), ("Mailgun & SMTP", "#F59E0B"), ("Webhooks & API", "#78BB07")]
+TOOLS = [
+ [("GoHighLevel", "#FF6100"), ("ClickFunnels", "#2B6BEE"), ("Kajabi", "#1F6BFF"), ("Mailchimp", "#F5C400"), ("Calendly", "#006BFF"), ("Stripe", "#635BFF"),
+  ("PayPal", "#003087"), ("Shopify", "#5E8E3E"), ("WordPress", "#21759B"), ("Webflow", "#4353FF"), ("Typeform", "#262627"), ("Jotform", "#FF6100"),
+  ("Google Sheets", "#0F9D58"), ("Google Calendar", "#4285F4"), ("Zoom", "#0B5CFF"), ("Slack", "#4A154B"), ("QuickBooks", "#2CA01C"), ("HubSpot", "#FF7A59"),
+  ("ActiveCampaign", "#356AE6"), ("Keap", "#2E9E48"), ("Teachable", "#1D1D1D"), ("Thinkific", "#6C4CE0"), ("Whop", "#FF6243")],
+ [("Zapier", "#FF4F00"), ("Make", "#7B2FF2"), ("n8n", "#EA4B71"), ("Twilio", "#F22F46"), ("LC Phone", "#FF6100"), ("ChatGPT", "#10A37F"), ("OpenAI", "#0A1551"),
+  ("Claude", "#D97757"), ("Meta Ads", "#0866FF"), ("Facebook", "#1877F2"), ("Instagram", "#E1306C"), ("WhatsApp", "#22B455"), ("TikTok Ads", "#000000"),
+  ("Google Ads", "#FBBC04"), ("Google Business Profile", "#1E7BFF"), ("Google Analytics", "#E37400"), ("YouTube", "#FF0000"), ("LinkedIn", "#0A66C2"),
+  ("Mailgun", "#F06B66"), ("SendGrid", "#1A82E2"), ("Gmail & Outlook", "#EA4335"), ("Airtable", "#18BFFF"), ("Notion", "#111111"), ("Webhooks & API", "#78BB07")],
+]
 def marquee():
-    items = ''.join(f'<span class="tool"><i style="background:{c}"></i>{E(t)}</span>' for t, c in TOOLS)
-    return f'<div class="tools" aria-label="Tools we work with"><p>We build with GoHighLevel and the tools around it</p><div class="track">{items}</div></div>'
+    rows = ''.join('<div class="trow"><div class="track' + (' tr2' if i else '') + '">' + ''.join(f'<span class="tool"><i style="background:{c}"></i>{E(t)}</span>' for t, c in row) + '</div></div>' for i, row in enumerate(TOOLS))
+    return f'<div class="tools" aria-label="Tools we work with"><p>We build with GoHighLevel and connect it to the tools you already use</p>{rows}</div>'
 
 def demo_cards():
     st = ic('star')
