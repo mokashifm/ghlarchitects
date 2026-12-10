@@ -572,7 +572,7 @@ def guide_ld(g, url):
 
 JS = r"""<script>{
 document.querySelectorAll('.track').forEach(t=>{t.innerHTML+=t.innerHTML.replace(/<span class="tool">/g,'<span class="tool" aria-hidden="true">')});
-document.querySelectorAll('.btrack').forEach(t=>{t.innerHTML+=t.innerHTML.replace(/<img /g,'<img aria-hidden="true" ')});
+document.querySelectorAll('.btrack').forEach(t=>{const one=t.innerHTML,hid=one.replace(/<img /g,'<img aria-hidden="true" ');const w=t.scrollWidth||1;const k=Math.max(1,Math.ceil(Math.max(screen.width,innerWidth)*1.1/w));let h=one;for(let i=1;i<k;i++)h+=hid;t.innerHTML=h+h.replace(/<img (?!aria)/g,'<img aria-hidden="true" ');t.style.animationDuration=(40*k)+'s'});
 document.querySelectorAll('.rtrack').forEach(t=>{const c=document.createElement('div');c.style.display='contents';c.setAttribute('aria-hidden','true');c.innerHTML=t.innerHTML;c.querySelectorAll('a,button').forEach(x=>x.tabIndex=-1);t.appendChild(c)});
 document.querySelectorAll('.gcat').forEach(b=>{const sw=()=>{const m=b.closest('.mega');m.querySelectorAll('.gcat').forEach(x=>x.classList.toggle('on',x===b));m.querySelectorAll('.gpane').forEach(p=>p.classList.toggle('on',p.dataset.pane===b.dataset.pane))};b.addEventListener('mouseenter',sw);b.addEventListener('click',sw);b.addEventListener('focus',sw)});
 {const top=document.querySelector('.top'),dds=[...document.querySelectorAll('[data-dd]')],bg=document.querySelector('.burger');
