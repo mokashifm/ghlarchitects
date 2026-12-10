@@ -763,12 +763,13 @@ def build():
     home = head('Hire GoHighLevel Experts | CRM & Automation – GHL Architects',
                 'Hire GoHighLevel experts for CRM setup, workflow automation, funnels, AI agents, SaaS configuration and ongoing support. Book a free consultation.', '/') + f"""
 <section class="hero"><div class="wrap"><div>
-<span class="eyebrow">{ic('spark')}GoHighLevel experts</span>
+<span class="eyebrow">{ic('spark')}Top Rated Plus GoHighLevel specialists</span>
 <h1>Hire GoHighLevel experts for <span class="grad">CRM setup, automation &amp; growth.</span></h1>
-<p class="lead">GHL Architects helps agencies and businesses build, automate and manage their GoHighLevel systems. From CRM setup and workflows to funnels, AI agents, SaaS configuration and ongoing support, we handle the technical work so you can focus on growth.</p>
+<p class="lead"><b>Experienced GoHighLevel specialists, not part-timers or beginners learning on your account.</b> We build, automate and manage GoHighLevel for agencies and businesses: CRM, workflows, funnels, AI agents and SaaS Mode.</p>
 <div class="cta-row"><a class="btn btn--orange" href="{BOOK}">Book a consultation <span class="free">— it's free</span> {ic('arrow')}</a><a class="btn btn--ghost" href="#explore-services">Explore our services</a></div>
 <span class="note hand">{SQUIGGLE}free call, clear quote</span>
 <ul class="ticks"><li>{ic('check')}Work inside your own account</li><li>{ic('check')}Scope agreed before we start</li><li>{ic('check')}Tested before handover</li></ul>
+<div class="trp" style="margin-top:18px"><span class="trp-b">{ic('star')}Top Rated Plus on Upwork</span><span>GoHighLevel specialists, not generalists · <a href="/case-studies/">See real client results</a></span></div>
 </div><div class="stage"><i class="dot d1"></i><i class="dot d2"></i><i class="dot d3"></i>{mascot('cat-dashboard','GHL Architects mascot showing a CRM dashboard', eager=True)}
 {chip('c1','phone','#22B455','Missed call texted back','Just now')}{chip('c2','calendar','#7B2FF2','Appointment booked','Thu, 1:00 PM')}
 {chip('c3','star','#F59E0B','New 5-star review','Google')}{chip('c4','dollar','#E5329E','Invoice paid','via text-to-pay')}
