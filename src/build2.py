@@ -490,7 +490,6 @@ def new_features():
     return (f'<section class="lav" id="new-features"><div class="wrap"><div class="head rv"><span class="eyebrow">{ic("spark")}New in GoHighLevel</span>'
             f'<h2 style="margin-top:10px">How to use GoHighLevel&#39;s new AI tools</h2><p>Step-by-step guides for each one, checked against HighLevel&#39;s own help center.</p></div>'
             f'<div class="nfg">{cards}</div>'
-            f'<a class="nfm rv" href="/guides/how-to-use-gohighlevel-meeting-room/"><span class="nfi" style="background:#1E7BFF">{ic("video")}</span><span><b>Also new: Meeting Room</b><small>Video calls inside HighLevel with reusable room links, calendars and recordings. Read the guide →</small></span></a>'
             f'<div class="cta-row" style="justify-content:center;margin-top:26px"><a class="btn btn--orange" href="/services/gohighlevel-vibe-coding/">Want an app built? See vibe coding</a>'
             f'<a class="btn btn--ghost" href="/guides/">All guides</a></div></div></section>')
 
