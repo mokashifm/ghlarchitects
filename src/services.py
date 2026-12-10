@@ -160,6 +160,20 @@ svc(slug="conversation-ai-chatbots", cat="ai", icon="chat", name="Conversation A
     faqs=[("Will it make things up?", "We train it on your content and set clear rules on what it can and can't answer."),
           ("Can my team take over a chat?", "Yes. We set hand-off rules and your team can step in anytime.")])
 
+svc(slug="gohighlevel-ai-studio-new-features", cat="ai", icon="spark", name="AI Studio & New Features",
+    short="Set up GoHighLevel's newest tools: AI Studio, Client App Builder, Creator Studio, Content AI and Meeting Room.",
+    h1="GoHighLevel AI Studio, Client App Builder & new feature setup",
+    intro="HighLevel keeps shipping powerful new tools: AI Studio builds pages from a prompt, Client App Builder creates branded web portals and Android apps, Creator Studio designs posts, ads and short videos, Content AI writes posts, emails and blogs, and Meeting Room runs video calls with AI summaries. We switch them on, set them up properly and connect them to your forms, calendars and workflows so they actually bring in business.",
+    pains=[("You've seen the new features but haven't used them", "They sit in Labs or the sidebar, and nobody on the team has time to learn them."),
+           ("AI output looks generic", "Pages, posts and apps don't match your brand, offer or audience."),
+           ("New tools aren't connected to anything", "A page with no form, an app with no members, a meeting with no follow-up.")],
+    includes=["Turning features on in Labs for the right sub-accounts", "AI Studio pages and sites with working forms and calendars", "Client App Builder portals and Android apps for members", "Creator Studio social posts, ads, flyers and short videos", "Content AI in Social Planner, blogs and emails, in your Brand Voice", "Meeting Room links for calendars, courses, events and webinars", "User permissions for each team member", "Workflows that follow up after every form, booking and meeting"],
+    who=["Agencies who want to offer the new tools to clients", "Coaches and course creators who want a branded app", "Businesses that want content and pages done faster"],
+    faqs=[("Are these features available on every plan?", "Not always. Several are released through Labs and must be turned on first, some are in beta, and HighLevel says Meeting Room is only available to agencies on the $497 plan. We check what your account has before we start."),
+          ("Does AI Studio replace the funnel and website builder?", "No, it adds to it. AI Studio builds pages and simple sites from a prompt, and it can add forms and calendars so the page captures leads and bookings. We review and refine what it creates before anything goes live."),
+          ("Can Client App Builder make a mobile app?", "Yes. HighLevel says it can create branded web portals and Android apps, and generate an installable Android APK from the builder. The apps use your Client Portal, so members, courses and communities carry over."),
+          ("Do these AI tools cost extra?", "Some are usage-based. Creator Studio, for example, is priced by usage, and HighLevel sends usage notifications. We explain the costs in your account before we switch anything on.")])
+
 svc(slug="ai-agent-studio", cat="ai", icon="spark", name="AI Agents & AI Workflows",
     short="Custom AI agents and AI steps inside workflows for content, routing and follow-up.",
     h1="Custom AI agents and AI-powered workflows",
@@ -386,5 +400,5 @@ assert len({s['slug'] for s in S}) == len(S)
 # Services live on the site now. Add a slug here to publish its page.
 LIVE = ["ai-voice-agents", "conversation-ai-chatbots", "workflow-automation", "funnels-landing-pages",
         "gohighlevel-sub-account-setup", "saas-mode-setup", "dedicated-ghl-va", "gohighlevel-a2p-registration", "gohighlevel-integrations",
-        "gohighlevel-troubleshooting", "gohighlevel-email-deliverability", "gohighlevel-snapshot-setup"]
+        "gohighlevel-troubleshooting", "gohighlevel-email-deliverability", "gohighlevel-snapshot-setup", "gohighlevel-ai-studio-new-features"]
 assert all(any(x["slug"] == l for x in S) for l in LIVE)

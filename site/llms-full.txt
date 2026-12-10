@@ -222,6 +222,55 @@ Q: Can my team take over a chat?
 A: Yes. We set hand-off rules and your team can step in anytime.
 
 
+# AI Studio & New Features
+URL: https://ghlarchitects.com/services/gohighlevel-ai-studio-new-features/
+
+## GoHighLevel AI Studio, Client App Builder & new feature setup
+
+HighLevel keeps shipping powerful new tools: AI Studio builds pages from a prompt, Client App Builder creates branded web portals and Android apps, Creator Studio designs posts, ads and short videos, Content AI writes posts, emails and blogs, and Meeting Room runs video calls with AI summaries. We switch them on, set them up properly and connect them to your forms, calendars and workflows so they actually bring in business.
+
+### Common problems
+- You've seen the new features but haven't used them: They sit in Labs or the sidebar, and nobody on the team has time to learn them.
+- AI output looks generic: Pages, posts and apps don't match your brand, offer or audience.
+- New tools aren't connected to anything: A page with no form, an app with no members, a meeting with no follow-up.
+
+### What's included
+- Turning features on in Labs for the right sub-accounts
+- AI Studio pages and sites with working forms and calendars
+- Client App Builder portals and Android apps for members
+- Creator Studio social posts, ads, flyers and short videos
+- Content AI in Social Planner, blogs and emails, in your Brand Voice
+- Meeting Room links for calendars, courses, events and webinars
+- User permissions for each team member
+- Workflows that follow up after every form, booking and meeting
+
+### Who it is for
+- Agencies who want to offer the new tools to clients
+- Coaches and course creators who want a branded app
+- Businesses that want content and pages done faster
+
+### Inside GoHighLevel: what we set up
+- AI Studio (Settings → Labs → AI Studio, then AI Studio in the sidebar): A conversational builder that creates pages and simple sites from a prompt, even using a live URL as layout inspiration. It can add forms and calendars so pages capture leads and bookings.
+- Client App Builder (Labs, at sub-account level): Describe the app and AI builds branded web portals and Android apps on your Client Portal, with member accounts, courses and communities. It can generate an installable Android APK.
+- Creator Studio (Agency Settings → Labs → Sub-Account → Activate Feature): HighLevel's AI design studio. It creates social posts, ads, flyers, images and short videos from a single prompt.
+- Content AI (Social Planner → + New Post → Content AI): Writes social posts, emails, website headlines and blogs. Blog Post AI can search the web in real time and write in multiple languages.
+- Brand Voice (Marketing → Branded Content → Brand Voice): Set once so AI-written content sounds like your business instead of generic AI copy.
+- Meeting Room (Meeting Room in the sub-account): Built-in video calls with a reusable personal link, team rooms, speaker-labeled transcripts and AI meeting summaries. It connects to calendars, courses, events and webinars.
+
+### FAQ
+Q: Are these features available on every plan?
+A: Not always. Several are released through Labs and must be turned on first, some are in beta, and HighLevel says Meeting Room is only available to agencies on the $497 plan. We check what your account has before we start.
+
+Q: Does AI Studio replace the funnel and website builder?
+A: No, it adds to it. AI Studio builds pages and simple sites from a prompt, and it can add forms and calendars so the page captures leads and bookings. We review and refine what it creates before anything goes live.
+
+Q: Can Client App Builder make a mobile app?
+A: Yes. HighLevel says it can create branded web portals and Android apps, and generate an installable Android APK from the builder. The apps use your Client Portal, so members, courses and communities carry over.
+
+Q: Do these AI tools cost extra?
+A: Some are usage-based. Creator Studio, for example, is priced by usage, and HighLevel sends usage notifications. We explain the costs in your account before we switch anything on.
+
+
 # Snapshot Setup & Deployment
 URL: https://ghlarchitects.com/services/gohighlevel-snapshot-setup/
 
@@ -1027,4 +1076,71 @@ A: HighLevel says to contact support with the subject "10DLC Campaign Appeal for
 
 Q: Do toll-free numbers need A2P 10DLC?
 A: No. Toll-free numbers follow a separate toll-free verification process.
+
+
+# New GoHighLevel Features: Meeting Room, AI Studio, Creator Studio, Content AI & Client App Builder
+URL: https://ghlarchitects.com/guides/new-gohighlevel-features/
+Updated: December 8, 2026
+
+HighLevel has added several big features. Some live in the sidebar, others have to be switched on in Labs first. Here is what each one does, where to find it, and how a business can actually use it. Everything below comes from HighLevel's own help center.
+
+## 1. Meeting Room: video calls inside HighLevel
+
+Meeting Room is HighLevel's built-in video conferencing for client calls, team meetings and training. You get a personal room with a permanent, reusable link, team rooms, and integrations with other HighLevel products.
+
+- Start instant meetings without booking an appointment, or give each calendar appointment its own Meeting Room link
+- Speaker-labeled transcripts with timestamps, plus AI meeting summaries
+- Multilingual live transcription, so participants can speak different languages
+- Use it in courses, as an online event location, or for live webinars
+
+Tip: HighLevel says Meeting Room is only available to agencies on the $497 plan, not the $97 or $297 plans.
+
+## 2. AI Studio: build pages from a prompt
+
+AI Studio is a conversational, AI-powered builder for pages and simple websites, made for lead capture, booking and small sites. Turn it on under Settings → Labs → AI Studio, then open AI Studio from the left sidebar.
+
+- Describe the page, for example "a website for a dental clinic with online booking"
+- Use a live URL as inspiration for layout and structure
+- Add forms and calendars so the page collects leads and books appointments, and use the submission to trigger workflows
+- Refine with Visual Edits: double-click text to edit it, or select an element and prompt changes
+- Control access with two permissions: View AI Studio, or View & Manage AI Studio
+
+## 3. Creator Studio: posts, ads and videos from one prompt
+
+Creator Studio is HighLevel's AI design studio. It creates social posts, ads, flyers, images and short videos from a single prompt. It is a Labs feature, so an agency admin turns it on for each sub-account under Agency Settings → Labs → Sub-Account → Activate Feature.
+
+Tip: Creator Studio is usage-based. HighLevel sends usage notifications automatically so you can watch spending before you hit limits.
+
+## 4. Content AI: posts, emails and blogs
+
+Content AI writes social posts, emails, website headlines, blogs and more. In Social Planner, click + New Post and choose Content AI: guided questions help you set the message, goal and call to action for each platform.
+
+- Blog Post AI can search the web in real time before writing, and can create or translate posts in different languages
+- You can rate AI text and images with thumbs up or down in Social Planner, Blogs and the Email Builder
+- Set your Brand Voice under Marketing → Branded Content → Brand Voice so AI content sounds like you
+
+## 5. Client App Builder: branded portals and Android apps
+
+Client App Builder creates branded web portals and Android mobile apps with AI, without code. You describe what you want, AI asks about your business, audience and features, and then builds the design, pages and navigation. It is available in Labs at the sub-account level.
+
+- Apps run on your existing Client Portal: member accounts, courses, communities and supported CRM data
+- Build learning portals, coaching platforms and membership experiences
+- Generate an installable Android APK directly from the builder
+
+## How to get real results from them
+
+New features only pay off when they connect to the rest of your account. Every AI Studio page needs a form or calendar that starts a follow-up workflow. Every Meeting Room call should land in the contact record. Every Client App Builder app needs the right courses, communities and member access. That wiring is where most accounts fall short, and it's what we set up.
+
+## FAQ
+Q: Why can't I see AI Studio, Creator Studio or Client App Builder?
+A: They are Labs features. AI Studio is turned on under Settings → Labs, Creator Studio by an agency admin under Agency Settings → Labs → Sub-Account, and Client App Builder in Labs at the sub-account level.
+
+Q: Is Meeting Room on every plan?
+A: No. HighLevel says it is exclusive to agencies on the $497 plan.
+
+Q: Can Client App Builder make an iPhone app?
+A: HighLevel's article describes branded web portals and Android apps, including an installable Android APK.
+
+Q: Will AI content match my brand?
+A: It gets much closer when you set up Brand Voice first, and when you give clear prompts with your offer, audience and examples.
 

@@ -13,6 +13,7 @@ Social: Facebook: https://www.facebook.com/ghl.architects/ · Instagram: https:/
 - [Funnels & Landing Pages](https://ghlarchitects.com/services/funnels-landing-pages/): GoHighLevel funnel builder for lead, booking, sales and webinar funnels with order forms, upsells, custom domains and split testing. Book a free call.
 - [AI Voice Agents](https://ghlarchitects.com/services/ai-voice-agents/): GoHighLevel AI voice agent setup: answer every call, answer questions from your knowledge base, book appointments and transfer urgent callers. Book a free call.
 - [Conversation AI & Chatbots](https://ghlarchitects.com/services/conversation-ai-chatbots/): GoHighLevel chatbot setup with Conversation AI for SMS, website chat, Facebook, Instagram and WhatsApp that qualifies leads and books calls. Book a free call.
+- [AI Studio & New Features](https://ghlarchitects.com/services/gohighlevel-ai-studio-new-features/): Set up GoHighLevel AI Studio, Client App Builder, Creator Studio, Content AI and Meeting Room, connected to your forms, calendars and workflows.
 - [Snapshot Setup & Deployment](https://ghlarchitects.com/services/gohighlevel-snapshot-setup/): GoHighLevel snapshot creation, loading, sharing and updates for agency and client sub-accounts, with every conflict checked. Book a free consultation.
 - [SaaS Mode Setup](https://ghlarchitects.com/services/saas-mode-setup/): GoHighLevel SaaS mode setup: SaaS Configurator plans, Stripe billing, rebilling, snapshots on signup and a white-label login. Book a free call.
 - [A2P 10DLC Registration](https://ghlarchitects.com/services/gohighlevel-a2p-registration/): Get expert help with GoHighLevel A2P 10DLC registration: Brand and Campaign setup, compliant opt-ins, rejection fixes and resubmission. Book a free call.
@@ -31,6 +32,7 @@ Social: Facebook: https://www.facebook.com/ghl.architects/ · Instagram: https:/
 - [GoHighLevel SaaS Mode Setup Guide: Plans, Stripe, Rebilling and White-Label](https://ghlarchitects.com/guides/gohighlevel-saas-mode-setup-guide/): How to set up GoHighLevel SaaS Mode: the plan you need, Stripe, SaaS Configurator plans, snapshots, rebilling, white-label domain and moving existing clients.
 - [How to Hire the Right GoHighLevel Virtual Assistant](https://ghlarchitects.com/guides/hire-gohighlevel-virtual-assistant/): What a GoHighLevel VA should do, the skills to test, how to give safe access with users and permissions, and the red flags to avoid when hiring a GHL VA.
 - [GoHighLevel A2P Campaign Rejected? Causes and Fixes](https://ghlarchitects.com/guides/gohighlevel-a2p-campaign-rejected/): Why GoHighLevel A2P 10DLC campaigns get rejected and how to fix them: where to find required fixes, the most common error codes, and when to resubmit or create a new campaign.
+- [New GoHighLevel Features: Meeting Room, AI Studio, Creator Studio, Content AI & Client App Builder](https://ghlarchitects.com/guides/new-gohighlevel-features/): What GoHighLevel's newest features do and how to switch them on: Meeting Room, AI Studio, Creator Studio, Content AI and Client App Builder, explained from HighLevel's own help center.
 
 ## Case studies
 

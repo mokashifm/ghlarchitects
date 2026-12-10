@@ -200,6 +200,12 @@ a{color:var(--blue2)}img,svg{display:block}
 .trp a{color:var(--blue2);font-weight:700}
 .csq{margin:10px 0 24px;padding:22px 26px;border-left:4px solid var(--orange);background:var(--lav);border-radius:0 18px 18px 0;font-size:18px;line-height:1.6;color:var(--navy)}
 .csq cite{display:block;margin-top:10px;font-style:normal;font-size:14px;font-weight:700;color:var(--mut)}
+.nfg{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.nf{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px;color:var(--navy);text-decoration:none;transition:transform .2s,box-shadow .2s}
+.nf:hover{transform:translateY(-4px);box-shadow:0 20px 40px -24px rgba(10,21,81,.35)}
+.nfi{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;color:#fff}.nfi svg{width:22px;height:22px}
+.nf h3{font-size:18px;margin:14px 0 6px}.nf p{font-size:14.5px;line-height:1.5;color:var(--mut);margin:0}
+@media(max-width:1100px){.nfg{grid-template-columns:repeat(3,1fr)}}@media(max-width:640px){.nfg{grid-template-columns:1fr 1fr}}@media(max-width:420px){.nfg{grid-template-columns:1fr}}
 .rows{display:grid;gap:90px}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
 .row.flip .art{order:2}
@@ -472,6 +478,18 @@ VA_CMP = ('<section class="lav" id="setup-vs-support"><div class="wrap"><div cla
           '<li>The same specialist every month, who learns your account</li><li>Send tasks as they come up: fixes, updates, new builds</li><li>Client onboarding and new sub-accounts for agencies</li><li>A monthly summary of everything done</li></ul>'
           '<a class="btn btn--orange" href="/book/">Talk about monthly support</a></div></div></div></section>')
 
+NEWF = [('Meeting Room', 'video', '#1E7BFF', 'Video calls inside HighLevel with reusable links, transcripts and AI meeting summaries.'),
+        ('AI Studio', 'spark', '#7B2FF2', 'Pages and simple sites built from a prompt, with forms and calendars that book.'),
+        ('Creator Studio', 'image', '#E5329E', 'Social posts, ads, flyers and short videos from a single prompt.'),
+        ('Content AI', 'pen', '#FF6100', 'Posts, emails and blogs written in your Brand Voice.'),
+        ('Client App Builder', 'phone', '#00A86B', 'Branded member portals and Android apps, built by describing them.')]
+def new_features():
+    cards = ''.join(f'<a class="nf rv" href="/services/gohighlevel-ai-studio-new-features/"><span class="nfi" style="background:{c}">{ic(i) if i in I else ic("spark")}</span><h3>{E(t)}</h3><p>{E(d)}</p></a>' for t, i, c, d in NEWF)
+    return (f'<section class="lav" id="new-features"><div class="wrap"><div class="head rv"><span class="eyebrow">{ic("spark")}New in GoHighLevel</span>'
+            f'<h2 style="margin-top:10px">The newest GoHighLevel features, set up for you</h2><p>HighLevel keeps adding powerful tools. We switch them on, set them up and connect them to your workflows.</p></div>'
+            f'<div class="nfg">{cards}</div><div class="cta-row" style="justify-content:center;margin-top:26px"><a class="btn btn--orange" href="/services/gohighlevel-ai-studio-new-features/">See how we set them up</a>'
+            f'<a class="btn btn--ghost" href="/guides/new-gohighlevel-features/">Read the guide</a></div></div></section>')
+
 def chat_demo():
     tabs = ''.join(f'<button class="cd-tab{" on" if i == 0 else ""}" type="button" role="tab" aria-selected="{"true" if i == 0 else "false"}">{t}</button>' for i, t in enumerate(['Website chat', 'Instagram DM', 'SMS']))
     return (f'<div class="cdemo" aria-label="Example AI chat conversation"><div class="cd-card">'
@@ -578,7 +596,7 @@ def _mega_nav():
                 f'<div class="mega" id="mm-{key}"><div class="wrap"><div class="mh"><b>{head}</b><a href="{allurl}">{alltxt} {ic("arrow")}</a></div><div class="mgrid {cls}">{items}</div></div></div></div>')
     GICON = {'gohighlevel-sub-account-setup': ('settings', 'Sub-account setup'), 'workflow-automation': ('workflow', 'Workflows'),
              'funnels-landing-pages': ('funnel', 'Funnels'), 'ai-voice-agents': ('phone', 'AI voice agents'),
-             'conversation-ai-chatbots': ('chat', 'Conversation AI'), 'saas-mode-setup': ('cloud', 'SaaS Mode'), 'dedicated-ghl-va': ('team', 'Team & VA'), 'gohighlevel-a2p-registration': ('shield', 'A2P & SMS')}
+             'conversation-ai-chatbots': ('chat', 'Conversation AI'), 'saas-mode-setup': ('cloud', 'SaaS Mode'), 'dedicated-ghl-va': ('team', 'Team & VA'), 'gohighlevel-a2p-registration': ('shield', 'A2P & SMS'), 'gohighlevel-ai-studio-new-features': ('spark', 'New AI features')}
     SVCN = {x['slug']: x for x in S}
     def gitem(g):
         icn = GICON.get(g['service'], ('book', ''))[0]
@@ -606,9 +624,9 @@ def _mega_nav():
             + '<a href="/#demo">What we build</a><a href="/about/">About</a><span class="nsep" aria-hidden="true"></span>')
 
 GCOL = {'gohighlevel-sub-account-setup': '#0075E3', 'workflow-automation': '#7B4DFF', 'funnels-landing-pages': '#FF6100',
-        'ai-voice-agents': '#E5266B', 'conversation-ai-chatbots': '#00A86B', 'saas-mode-setup': '#0AA3C2', 'dedicated-ghl-va': '#F2A100', 'gohighlevel-a2p-registration': '#4C6EF5'}
+        'ai-voice-agents': '#E5266B', 'conversation-ai-chatbots': '#00A86B', 'saas-mode-setup': '#0AA3C2', 'dedicated-ghl-va': '#F2A100', 'gohighlevel-a2p-registration': '#4C6EF5', 'gohighlevel-ai-studio-new-features': '#C2255C'}
 GICON_ALL = {'gohighlevel-sub-account-setup': 'settings', 'workflow-automation': 'workflow', 'funnels-landing-pages': 'funnel',
-             'ai-voice-agents': 'phone', 'conversation-ai-chatbots': 'chat', 'saas-mode-setup': 'cloud', 'dedicated-ghl-va': 'team', 'gohighlevel-a2p-registration': 'shield'}
+             'ai-voice-agents': 'phone', 'conversation-ai-chatbots': 'chat', 'saas-mode-setup': 'cloud', 'dedicated-ghl-va': 'team', 'gohighlevel-a2p-registration': 'shield', 'gohighlevel-ai-studio-new-features': 'spark'}
 
 OG_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'assets', 'og')
 def og_tags(path, title):
@@ -769,7 +787,7 @@ def build():
 <ul><li><span class="ic-w">{ic('check')}</span>Dedicated GHL VA</li><li><span class="ic-w">{ic('check')}</span>Builds, fixes and daily tasks</li><li><span class="ic-w">{ic('check')}</span>Monthly summary of work</li></ul>
 <a class="btn btn--navy" href="/services/dedicated-ghl-va/">Explore support {ic('arrow')}</a></div></div>
 </div></div></section>
-<section id="explore-services"><div class="wrap"><div class="head rv"><span class="eyebrow">{ic('layers')}All services</span><h2 style="margin-top:10px">Professional GoHighLevel services for agencies &amp; businesses</h2><p>Pick exactly what you need. Every service has its own page.</p></div>{tabs}{grid}</div></section>
+<section id="explore-services"><div class="wrap"><div class="head rv"><span class="eyebrow">{ic('layers')}All services</span><h2 style="margin-top:10px">Professional GoHighLevel services for agencies &amp; businesses</h2><p>Pick exactly what you need. Every service has its own page.</p></div>{tabs}{grid}</div></section>{new_features()}
 <section class="cream" id="how"><div class="wrap"><div class="head rv"><span class="eyebrow">{ic('rocket')}How it works</span><h2 style="margin-top:10px">From first call to launch</h2></div>{steps_html()}</div></section>
 <section><div class="wrap"><div class="head rv"><span class="eyebrow">{ic('team')}Who we work with</span><h2 style="margin-top:10px">Built for businesses and the agencies that serve them</h2></div>
 <div class="whos">

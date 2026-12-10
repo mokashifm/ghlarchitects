@@ -188,4 +188,14 @@ GHL = {
   ('Webhooks and integrations', 'Workflow triggers and actions', 'Inbound Webhook and Custom Webhook steps checked for the right URL, method, headers and data.'),
  ],
  'docs': []},
+'gohighlevel-ai-studio-new-features': {
+ 'feat': [
+  ('AI Studio', 'Settings → Labs → AI Studio, then AI Studio in the sidebar', 'A conversational builder that creates pages and simple sites from a prompt, even using a live URL as layout inspiration. It can add forms and calendars so pages capture leads and bookings.'),
+  ('Client App Builder', 'Labs, at sub-account level', 'Describe the app and AI builds branded web portals and Android apps on your Client Portal, with member accounts, courses and communities. It can generate an installable Android APK.'),
+  ('Creator Studio', 'Agency Settings → Labs → Sub-Account → Activate Feature', 'HighLevel\'s AI design studio. It creates social posts, ads, flyers, images and short videos from a single prompt.'),
+  ('Content AI', 'Social Planner → + New Post → Content AI', 'Writes social posts, emails, website headlines and blogs. Blog Post AI can search the web in real time and write in multiple languages.'),
+  ('Brand Voice', 'Marketing → Branded Content → Brand Voice', 'Set once so AI-written content sounds like your business instead of generic AI copy.'),
+  ('Meeting Room', 'Meeting Room in the sub-account', 'Built-in video calls with a reusable personal link, team rooms, speaker-labeled transcripts and AI meeting summaries. It connects to calendars, courses, events and webinars.'),
+ ],
+ 'docs': []},
 }
