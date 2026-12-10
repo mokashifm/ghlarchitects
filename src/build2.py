@@ -720,6 +720,21 @@ def demo_cards():
 def build():
     if os.path.isdir(OUT): shutil.rmtree(OUT)
     shutil.copytree(os.path.join(os.path.dirname(__file__), 'assets'), os.path.join(OUT, 'assets'))
+    # Redirects for likely old or guessed URLs (Cloudflare static assets _redirects)
+    R = [('/contact', '/book/'), ('/contact-us', '/book/'), ('/book-a-call', '/book/'), ('/booking', '/book/'), ('/schedule', '/book/'),
+         ('/about-us', '/about/'), ('/blog', '/guides/'), ('/blog/*', '/guides/'), ('/guide', '/guides/'), ('/service', '/services/'),
+         ('/privacy', '/privacy-policy/'), ('/terms-of-service', '/terms/'), ('/terms-and-conditions', '/terms/'), ('/case-study', '/case-studies/'),
+         ('/home', '/'),
+         ('/services/a2p-10dlc-registration', '/services/gohighlevel-a2p-registration/'), ('/services/ghl-a2p-registration', '/services/gohighlevel-a2p-registration/'),
+         ('/services/api-integrations', '/services/gohighlevel-integrations/'), ('/services/ghl-integrations', '/services/gohighlevel-integrations/'),
+         ('/services/email-deliverability', '/services/gohighlevel-email-deliverability/'), ('/services/ghl-email-deliverability', '/services/gohighlevel-email-deliverability/'),
+         ('/services/snapshot-creation', '/services/gohighlevel-snapshot-setup/'), ('/services/ghl-snapshot-setup', '/services/gohighlevel-snapshot-setup/'),
+         ('/services/audit-troubleshooting', '/services/gohighlevel-troubleshooting/'), ('/services/ghl-troubleshooting', '/services/gohighlevel-troubleshooting/')]
+    lines = []
+    for a, b in R:
+        lines.append(f'{a} {b} 301')
+        if not a.endswith('*') and '.' not in a: lines.append(f'{a}/ {b} 301')
+    with open(os.path.join(OUT, '_redirects'), 'w') as f: f.write('\n'.join(lines) + '\n')
     tabs = '<div class="tabs" role="toolbar" aria-label="Filter services"><button class="tab" data-cat="all" aria-pressed="true">All services</button>' + ''.join(
         f'<button class="tab" data-cat="{k}" aria-pressed="false">{E(l)}</button>' for k, l, _ in CATS) + '</div>'
     grid = '<div class="grid" id="explore">' + ''.join(card(s) for s in S) + '</div>'
