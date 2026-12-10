@@ -217,6 +217,19 @@ a{color:var(--blue2)}img,svg{display:block}
 .btrack img{height:110px;width:auto;transition:transform .2s}.btrack img:hover{transform:scale(1.08)}
 @media(max-width:600px){.btrack img{height:84px}.btrack{gap:28px;padding-right:28px}}
 @media(prefers-reduced-motion:reduce){.btrack{animation:none;flex-wrap:wrap;width:auto;justify-content:center}}
+.pfam{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.pain{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px}
+.pi{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:#FFECEF;color:#E5326B}.pi svg{width:21px;height:21px}
+.pain h3{font-size:18px;margin:14px 0 6px;color:var(--navy)}.pain p{font-size:15px;line-height:1.5;color:var(--mut);margin:0}
+.stakes{max-width:760px;margin:26px auto 0;text-align:center;font-size:18px;font-weight:700;color:var(--navy)}
+.proofq{max-width:760px;margin:24px auto 22px;background:var(--lav);border-radius:20px;padding:22px 26px;text-align:center}
+.proofq blockquote{margin:0;font-size:19px;line-height:1.5;color:var(--navy);font-weight:600}
+.proofq figcaption{margin-top:10px;font-size:14px;color:var(--mut)}.proofq .pq-stars{display:inline;color:#F59E0B;letter-spacing:2px;margin-right:6px}.proofq a{color:var(--blue2);font-weight:700}
+.wins{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:980px;margin:0 auto}
+.win{display:flex;gap:14px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px}
+.wi{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#E8F8EE;color:#16A34A}.wi svg{width:20px;height:20px}
+.win h3{font-size:18px;margin:0 0 4px;color:var(--navy)}.win p{margin:0;font-size:15px;line-height:1.5;color:var(--mut)}
+@media(max-width:980px){.pfam{grid-template-columns:1fr 1fr}}@media(max-width:640px){.pfam,.wins{grid-template-columns:1fr}}
 .rows{display:grid;gap:90px}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
 .row.flip .art{order:2}
@@ -501,6 +514,30 @@ def new_features():
             f'<div class="nfg">{cards}</div>'
             f'<div class="cta-row" style="justify-content:center;margin-top:26px"><a class="btn btn--orange" href="/services/gohighlevel-vibe-coding/">Want an app built? See vibe coding</a>'
             f'<a class="btn btn--ghost" href="/guides/">All guides</a></div></div></section>')
+
+PAINS = [('clock', 'Leads go cold', 'New leads wait hours for a reply. By then they\'ve booked someone else.'),
+         ('workflow', 'Nobody knows how it works', 'Workflows built by different people over time. Nobody is sure what fires when.'),
+         ('alert', 'Things break quietly', 'Texts fail, emails land in spam, a form stops saving. You find out weeks later.'),
+         ('team', 'Too much done by hand', 'Your team copies data, sends reminders and chases invoices manually.')]
+WINS = [('Every lead answered in seconds', 'Calls, forms, chats and DMs get an instant reply, day or night.'),
+        ('Follow-up that never forgets', 'Bookings, reminders and nurture run on their own, exactly as planned.'),
+        ('One clear view of the business', 'Every contact, deal and conversation in one place, with pipelines you can trust.'),
+        ('Your team back on real work', 'The system does the repetitive work, so people focus on clients and sales.')]
+def problem_section():
+    cards = ''.join(f'<div class="pain rv"><span class="pi">{ic(i) if i in I else ic("x")}</span><h3>{E(t)}</h3><p>{E(d)}</p></div>' for i, t, d in PAINS)
+    return (f'<section id="sound-familiar"><div class="wrap"><div class="head rv"><span class="eyebrow">{ic("search")}Sound familiar?</span>'
+            f'<h2 style="margin-top:10px">Your GoHighLevel should be making money,<br>not giving you headaches.</h2>'
+            f'<p>Most accounts we see have the same problems. None of them are your fault, and all of them can be fixed.</p></div>'
+            f'<div class="pfam">{cards}</div>'
+            f'<p class="stakes rv">Every week it stays this way, you pay for leads you never follow up, and your team spends hours on work the system should do.</p>'
+            f'<figure class="proofq rv"><blockquote>&ldquo;Within a short amount of time, he pointed out what wasn&#39;t working and set up a smooth, reliable system that now works flawlessly.&rdquo;</blockquote>'
+            f'<figcaption><span class="pq-stars">★★★★★</span> Client review on Upwork · <a href="/case-studies/gohighlevel-cold-calling-system/">Read the case study</a></figcaption></figure>'
+            f'<div class="cta-row" style="justify-content:center"><a class="btn btn--ghost" href="#demo">See what we build instead {ic("arrow")}</a></div></div></section>')
+def success_section():
+    items = ''.join(f'<div class="win rv"><span class="wi">{ic("check")}</span><div><h3>{E(t)}</h3><p>{E(d)}</p></div></div>' for t, d in WINS)
+    return (f'<section class="lav" id="after"><div class="wrap"><div class="head rv"><span class="eyebrow">{ic("star")}After we build it</span>'
+            f'<h2 style="margin-top:10px">What changes when your system is built right</h2></div><div class="wins">{items}</div>'
+            f'<div class="cta-row" style="justify-content:center;margin-top:26px"><a class="btn btn--orange" href="{BOOK}">Book a free consultation {ic("arrow")}</a></div></div></section>')
 
 def chat_demo():
     tabs = ''.join(f'<button class="cd-tab{" on" if i == 0 else ""}" type="button" role="tab" aria-selected="{"true" if i == 0 else "false"}">{t}</button>' for i, t in enumerate(['Website chat', 'Instagram DM', 'SMS']))
@@ -792,6 +829,7 @@ def build():
 {chip('c3','star','#F59E0B','New 5-star review','Google')}{chip('c4','dollar','#E5329E','Invoice paid','via text-to-pay')}
 </div></div></section>
 {marquee()}
+{problem_section()}
 <section class="dark" id="demo"><div class="wrap"><div class="head rv"><h2><span class="hand">Demo</span> What we build for you</h2><p>Real GoHighLevel systems, working day and night.</p></div>{demo_cards()}</div></section>
 {showcase()}
 {automations()}
@@ -811,6 +849,7 @@ def build():
 </div></div></section>
 <section id="explore-services"><div class="wrap"><div class="head rv"><span class="eyebrow">{ic('layers')}All services</span><h2 style="margin-top:10px">Professional GoHighLevel services for agencies &amp; businesses</h2><p>Pick exactly what you need. Every service has its own page.</p></div>{tabs}{grid}</div></section>{new_features()}
 <section class="cream" id="how"><div class="wrap"><div class="head rv"><span class="eyebrow">{ic('rocket')}How it works</span><h2 style="margin-top:10px">From first call to launch</h2></div>{steps_html()}</div></section>
+{success_section()}
 <section><div class="wrap"><div class="head rv"><span class="eyebrow">{ic('team')}Who we work with</span><h2 style="margin-top:10px">Built for businesses and the agencies that serve them</h2></div>
 <div class="whos">
 <div class="whoc rv" style="background:var(--sky)">{ic('user')}<h3>Business owners</h3><p>Leads captured, followed up and booked without doing it all by hand. We set it up and keep it running.</p></div>
