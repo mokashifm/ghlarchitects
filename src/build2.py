@@ -930,6 +930,9 @@ def build():
 <p class="lead">The page you're looking for doesn't exist. Try our services or book a call.</p><div class="cta-row"><a class="btn btn--orange" href="/services/">See services {ic('arrow')}</a><a class="btn btn--ghost" href="/">Home</a></div></div>
 <div class="stage" style="min-height:320px">{mascot('cat-wave','GHL Architects mascot waving', eager=True)}</div></div></section>''' + footer(False))
     os.replace(os.path.join(OUT, '404', 'index.html'), os.path.join(OUT, '404.html')); os.rmdir(os.path.join(OUT, '404'))
+    _p = os.path.join(OUT, '404.html'); _h = open(_p).read()
+    _h = re.sub(r'<link rel="canonical"[^>]*>', '', _h); _h = re.sub(r'<meta property="og:url"[^>]*>', '', _h)
+    open(_p, 'w').write(_h)
     urls = ['/', '/services/', '/book/', '/guides/', '/about/', '/case-studies/', '/privacy-policy/', '/terms/'] + [f'/case-studies/{c["slug"]}/' for c in CASES] + [f'/guides/{g["slug"]}/' for g in GUIDES] + [f'/services/{s["slug"]}/' for s in S]
     # ---- llms.txt (llmstxt.org format) and llms-full.txt for AI tools
     SVCS = [x for x in S]
