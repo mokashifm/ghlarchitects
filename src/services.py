@@ -160,19 +160,20 @@ svc(slug="conversation-ai-chatbots", cat="ai", icon="chat", name="Conversation A
     faqs=[("Will it make things up?", "We train it on your content and set clear rules on what it can and can't answer."),
           ("Can my team take over a chat?", "Yes. We set hand-off rules and your team can step in anytime.")])
 
-svc(slug="gohighlevel-ai-studio-new-features", cat="ai", icon="spark", name="AI Studio & New Features",
-    short="Set up GoHighLevel's newest tools: AI Studio, Client App Builder, Creator Studio, Content AI and Meeting Room.",
-    h1="GoHighLevel AI Studio, Client App Builder & new feature setup",
-    intro="HighLevel keeps shipping powerful new tools: AI Studio builds pages from a prompt, Client App Builder creates branded web portals and Android apps, Creator Studio designs posts, ads and short videos, Content AI writes posts, emails and blogs, and Meeting Room runs video calls with AI summaries. We switch them on, set them up properly and connect them to your forms, calendars and workflows so they actually bring in business.",
-    pains=[("You've seen the new features but haven't used them", "They sit in Labs or the sidebar, and nobody on the team has time to learn them."),
-           ("AI output looks generic", "Pages, posts and apps don't match your brand, offer or audience."),
-           ("New tools aren't connected to anything", "A page with no form, an app with no members, a meeting with no follow-up.")],
-    includes=["Turning features on in Labs for the right sub-accounts", "AI Studio pages and sites with working forms and calendars", "Client App Builder portals and Android apps for members", "Creator Studio social posts, ads, flyers and short videos", "Content AI in Social Planner, blogs and emails, in your Brand Voice", "Meeting Room links for calendars, courses, events and webinars", "User permissions for each team member", "Workflows that follow up after every form, booking and meeting"],
-    who=["Agencies who want to offer the new tools to clients", "Coaches and course creators who want a branded app", "Businesses that want content and pages done faster"],
-    faqs=[("Are these features available on every plan?", "Not always. Several are released through Labs and must be turned on first, some are in beta, and HighLevel says Meeting Room is only available to agencies on the $497 plan. We check what your account has before we start."),
-          ("Does AI Studio replace the funnel and website builder?", "No, it adds to it. AI Studio builds pages and simple sites from a prompt, and it can add forms and calendars so the page captures leads and bookings. We review and refine what it creates before anything goes live."),
-          ("Can Client App Builder make a mobile app?", "Yes. HighLevel says it can create branded web portals and Android apps, and generate an installable Android APK from the builder. The apps use your Client Portal, so members, courses and communities carry over."),
-          ("Do these AI tools cost extra?", "Some are usage-based. Creator Studio, for example, is priced by usage, and HighLevel sends usage notifications. We explain the costs in your account before we switch anything on.")])
+svc(slug="gohighlevel-vibe-coding", cat="ai", icon="spark", name="Vibe Coding: AI Apps & Sites",
+    short="Custom web apps, member portals, Android apps and AI websites, built with HighLevel's vibe coding tools.",
+    h1="GoHighLevel vibe coding: custom apps and AI websites, built for you",
+    intro="HighLevel now lets you build software by describing it. Client App Builder turns a description into a branded web portal or Android app on your Client Portal, and AI Studio builds websites, booking flows and surveys from a prompt. We plan the app, write the prompts, refine every screen, connect it to your CRM, forms, calendars and workflows, and publish it on your domain.",
+    pains=[("You want an app but not a dev team", "A client portal, member app or booking tool feels like a big, expensive software project."),
+           ("Your AI builds look half-finished", "Generic layouts, pages that link nowhere, forms that don't save to the CRM."),
+           ("You don't know the limits", "What works on web vs Android, what needs a new APK, and what HighLevel doesn't support yet.")],
+    includes=["App plan: pages, members, data and access", "Client App Builder web portals on your domain", "Android apps with your icon, splash screen and signed APK", "AI Studio websites, booking flows and multi-step surveys", "Custom Objects for data your members submit", "Forms connected to your CRM and workflows", "Calendars connected for real bookings", "Testing on desktop, tablet and mobile before launch"],
+    who=["Coaches, course creators and communities", "Agencies that want a branded client portal", "Service businesses that want a booking app or AI-built site"],
+    faqs=[("What is vibe coding in GoHighLevel?", "It's building by description. In Client App Builder, HighLevel calls it Describe It Instead: AI generates custom pages, layouts and navigation from what you describe. AI Studio does the same for websites and booking flows."),
+          ("Can you build an iPhone app?", "Not yet. HighLevel currently supports web apps and Android apps delivered as a signed APK. iOS and App Store or Google Play publishing aren't available."),
+          ("Will the app use my existing courses and members?", "Yes. Apps run on your HighLevel Client Portal, so member accounts, courses, communities, appointments and supported CRM data are available."),
+          ("Can you add payments?", "Payments use HighLevel invoices. Custom checkout, custom server code and outside databases aren't supported in Client App Builder."),
+          ("How many apps can one account have?", "HighLevel allows 5 apps per sub-account, web and mobile combined, and up to 10 custom domains per web app.")])
 
 svc(slug="ai-agent-studio", cat="ai", icon="spark", name="AI Agents & AI Workflows",
     short="Custom AI agents and AI steps inside workflows for content, routing and follow-up.",
@@ -400,5 +401,5 @@ assert len({s['slug'] for s in S}) == len(S)
 # Services live on the site now. Add a slug here to publish its page.
 LIVE = ["ai-voice-agents", "conversation-ai-chatbots", "workflow-automation", "funnels-landing-pages",
         "gohighlevel-sub-account-setup", "saas-mode-setup", "dedicated-ghl-va", "gohighlevel-a2p-registration", "gohighlevel-integrations",
-        "gohighlevel-troubleshooting", "gohighlevel-email-deliverability", "gohighlevel-snapshot-setup", "gohighlevel-ai-studio-new-features"]
+        "gohighlevel-troubleshooting", "gohighlevel-email-deliverability", "gohighlevel-snapshot-setup", "gohighlevel-vibe-coding"]
 assert all(any(x["slug"] == l for x in S) for l in LIVE)

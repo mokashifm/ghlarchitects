@@ -36,7 +36,7 @@ SEO = {
  'gohighlevel-snapshot-setup': ('GoHighLevel Snapshot Setup & Deployment | GHL Architects',
    'GoHighLevel snapshot creation, loading, sharing and updates for agency and client sub-accounts, with every conflict checked. Book a free consultation.',
    'GoHighLevel snapshot setup, customization & deployment'),
- 'gohighlevel-ai-studio-new-features': ('GoHighLevel AI Studio & Client App Builder Setup | GHL Architects',
-   'Set up GoHighLevel AI Studio, Client App Builder, Creator Studio, Content AI and Meeting Room, connected to your forms, calendars and workflows.',
-   'GoHighLevel AI Studio, Client App Builder & new feature setup'),
+ 'gohighlevel-vibe-coding': ('GoHighLevel Vibe Coding: Custom Apps & AI Sites | GHL Architects',
+   'GoHighLevel vibe coding done for you: branded web portals and Android apps with Client App Builder, and AI websites with AI Studio, connected to your CRM.',
+   'GoHighLevel vibe coding: custom apps and AI websites, built for you'),
 }

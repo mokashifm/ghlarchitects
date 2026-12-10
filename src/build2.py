@@ -200,12 +200,14 @@ a{color:var(--blue2)}img,svg{display:block}
 .trp a{color:var(--blue2);font-weight:700}
 .csq{margin:10px 0 24px;padding:22px 26px;border-left:4px solid var(--orange);background:var(--lav);border-radius:0 18px 18px 0;font-size:18px;line-height:1.6;color:var(--navy)}
 .csq cite{display:block;margin-top:10px;font-style:normal;font-size:14px;font-weight:700;color:var(--mut)}
-.nfg{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.nfg{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.nfm{display:flex;align-items:center;gap:14px;max-width:760px;margin:18px auto 0;background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 20px;color:var(--navy);text-decoration:none}
+.nfm b{display:block;font-size:17px}.nfm small{display:block;font-size:14.5px;color:var(--mut);margin-top:2px}.nfm .nfi{flex:none}
 .nf{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px;color:var(--navy);text-decoration:none;transition:transform .2s,box-shadow .2s}
 .nf:hover{transform:translateY(-4px);box-shadow:0 20px 40px -24px rgba(10,21,81,.35)}
 .nfi{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;color:#fff}.nfi svg{width:22px;height:22px}
 .nf h3{font-size:18px;margin:14px 0 6px}.nf p{font-size:14.5px;line-height:1.5;color:var(--mut);margin:0}
-@media(max-width:1100px){.nfg{grid-template-columns:repeat(3,1fr)}}@media(max-width:640px){.nfg{grid-template-columns:1fr 1fr}}@media(max-width:420px){.nfg{grid-template-columns:1fr}}
+@media(max-width:1100px){.nfg{grid-template-columns:repeat(2,1fr)}}@media(max-width:640px){.nfg{grid-template-columns:1fr 1fr}}@media(max-width:420px){.nfg{grid-template-columns:1fr}}
 .rows{display:grid;gap:90px}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
 .row.flip .art{order:2}
@@ -478,17 +480,19 @@ VA_CMP = ('<section class="lav" id="setup-vs-support"><div class="wrap"><div cla
           '<li>The same specialist every month, who learns your account</li><li>Send tasks as they come up: fixes, updates, new builds</li><li>Client onboarding and new sub-accounts for agencies</li><li>A monthly summary of everything done</li></ul>'
           '<a class="btn btn--orange" href="/book/">Talk about monthly support</a></div></div></div></section>')
 
-NEWF = [('Meeting Room', 'video', '#1E7BFF', 'Video calls inside HighLevel with reusable links, transcripts and AI meeting summaries.'),
-        ('AI Studio', 'spark', '#7B2FF2', 'Pages and simple sites built from a prompt, with forms and calendars that book.'),
+NEWF = [('AI Studio', 'spark', '#7B2FF2', 'Build pages and simple sites from a prompt, with forms and calendars that book.'),
         ('Creator Studio', 'image', '#E5329E', 'Social posts, ads, flyers and short videos from a single prompt.'),
-        ('Content AI', 'pen', '#FF6100', 'Posts, emails and blogs written in your Brand Voice.'),
+        ('Content AI', 'pen', '#FF6100', 'Social posts and SEO blogs written in your Brand Voice.'),
         ('Client App Builder', 'phone', '#00A86B', 'Branded member portals and Android apps, built by describing them.')]
 def new_features():
-    cards = ''.join(f'<a class="nf rv" href="/services/gohighlevel-ai-studio-new-features/"><span class="nfi" style="background:{c}">{ic(i) if i in I else ic("spark")}</span><h3>{E(t)}</h3><p>{E(d)}</p></a>' for t, i, c, d in NEWF)
+    NG = {'Meeting Room': 'meeting-room', 'AI Studio': 'ai-studio', 'Creator Studio': 'creator-studio', 'Content AI': 'content-ai', 'Client App Builder': 'client-app-builder'}
+    cards = ''.join(f'<a class="nf rv" href="/guides/how-to-use-gohighlevel-{NG[t]}/"><span class="nfi" style="background:{c}">{ic(i) if i in I else ic("spark")}</span><h3>{E(t)}</h3><p>{E(d)}</p></a>' for t, i, c, d in NEWF)
     return (f'<section class="lav" id="new-features"><div class="wrap"><div class="head rv"><span class="eyebrow">{ic("spark")}New in GoHighLevel</span>'
-            f'<h2 style="margin-top:10px">The newest GoHighLevel features, set up for you</h2><p>HighLevel keeps adding powerful tools. We switch them on, set them up and connect them to your workflows.</p></div>'
-            f'<div class="nfg">{cards}</div><div class="cta-row" style="justify-content:center;margin-top:26px"><a class="btn btn--orange" href="/services/gohighlevel-ai-studio-new-features/">See how we set them up</a>'
-            f'<a class="btn btn--ghost" href="/guides/new-gohighlevel-features/">Read the guide</a></div></div></section>')
+            f'<h2 style="margin-top:10px">How to use GoHighLevel&#39;s new AI tools</h2><p>Step-by-step guides for each one, checked against HighLevel&#39;s own help center.</p></div>'
+            f'<div class="nfg">{cards}</div>'
+            f'<a class="nfm rv" href="/guides/how-to-use-gohighlevel-meeting-room/"><span class="nfi" style="background:#1E7BFF">{ic("video")}</span><span><b>Also new: Meeting Room</b><small>Video calls inside HighLevel with reusable room links, calendars and recordings. Read the guide →</small></span></a>'
+            f'<div class="cta-row" style="justify-content:center;margin-top:26px"><a class="btn btn--orange" href="/services/gohighlevel-vibe-coding/">Want an app built? See vibe coding</a>'
+            f'<a class="btn btn--ghost" href="/guides/">All guides</a></div></div></section>')
 
 def chat_demo():
     tabs = ''.join(f'<button class="cd-tab{" on" if i == 0 else ""}" type="button" role="tab" aria-selected="{"true" if i == 0 else "false"}">{t}</button>' for i, t in enumerate(['Website chat', 'Instagram DM', 'SMS']))
@@ -596,7 +600,7 @@ def _mega_nav():
                 f'<div class="mega" id="mm-{key}"><div class="wrap"><div class="mh"><b>{head}</b><a href="{allurl}">{alltxt} {ic("arrow")}</a></div><div class="mgrid {cls}">{items}</div></div></div></div>')
     GICON = {'gohighlevel-sub-account-setup': ('settings', 'Sub-account setup'), 'workflow-automation': ('workflow', 'Workflows'),
              'funnels-landing-pages': ('funnel', 'Funnels'), 'ai-voice-agents': ('phone', 'AI voice agents'),
-             'conversation-ai-chatbots': ('chat', 'Conversation AI'), 'saas-mode-setup': ('cloud', 'SaaS Mode'), 'dedicated-ghl-va': ('team', 'Team & VA'), 'gohighlevel-a2p-registration': ('shield', 'A2P & SMS'), 'gohighlevel-ai-studio-new-features': ('spark', 'New AI features')}
+             'conversation-ai-chatbots': ('chat', 'Conversation AI'), 'saas-mode-setup': ('cloud', 'SaaS Mode'), 'dedicated-ghl-va': ('team', 'Team & VA'), 'gohighlevel-a2p-registration': ('shield', 'A2P & SMS'), 'gohighlevel-vibe-coding': ('spark', 'New AI tools')}
     SVCN = {x['slug']: x for x in S}
     def gitem(g):
         icn = GICON.get(g['service'], ('book', ''))[0]
@@ -624,9 +628,9 @@ def _mega_nav():
             + '<a href="/#demo">What we build</a><a href="/about/">About</a><span class="nsep" aria-hidden="true"></span>')
 
 GCOL = {'gohighlevel-sub-account-setup': '#0075E3', 'workflow-automation': '#7B4DFF', 'funnels-landing-pages': '#FF6100',
-        'ai-voice-agents': '#E5266B', 'conversation-ai-chatbots': '#00A86B', 'saas-mode-setup': '#0AA3C2', 'dedicated-ghl-va': '#F2A100', 'gohighlevel-a2p-registration': '#4C6EF5', 'gohighlevel-ai-studio-new-features': '#C2255C'}
+        'ai-voice-agents': '#E5266B', 'conversation-ai-chatbots': '#00A86B', 'saas-mode-setup': '#0AA3C2', 'dedicated-ghl-va': '#F2A100', 'gohighlevel-a2p-registration': '#4C6EF5', 'gohighlevel-vibe-coding': '#C2255C'}
 GICON_ALL = {'gohighlevel-sub-account-setup': 'settings', 'workflow-automation': 'workflow', 'funnels-landing-pages': 'funnel',
-             'ai-voice-agents': 'phone', 'conversation-ai-chatbots': 'chat', 'saas-mode-setup': 'cloud', 'dedicated-ghl-va': 'team', 'gohighlevel-a2p-registration': 'shield', 'gohighlevel-ai-studio-new-features': 'spark'}
+             'ai-voice-agents': 'phone', 'conversation-ai-chatbots': 'chat', 'saas-mode-setup': 'cloud', 'dedicated-ghl-va': 'team', 'gohighlevel-a2p-registration': 'shield', 'gohighlevel-vibe-coding': 'spark'}
 
 OG_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'assets', 'og')
 def og_tags(path, title):
@@ -747,7 +751,8 @@ def build():
          ('/services/api-integrations', '/services/gohighlevel-integrations/'), ('/services/ghl-integrations', '/services/gohighlevel-integrations/'),
          ('/services/email-deliverability', '/services/gohighlevel-email-deliverability/'), ('/services/ghl-email-deliverability', '/services/gohighlevel-email-deliverability/'),
          ('/services/snapshot-creation', '/services/gohighlevel-snapshot-setup/'), ('/services/ghl-snapshot-setup', '/services/gohighlevel-snapshot-setup/'),
-         ('/services/audit-troubleshooting', '/services/gohighlevel-troubleshooting/'), ('/services/ghl-troubleshooting', '/services/gohighlevel-troubleshooting/')]
+         ('/services/audit-troubleshooting', '/services/gohighlevel-troubleshooting/'),
+         ('/services/gohighlevel-ai-studio-new-features', '/services/gohighlevel-vibe-coding/'), ('/guides/new-gohighlevel-features', '/guides/'), ('/services/ghl-troubleshooting', '/services/gohighlevel-troubleshooting/')]
     lines = []
     for a, b in R:
         lines.append(f'{a} {b} 301')

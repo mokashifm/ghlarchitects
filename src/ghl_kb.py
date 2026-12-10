@@ -188,14 +188,14 @@ GHL = {
   ('Webhooks and integrations', 'Workflow triggers and actions', 'Inbound Webhook and Custom Webhook steps checked for the right URL, method, headers and data.'),
  ],
  'docs': []},
-'gohighlevel-ai-studio-new-features': {
+'gohighlevel-vibe-coding': {
  'feat': [
-  ('AI Studio', 'Settings → Labs → AI Studio, then AI Studio in the sidebar', 'A conversational builder that creates pages and simple sites from a prompt, even using a live URL as layout inspiration. It can add forms and calendars so pages capture leads and bookings.'),
-  ('Client App Builder', 'Labs, at sub-account level', 'Describe the app and AI builds branded web portals and Android apps on your Client Portal, with member accounts, courses and communities. It can generate an installable Android APK.'),
-  ('Creator Studio', 'Agency Settings → Labs → Sub-Account → Activate Feature', 'HighLevel\'s AI design studio. It creates social posts, ads, flyers, images and short videos from a single prompt.'),
-  ('Content AI', 'Social Planner → + New Post → Content AI', 'Writes social posts, emails, website headlines and blogs. Blog Post AI can search the web in real time and write in multiple languages.'),
-  ('Brand Voice', 'Marketing → Branded Content → Brand Voice', 'Set once so AI-written content sounds like your business instead of generic AI copy.'),
-  ('Meeting Room', 'Meeting Room in the sub-account', 'Built-in video calls with a reusable personal link, team rooms, speaker-labeled transcripts and AI meeting summaries. It connects to calendars, courses, events and webinars.'),
+  ('Describe It Instead', 'Memberships → Client App Builder', 'HighLevel\'s vibe coding mode. AI generates custom pages, layouts and navigation from a description, then we refine them by chat and visual edits.'),
+  ('Web portals', 'Client App Builder → publishing controls', 'Published on app.clientclub.net or your own domain, with members, courses, communities, appointments and files from your Client Portal.'),
+  ('Android apps', 'Client App Builder → mobile publishing', 'Your app name, 1024×1024 icon and splash screen go in, and a signed Android APK comes out, typically in 6 to 10 minutes.'),
+  ('Custom Objects', 'Client App Builder chat', 'For data members submit or manage. AI proposes the fields and who can see which records, and we review every one.'),
+  ('AI Studio sites', 'AI Studio in the sidebar', 'Websites, booking flows and multi-step surveys from a prompt, published on your domain.'),
+  ('Connected to your CRM', 'Connect to CRM and calendar cards', 'Forms create contacts and trigger the AI Studio Form Submitted workflow trigger, and calendars take real bookings.'),
  ],
  'docs': []},
 }

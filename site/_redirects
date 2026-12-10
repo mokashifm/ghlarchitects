@@ -45,5 +45,9 @@
 /services/ghl-snapshot-setup/ /services/gohighlevel-snapshot-setup/ 301
 /services/audit-troubleshooting /services/gohighlevel-troubleshooting/ 301
 /services/audit-troubleshooting/ /services/gohighlevel-troubleshooting/ 301
+/services/gohighlevel-ai-studio-new-features /services/gohighlevel-vibe-coding/ 301
+/services/gohighlevel-ai-studio-new-features/ /services/gohighlevel-vibe-coding/ 301
+/guides/new-gohighlevel-features /guides/ 301
+/guides/new-gohighlevel-features/ /guides/ 301
 /services/ghl-troubleshooting /services/gohighlevel-troubleshooting/ 301
 /services/ghl-troubleshooting/ /services/gohighlevel-troubleshooting/ 301

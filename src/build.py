@@ -53,7 +53,7 @@ LOGO = '<a class="logo" href="/" aria-label="GHL Architects home"><img src="/ass
 CAT_BY_SLUG = {
  'dedicated-ghl-va':'cat-va','white-label-fulfillment-team':'cat-va','training-consulting':'cat-va','gohighlevel-troubleshooting':'cat-dashboard',
  'dashboard-theme-customization':'cat-theme','white-label-branding':'cat-theme','gohighlevel-snapshot-setup':'cat-theme','saas-mode-setup':'cat-dashboard',
- 'client-onboarding-automation':'cat-va','custom-app-development':'cat-design','gohighlevel-ai-studio-new-features':'cat-design',
+ 'client-onboarding-automation':'cat-va','custom-app-development':'cat-design','gohighlevel-vibe-coding':'cat-design',
  'ai-voice-agents':'cat-ai','conversation-ai-chatbots':'cat-ai','ai-agent-studio':'cat-ai','whatsapp-integration':'cat-ai',
  'funnels-landing-pages':'cat-funnel','ecommerce-payments-setup':'cat-funnel','memberships-courses-communities':'cat-funnel',
  'website-design':'cat-design','calendar-booking-setup':'cat-va','reputation-management':'cat-mail',
