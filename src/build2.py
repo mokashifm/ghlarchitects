@@ -481,7 +481,7 @@ footer a{color:var(--text);text-decoration:none}footer a:hover{color:var(--blue2
 SOLID = {'build': '#1E7BFF', 'ai': '#E5329E', 'agency': '#7B2FF2', 'deliver': '#F59E0B', 'connect': '#22B455', 'support': '#FF6100'}
 
 from work import WORK
-def showcase(title='<span class="hand">Showcase</span> Funnels we\'ve built', sub='Hover or tap a page to scroll through it.', cls='cream'):
+def showcase(title='<span class="hand">Showcase</span> Funnels built to turn clicks into booked calls', sub='Real pages we built. Hover or tap one to scroll through it.', cls='cream'):
     items = ''
     for i, (slug, t, tag, w, h) in enumerate(WORK):
         dist = h * 340 / w - 440
@@ -551,7 +551,7 @@ def chat_demo():
             f'<p class="cd-note">Example conversations. Every agent is trained on your business.</p></div>'
             f'<script src="/assets/chat-demo.js" defer></script>')
 
-def automations(start='Lead follow-up', title='<span class="hand">Live</span> Automations we build', sub='Pick one and watch it run, step by step.', cls='lav'):
+def automations(start='Lead follow-up', title='<span class="hand">Live</span> Follow-up that runs while you sleep', sub='Pick an automation and watch every step fire, from new lead to booked and paid.', cls='lav'):
     return (f'<section class="{cls}" id="automations"><div class="wrap"><div class="head rv"><h2>{title}</h2><p>{sub}</p></div>'
             f'<div id="automation-canvas" data-start="{start}"></div></div></section><script src="/assets/automation-canvas.js" defer></script>')
 
@@ -830,7 +830,7 @@ def build():
 </div></div></section>
 {marquee()}
 {problem_section()}
-<section class="dark" id="demo"><div class="wrap"><div class="head rv"><h2><span class="hand">Demo</span> What we build for you</h2><p>Real GoHighLevel systems, working day and night.</p></div>{demo_cards()}</div></section>
+<section class="dark" id="demo"><div class="wrap"><div class="head rv"><h2><span class="hand">Demo</span> Every missed call, form and DM, handled</h2><p>What your GoHighLevel looks like when we build it: answering, booking and following up day and night.</p></div>{demo_cards()}</div></section>
 {showcase()}
 {automations()}
 <section><div class="wrap"><div class="rows">
