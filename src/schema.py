@@ -21,7 +21,7 @@ SITE = D + '/#website'
 PERSON = D + '/about/#mukashif-muzaffar'
 LOGO = D + '/#logo'
 LANG = 'en-US'
-SKIP = {'/404.html', '/thank-you/', '/welcome/'}
+SKIP = {'/404.html', '/thank-you/', '/welcome/', '/booked/'}
 
 SAME_AS = ['https://www.facebook.com/ghl.architects/', 'https://www.instagram.com/ghl.architects/',
            'https://www.linkedin.com/company/ghl-architects']

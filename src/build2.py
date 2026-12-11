@@ -691,14 +691,14 @@ def og_tags(path, title):
 
 def head(title, desc, path):
     return f"""<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script>window.dataLayer=window.dataLayer||[];(function(w,d,s,l,i){{w[l]=w[l]||[];w[l].push({{'gtm.start':new Date().getTime(),event:'gtm.js'}});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);}})(window,document,'script','dataLayer','GTM-52HPH7PR');</script>
 <title>{E(title)}</title><meta name="description" content="{E(desc)}">
 <link rel="canonical" href="{DOMAIN}{path}"><meta property="og:url" content="{DOMAIN}{path}"><meta property="og:site_name" content="GHL Architects">{og_tags(path, title)}<link rel="icon" href="/assets/favicon.png"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta name="twitter:description" content="{E(desc)}">
 <script>document.documentElement.classList.add('js');try{{if(!sessionStorage.getItem('lg')){{document.documentElement.classList.add('lg-anim');sessionStorage.setItem('lg','1')}}}}catch(e){{document.documentElement.classList.add('lg-anim')}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Caveat:wght@700&display=swap" rel="stylesheet">
-<style>{CSS}</style>{'<script type="application/ld+json">' + json.dumps({"@context":"https://schema.org","@type":"Organization","name":"GHL Architects","url":DOMAIN,"logo":DOMAIN+"/assets/icon-512.png","email":EMAIL,"telephone":PHONE,"contactPoint":{"@type":"ContactPoint","telephone":PHONE,"email":EMAIL,"contactType":"customer service"},"sameAs":[u for _, u, _ in SOCIAL]}) + '</script>' if path=='/' else ''}</head><body>
+<style>{CSS}</style>{'<script type="application/ld+json">' + json.dumps({"@context":"https://schema.org","@type":"Organization","name":"GHL Architects","url":DOMAIN,"logo":DOMAIN+"/assets/icon-512.png","email":EMAIL,"telephone":PHONE,"contactPoint":{"@type":"ContactPoint","telephone":PHONE,"email":EMAIL,"contactType":"customer service"},"sameAs":[u for _, u, _ in SOCIAL]}) + '</script>' if path=='/' else ''}</head><body><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-52HPH7PR" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript><script>document.addEventListener('click',function(e){{var a=e.target.closest&&e.target.closest('a');if(!a)return;var h=a.getAttribute('href')||'',ev=null;if(h.indexOf('tel:')===0)ev='phone_click';else if(h.indexOf('mailto:')===0)ev='email_click';else{{try{{var u=new URL(a.href,location.href);if(u.hostname===location.hostname&&/^\\/book\\/?$/.test(u.pathname))ev='book_click';}}catch(x){{}}}}if(ev)dataLayer.push({{event:ev,link_url:a.href,link_text:(a.textContent||'').trim().slice(0,100),click_location:(a.closest('header')?'header':a.closest('footer')?'footer':'page')}});}},true);</script>
 <header class="top"><div class="wrap">{LOGO}
 <nav class="nav" id="nav" aria-label="Main">{_mega_nav()}</nav>
 <div class="hright"><a class="btn btn--orange" href="{BOOK}"><span>Book a<span class="full"> consultation</span><span class="short"> call</span></span></a>
@@ -921,6 +921,7 @@ def build():
 <section class="cream"><div class="wrap"><div class="head rv"><h2><span class="hand" style="color:var(--orange)">Next</span> What happens now</h2></div>
 <div class="ty-steps">{''.join(f'<div class="ty-step rv" style="background:{c}"><span class="n">{i+1}</span><h3>{E(a)}</h3><p>{E(b)}</p></div>' for i,(c,a,b) in enumerate(steps))}</div></div></section>
 <section id="kickoff"><div class="wrap"><div class="head rv"><span class="eyebrow">{ic('calendar')}Kickoff call</span><h2 style="margin-top:10px">Pick a time that suits you</h2><p>30 minutes. Bring any logins or examples you want us to look at.</p></div>{cal}<p style="text-align:center;margin-top:30px;color:var(--mut)">Questions about your order? Reach us any time.</p><div class="reach"><a class="btn btn--white" href="mailto:{EMAIL}">{ic('mail')}{EMAIL}</a><a class="btn btn--white" href="tel:{PHONE}">{ic('phone')}{PHONE_D}</a></div></div></section>""" + footer()
+    ty = ty.replace('</body>', "<script>dataLayer.push({event:'whop_purchase',purchase_flow:'direct'});</script></body>", 1)
     write('/thank-you/', ty)
 
     steps2 = [('#1E7BFF','Check your email','Your receipt from Whop is on the way. Check spam if you don\'t see it in a few minutes.'),
@@ -935,7 +936,17 @@ def build():
 <div class="ty-steps">{''.join(f'<div class="ty-step rv" style="background:{c}"><span class="n">{i+1}</span><h3>{E(a)}</h3><p>{E(b)}</p></div>' for i,(c,a,b) in enumerate(steps2))}</div></div></section>
 <section><div class="wrap"><div class="head rv"><span class="eyebrow">{ic('chat')}Questions?</span><h2 style="margin-top:10px">Need to talk before we start?</h2><p>Book a quick follow-up call any time.</p>
 <div class="cta-row" style="justify-content:center;margin-top:18px"><a class="btn btn--orange" href="{BOOK}">Book a follow-up call {ic('arrow')}</a></div><p style="margin-top:22px">Or reach us directly:</p><div class="reach"><a class="btn btn--white" href="mailto:{EMAIL}">{ic('mail')}{EMAIL}</a><a class="btn btn--white" href="tel:{PHONE}">{ic('phone')}{PHONE_D}</a></div></div></div></section>""" + footer()
+    wl = wl.replace('</body>', "<script>dataLayer.push({event:'whop_purchase',purchase_flow:'after_call'});</script></body>", 1)
     write('/welcome/', wl)
+    # Booking confirmation: set as the calendar's redirect URL after booking
+    bk = head(f'You\'re Booked | {BRAND}', 'Your consultation is booked.', '/booked/').replace('<meta charset="utf-8">', '<meta charset="utf-8"><meta name="robots" content="noindex, nofollow">', 1) + f"""
+<section class="hero" style="padding:56px 0 50px"><div class="wrap"><div><div class="ty-check">{ic('check')}</div><span class="eyebrow">{ic('calendar')}Call booked</span><h1>You&#39;re booked. <span class="grad">Talk soon.</span></h1>
+<p class="lead">Your free consultation is confirmed. Check your email for the details and the meeting link.</p>
+<ul class="ticks"><li>{ic('check')}Add it to your calendar from the confirmation email</li><li>{ic('check')}Have your GoHighLevel login handy if you can</li><li>{ic('check')}Note what&#39;s not working today, so we can dig straight in</li></ul>
+<div class="cta-row"><a class="btn btn--ghost" href="/guides/">Browse our guides while you wait {ic('arrow')}</a></div></div>
+<div class="stage" style="min-height:340px">{mascot('cat-wave','GHL Architects mascot waving hello', eager=True)}</div></div></section>""" + footer()
+    bk = bk.replace('</body>', "<script>dataLayer.push({event:'generate_lead',lead_source:'consultation_booking'});</script></body>", 1)
+    write('/booked/', bk)
 
     from about import FOUNDER, PHOTO, LETTER, VALUES, PILLARS, HERO_H1, HERO_LEAD
     photo = (f'<img src="{PHOTO}" alt="{FOUNDER}, founder of GHL Architects" style="width:100%;max-width:380px;aspect-ratio:4/5;object-fit:cover;border-radius:28px;box-shadow:0 30px 60px -34px rgba(10,21,81,.55)">'
