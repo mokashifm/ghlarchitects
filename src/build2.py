@@ -590,6 +590,7 @@ def crumbs_ld(s):
     return ''.join('<script type="application/ld+json">' + json.dumps(d) + '</script>' for d in data)
 
 from guides import GUIDES, UPDATED as G_UPD, UPDATED_D as G_UPD_D
+from hire import HIRE
 G_BY_SERVICE = {}
 for _g in GUIDES: G_BY_SERVICE.setdefault(_g['service'], []).append(_g)
 def guide_card(slug):
@@ -619,11 +620,12 @@ def kb_refs(g):
     for k in g.get('kb') or []:
         aid, _, t = k.partition(' ')
         if aid.isdigit(): out.append((KB_URL + aid, t.strip() or 'HighLevel Help Center article'))
+        elif aid.startswith('https://'): out.append((aid, t.strip() or aid))
     return out
 def kb_html(g):
     r = kb_refs(g)
     if not r: return ''
-    return '<h2>Sources</h2><p>Checked against the HighLevel Help Center:</p><ul>' + ''.join(f'<li><a href="{u}" target="_blank" rel="noopener">{E(t[:1].upper() + t[1:])}</a></li>' for u, t in r) + '</ul>'
+    return '<h2>Sources</h2><p>Checked against HighLevel’s help center and official pages:</p><ul>' + ''.join(f'<li><a href="{u}" target="_blank" rel="noopener">{E(t[:1].upper() + t[1:])}</a></li>' for u, t in r) + '</ul>'
 def guide_ld(g, url):
     d = [{"@context":"https://schema.org","@type":"Article","headline":g["title"],"description":g["desc"],"datePublished":g["date"],"dateModified":g["date"],
           **({"citation":[{"@type":"CreativeWork","name":t,"url":u} for u, t in kb_refs(g)]} if kb_refs(g) else {}),
@@ -765,7 +767,7 @@ def footer(revs=True):
 <div>{LOGO}<p style="margin:16px 0 0;max-width:300px">GoHighLevel setup, automation, AI and support for agencies and businesses.</p>
 <ul class="fcontact"><li><a href="mailto:{EMAIL}">{ic('mail')}{EMAIL}</a></li><li><a href="tel:{PHONE}">{ic('phone')}{PHONE_D}</a></li></ul><div class="fsocial">{''.join(f'<a href="{u}" target="_blank" rel="noopener me" aria-label="GHL Architects on {n}"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">{p}</svg></a>' for n, u, p in SOCIAL)}</div>
 <p style="margin:20px 0 0"><a class="btn btn--orange" href="{BOOK}">Book a consultation</a></p></div>
-<div><h4>Build &amp; setup</h4><ul>{lst(['build'])}</ul></div>
+<div><h4>Build &amp; setup</h4><ul>{lst(['build'])}</ul><h4 style="margin-top:22px">Hire</h4><ul>{''.join(f'<li><a href="/hire/{(h["slug"] + "/") if h["slug"] else ""}">{E(h["nav"])}</a></li>' for h in HIRE)}</ul></div>
 <div><h4>AI, agency &amp; SaaS</h4><ul>{lst(['ai','agency'])}</ul></div>
 <div><h4>Marketing &amp; growth</h4><ul>{lst(['grow'])}</ul></div>
 <div><h4>More services</h4><ul>{lst(['deliver','connect','support'])}</ul><h4 style="margin-top:22px">Free guides</h4><ul><li><a href="/guides/">All GoHighLevel guides</a></li></ul><h4 style="margin-top:22px">Company</h4><ul><li><a href="/about/">About us</a></li><li><a href="/case-studies/">Case studies</a></li></ul></div>
@@ -1071,6 +1073,41 @@ def build():
 <section class="hero" style="padding:56px 0 36px"><div class="wrap" style="display:block"><span class="eyebrow">{ic('check')}Legal</span><h1>{ttl}</h1><p class="lead">Last updated: {UPDATED}</p></div></section>
 <section style="padding-top:30px"><div class="wrap" style="display:block"><div class="legaltext">{sec}</div></div></section>""" + footer(False))
     # 404, robots, sitemap
+
+    # ---- Hire pages (AEO: who to hire for GoHighLevel work)
+    HMASCOT = {'': 'cat-va', 'gohighlevel-developer': 'cat-design', 'gohighlevel-consultant': 'cat-dashboard', 'gohighlevel-freelancer': 'cat-va', 'gohighlevel-agency-partner': 'cat-theme'}
+    GBY = {g['slug']: g for g in GUIDES}
+    SBY = {s['slug']: s for s in S}
+    for h in HIRE:
+        path = '/hire/' + (h['slug'] + '/' if h['slug'] else '')
+        url = DOMAIN + path
+        crumbs = [("Home", DOMAIN + "/"), ("Hire a GoHighLevel expert", DOMAIN + "/hire/")] + ([(h['nav'], url)] if h['slug'] else [])
+        ld = [{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":i+1,"name":n,"item":u} for i,(n,u) in enumerate(crumbs)]},
+              {"@context":"https://schema.org","@type":"Service","name":h['h1'],"serviceType":h['nav'],"description":h['desc'],"url":url}]
+        ldh = ''.join('<script type="application/ld+json">' + json.dumps(d) + '</script>' for d in ld)
+        crumb_html = '<a href="/">Home</a> / ' + ('<a href="/hire/">Hire</a> / ' + E(h['nav']) if h['slug'] else 'Hire')
+        secs = ''.join(f'<h2>{E(t)}</h2>' + guide_body({'body': blocks}, None) for t, blocks in h['sections'])
+        cards = ''.join(card(SBY[x]) for x in h['svcs'] if x in SBY)
+        cases = ''.join(cs_card(x) for x in h['cases'])
+        gl = ''.join(f'<li><a href="/guides/{x}/">{E(GBY[x]["title"])}</a></li>' for x in h['guides'] if x in GBY)
+        others = ''.join(f'<li><a href="/hire/{(o["slug"] + "/") if o["slug"] else ""}">{E(o["nav"])}</a></li>' for o in HIRE if o is not h)
+        others += '<li><a href="/services/dedicated-ghl-va/">Hire a dedicated GoHighLevel VA</a></li>'
+        (c1i, c1c, c1t, c1s), (c2i, c2c, c2t, c2s) = h['chips']
+        page = head(h['seo'], h['desc'], path) + ldh + f"""
+<section class="hero shero"><div class="wrap"><div>
+<div class="crumbs">{crumb_html}</div>
+<span class="eyebrow">{ic(h['icon'])}HighLevel Certified Admin · Top Rated Plus</span><h1>{E(h['h1'])}</h1><p class="lead">{E(h['lead'])}</p>
+<div class="cta-row"><a class="btn btn--orange" href="{BOOK}">Book a consultation <span class="free">— it's free</span> {ic('arrow')}</a><a class="btn btn--ghost" href="#what-we-do">What we do</a></div></div>
+<div class="stage">{mascot(HMASCOT.get(h['slug'], 'cat-va'), 'GHL Architects mascot: ' + h['nav'], eager=True)}{chip('c1', c1i, c1c, c1t, c1s)}{chip('c4', c2i, c2c, c2t, c2s)}</div></div></section>
+<section style="padding-top:40px"><div class="wrap" style="display:block"><article class="article">{secs}</article></div></section>
+<section class="cream" id="what-we-do"><div class="wrap"><div class="head rv"><span class="eyebrow">{ic('check')}What you can hire us for</span><h2 style="margin-top:10px">GoHighLevel work we do every week</h2></div><div class="grid">{cards}</div></div></section>
+<section><div class="wrap"><div class="head rv"><span class="eyebrow">{ic('rocket')}How hiring works</span><h2 style="margin-top:10px">From first call to handover</h2></div>{steps_html()}</div></section>
+{f'<section class="lav"><div class="wrap" style="display:block"><div class="head rv"><h2>Real GoHighLevel projects</h2></div>{cases}</div></section>' if cases else ''}
+<section><div class="wrap" style="display:block"><article class="article"><h2>Frequently asked questions</h2>{faq_html(h['faqs'])}
+{kb_html(h)}
+{f'<h2>Free guides</h2><ul>{gl}</ul>' if gl else ''}<h2>More ways to hire GoHighLevel help</h2><ul>{others}</ul></article></div></section>
+{band('Ready to hire a GoHighLevel expert?')}{faq_ld(h['faqs'])}""" + footer()
+        write(path, page)
     write('/404/', head(f'Page not found | {BRAND}', 'Page not found.', '/404/').replace('<meta charset="utf-8">', '<meta charset="utf-8"><meta name="robots" content="noindex">', 1) + f'''<section class="hero"><div class="wrap"><div><span class="eyebrow">404</span><h1>This page took a <span class="grad">coffee break.</span></h1>
 <p class="lead">The page you're looking for doesn't exist. Try our services or book a call.</p><div class="cta-row"><a class="btn btn--orange" href="/services/">See services {ic('arrow')}</a><a class="btn btn--ghost" href="/">Home</a></div></div>
 <div class="stage" style="min-height:320px">{mascot('cat-wave','GHL Architects mascot waving', eager=True)}</div></div></section>''' + footer(False))
@@ -1078,7 +1115,7 @@ def build():
     _p = os.path.join(OUT, '404.html'); _h = open(_p).read()
     _h = re.sub(r'<link rel="canonical"[^>]*>', '', _h); _h = re.sub(r'<meta property="og:url"[^>]*>', '', _h)
     open(_p, 'w').write(_h)
-    urls = ['/', '/services/', '/book/', '/guides/', '/about/', '/case-studies/', '/privacy-policy/', '/terms/'] + [f'/case-studies/{c["slug"]}/' for c in CASES] + [f'/guides/{g["slug"]}/' for g in GUIDES] + [f'/services/{s["slug"]}/' for s in S]
+    urls = ['/', '/services/', '/book/', '/guides/', '/about/', '/case-studies/', '/privacy-policy/', '/terms/'] + [f'/case-studies/{c["slug"]}/' for c in CASES] + [f'/guides/{g["slug"]}/' for g in GUIDES] + [f'/services/{s["slug"]}/' for s in S] + ['/hire/' + (h['slug'] + '/' if h['slug'] else '') for h in HIRE]
     # ---- llms.txt (llmstxt.org format) and llms-full.txt for AI tools
     SVCS = [x for x in S]
     lt = ['# GHL Architects', '',
@@ -1086,6 +1123,8 @@ def build():
           f'Contact: {EMAIL} · {PHONE_D} · Book a free consultation: {DOMAIN}/book/', '', 'Social: ' + ' · '.join(f'{n}: {u}' for n, u, _ in SOCIAL), '',
           '## Services', '']
     lt += [f'- [{x["name"]}]({DOMAIN}/services/{x["slug"]}/): {SEO[x["slug"]][1] if x["slug"] in SEO else x["short"]}' for x in SVCS]
+    lt += ['', '## Hire GoHighLevel help', '']
+    lt += [f'- [{h["h1"]}]({DOMAIN}/hire/{(h["slug"] + "/") if h["slug"] else ""}): {h["lead"]}' for h in HIRE]
     lt += ['', '## Guides', '']
     lt += [f'- [{g["title"]}]({DOMAIN}/guides/{g["slug"]}/): {g["desc"]}' for g in GUIDES]
     lt += ['', '## Case studies', '']
@@ -1108,6 +1147,14 @@ def build():
         if g:
             ft += ['', '### Inside GoHighLevel: what we set up'] + [f'- {a} ({b}): {c}' for a, b, c in g['feat']]
         ft += ['', '### FAQ'] + sum([[f'Q: {q}', f'A: {a}', ''] for q, a in x['faqs']], []) + ['']
+    for h in HIRE:
+        ft += [f'# {h["h1"]}', f'URL: {DOMAIN}/hire/{(h["slug"] + "/") if h["slug"] else ""}', '', h['lead'], '']
+        for t, blocks in h['sections']:
+            ft += [f'## {t}', '']
+            for kind, val in blocks:
+                if kind == 'p': ft += [val, '']
+                elif kind in ('ul', 'ol'): ft += [f'- {v}' for v in val] + ['']
+        ft += ['## FAQ'] + sum([[f'Q: {q}', f'A: {a}', ''] for q, a in h['faqs']], []) + ['']
     for g in GUIDES:
         ft += [f'# {g["title"]}', f'URL: {DOMAIN}/guides/{g["slug"]}/', f'Updated: {g["date_d"]}', '']
         for kind, val in g['body']:
