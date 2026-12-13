@@ -94,7 +94,7 @@ A: Yes, we can write the messages, or use yours.
 # Funnels & Landing Pages
 URL: https://ghlarchitects.com/services/funnels-landing-pages/
 
-## GoHighLevel funnel builder for lead generation & sales
+## GoHighLevel funnel builder & landing page design service
 
 We design and build funnels inside GoHighLevel that move a visitor towards one clear action, whether that's a booked call, a form or a sale. Every funnel is mobile-ready and connected to your CRM and follow-up.
 
@@ -106,7 +106,7 @@ We design and build funnels inside GoHighLevel that move a visitor towards one c
 ### What's included
 - Lead-capture and opt-in funnels
 - Booking and application funnels
-- Sales pages with order forms, bumps and upsells
+- Sales pages with order bumps, one-click upsells and downsells
 - Webinar and event registration
 - Thank-you and confirmation pages
 - Mobile-first design and speed checks
@@ -134,11 +134,14 @@ A: We can match a layout and style you like, using your own brand and content.
 Q: Do you connect my domain?
 A: Yes. We connect your domain or subdomain and check that SSL is working.
 
+Q: Can you add order bumps, upsells and downsells?
+A: Yes. We add order bumps to your checkout, one-click upsells after purchase that reuse the buyer's payment details, and a lower-priced downsell for buyers who say no. HighLevel recommends keeping upsell steps on the same domain, and we do.
+
 
 # AI Voice Agents
 URL: https://ghlarchitects.com/services/ai-voice-agents/
 
-## GoHighLevel AI voice agent setup & automation
+## GoHighLevel Voice AI agent setup & automation
 
 Missed calls are missed revenue. We build GoHighLevel Voice AI agents that answer inbound calls, answer common questions, qualify callers and book them straight into your calendar, then start your follow-up workflows after every call.
 
@@ -182,7 +185,7 @@ A: Yes. With HighLevel's Appointment Booking action, it books the caller on your
 # Conversation AI & Chatbots
 URL: https://ghlarchitects.com/services/conversation-ai-chatbots/
 
-## GoHighLevel chatbot setup & Conversation AI services
+## GoHighLevel Conversation AI & AI agent setup
 
 We set up GoHighLevel Conversation AI to reply to website chat, SMS, email, Facebook, Instagram and WhatsApp messages instantly, answer questions from your own content, qualify leads and book them in, handing over to your team when it should.
 
@@ -277,7 +280,7 @@ A: HighLevel allows 5 apps per sub-account, web and mobile combined, and up to 1
 # Snapshot Setup & Deployment
 URL: https://ghlarchitects.com/services/gohighlevel-snapshot-setup/
 
-## GoHighLevel snapshot setup, customization & deployment
+## GoHighLevel snapshots: setup, custom builds & deployment
 
 A good snapshot lets you launch a new client in minutes instead of rebuilding the same funnels, workflows and settings every time. We build your snapshot from a clean source sub-account, load it into client accounts without overwriting the wrong things, and keep every linked sub-account up to date.
 
@@ -612,6 +615,390 @@ A: Both options are available. We match the hours to your workload.
 
 Q: Can I cancel?
 A: Plans are monthly.
+
+
+# SMS Marketing
+URL: https://ghlarchitects.com/services/gohighlevel-sms-marketing/
+
+## GoHighLevel SMS marketing services, done for you
+
+Text gets read. But a badly timed blast to a cold list gets you opt-outs, carrier filtering and a dead number. We plan, write and send your GoHighLevel SMS campaigns the right way: consented lists, the right sending method for each message, drip pacing for big sends and follow-up workflows that turn replies into bookings.
+
+### Common problems
+- You blasted a list and got opt-outs instead of sales: One generic message to everyone, all at once, with no reason to reply.
+- Nobody on your team owns SMS: The tool is there, but campaigns only go out when someone remembers.
+- Replies come in and nothing happens: A lead texts back “yes” and waits hours for a human.
+
+### What's included
+- SMS campaign calendar for promotions, reminders and re-engagement
+- Copy written for each message, with your business name and opt-out wording
+- Smart Lists so each send targets the right people
+- Bulk SMS with scheduling or Drip Mode pacing
+- Workflow SMS for messages triggered by actions
+- Reply handling that routes hot leads to your team or AI
+- Text snippets saved as reusable templates
+- Send results reviewed in Bulk Actions after each campaign
+
+### Who it is for
+- Local businesses with a customer list
+- Agencies running SMS for clients
+- Anyone whose texts go out but don't convert
+
+### Inside GoHighLevel: what we set up
+- Bulk SMS (Contacts → select contacts → Send SMS): One message to many contacts, sent all at once, at a scheduled time, or in Drip Mode. Message bodies can use snippets and custom values for personalisation.
+- Drip Mode (Bulk SMS → Send in Drip Mode): Large sends go out in timed batches. You set the start date and batch quantity, and HighLevel processes send windows in your account time zone.
+- Workflow SMS (Automation → Workflows): For messages triggered by an event, or multi-step follow-up. HighLevel recommends workflows over bulk sends for anything conditional.
+- Text snippets (Marketing → Snippets): Reusable SMS templates so campaigns stay consistent and fast to send.
+- Campaign results (Contacts → Smart Lists → Bulk Actions): Each campaign shows its status and progress so we can review it after every send.
+
+### FAQ
+Q: Do I need A2P 10DLC registration first?
+A: To text US contacts from a 10-digit local number, yes. We check your registration before any campaign goes out, and can handle it for you if it isn't done.
+
+Q: Bulk SMS or a workflow: which do you use?
+A: HighLevel's own rule of thumb: Bulk SMS for one message to a chosen audience, Drip Mode for large audiences that need pacing, and Workflow SMS or a full workflow for messages triggered by an action or multi-step follow-up. We pick per campaign.
+
+Q: What is Drip Mode?
+A: A HighLevel setting that sends a large bulk message in smaller timed batches instead of all at once. You set the start date and how many contacts go in each batch.
+
+Q: Can you text people who never opted in?
+A: No. HighLevel's SMS guide says to get consent before adding anyone to an SMS campaign and to always identify your business. We only send to consented contacts.
+
+Q: Where do I see how a campaign did?
+A: In Contacts → Bulk Actions, where each send shows its status and results.
+
+
+# Email Marketing
+URL: https://ghlarchitects.com/services/gohighlevel-email-marketing/
+
+## GoHighLevel email marketing services that get opened
+
+Your list is the one audience you own. We write and design your GoHighLevel email campaigns, build the nurture sequences behind them, A/B test subject lines and content, and read the statistics after every send, so your emails turn into replies, bookings and sales instead of unread clutter.
+
+### Common problems
+- Your list hasn't heard from you in months: Then one promo goes out, and the unsubscribes pile up.
+- Every email is a guess: No testing, so you never learn which subject lines or offers actually work.
+- Emails look fine to you but break for readers: Images missing, buttons too small on phones, links that go nowhere.
+
+### What's included
+- Monthly email plan: newsletters, offers and launches
+- Copy and design in the HighLevel email builder
+- Brand colors, fonts and logo applied to every template
+- A/B tests on subject lines or content
+- Nurture and re-engagement sequences in workflows
+- Segmented sends so each email reaches the right people
+- Statistics reviewed after each campaign
+- Technical checks on your sending domain before launch
+
+### Who it is for
+- Businesses with a list they rarely email
+- Coaches, course creators and local services
+- Agencies that want email handled for clients
+
+### Inside GoHighLevel: what we set up
+- Email campaigns (Marketing → Email → Campaigns): Newsletters, promotions and announcements built in the HighLevel email builder, sent now or scheduled.
+- A/B testing (Email Builder → A/B testing tab): Up to six variations of the subject line or the content. One test type per campaign; not available with batch or RSS scheduling.
+- Email statistics (Marketing → Emails): Results across campaigns, workflows and bulk sends, so every campaign teaches the next one.
+- Nurture sequences (Automation → Workflows): Welcome, nurture and re-engagement emails that send themselves based on what each contact does.
+
+### FAQ
+Q: Can you A/B test our emails?
+A: Yes. HighLevel lets you test up to six variations of either the subject line or the content in one campaign. Not both at once, and A/B tests can't use batch or RSS scheduling.
+
+Q: Where are the results?
+A: Marketing → Emails shows email statistics across campaigns, workflows and bulk sends, so we can see what worked and what to change.
+
+Q: Is this the same as email deliverability?
+A: No. Deliverability is the technical setup that gets emails into the inbox: sending domain, SPF, DKIM and DMARC. Email marketing is what you send once that's in place. We check the setup first and fix it if needed.
+
+Q: Do you write the emails?
+A: Yes. We write, design and schedule them, and you approve before anything goes out.
+
+
+# SEO: On-Page & Off-Page
+URL: https://ghlarchitects.com/services/gohighlevel-seo-services/
+
+## GoHighLevel SEO services: on-page and off-page
+
+A beautiful HighLevel website that nobody finds is a brochure in a drawer. We fix the on-page side, from titles, descriptions, headings, images and internal links to blog posts written for real searches, and build the off-page side with backlinks, local map rankings and a Google Business Profile that stays active.
+
+### Common problems
+- Your site gets almost no search traffic: It looks good, but it doesn't show up for the searches your customers make.
+- Every page has the same title or none at all: Search engines can't tell what each page is about.
+- You're invisible on Google Maps: Competitors with worse service outrank you locally.
+
+### What's included
+- Keyword research for your services and locations
+- SEO titles, meta descriptions and headings on every page
+- Image alt text and internal links
+- SEO blog posts with titles, descriptions and cover images set
+- Site audit with issues fixed in order of impact
+- Backlink analysis, new links and toxic-link cleanup
+- Local SEO and Google Business Profile posting
+- Monthly ranking and traffic report
+
+### Who it is for
+- Local businesses that rely on Google
+- Businesses with a HighLevel website or blog
+- Agencies offering SEO to their clients
+
+### Inside GoHighLevel: what we set up
+- SEO dashboard (Sites → SEO): Appears once the agency enables SEO reselling for the sub-account. Tabs for Site Projects, Local SEO and Settings, with an advanced toolkit for audits, keywords, rank tracking and backlinks.
+- Blog SEO (Sites → Blogs → post → Continue → SEO Metadata): SEO title, post description, cover image and alt text for every post. HighLevel suggests a description of 100 to 250 characters.
+- Local SEO (Sites → SEO → Local SEO): Google Maps ranking heatmaps for local businesses, so we can see where you rank street by street.
+- Backlinks (SEO → backlink analysis): Backlink quality checks, new and lost link monitoring, toxic link disavow and competitor backlink research.
+
+### FAQ
+Q: Can GoHighLevel websites rank on Google?
+A: Yes, if the pages are built and optimised properly. Every page needs a clear topic, its own title and description, good headings, fast images with alt text and links from other pages and sites.
+
+Q: Do you use HighLevel's SEO tool?
+A: Where you have it. HighLevel's SEO feature lives under Sites → SEO once the agency enables SEO reselling for the sub-account. It covers site audits, keyword research, rank tracking, backlink analysis and Local SEO heatmaps. We also work without it.
+
+Q: What's the difference between on-page and off-page SEO?
+A: On-page is everything on your own site: content, titles, descriptions, headings, images and internal links. Off-page is everything elsewhere that builds trust: backlinks, local listings, reviews and your Google Business Profile.
+
+Q: How long does SEO take?
+A: It's gradual. Technical fixes can be picked up as soon as Google recrawls a page, while new content and links usually take months to build rankings. We report progress monthly.
+
+Q: Can you guarantee first place on Google?
+A: No one can honestly guarantee a ranking. We do the work that moves rankings and show you the results every month.
+
+
+# Social Media Management
+URL: https://ghlarchitects.com/services/gohighlevel-social-media-management/
+
+## GoHighLevel social media management with Social Planner
+
+Posting once a month and hoping is not a strategy. We plan your content, create the posts, reels and graphics, schedule everything from HighLevel's Social Planner and track what performs, so every platform stays active and your social media starts bringing in leads you can follow up in the same CRM.
+
+### Common problems
+- Your social accounts look abandoned: The last post is from months ago, and prospects notice.
+- You log into six apps to post one thing: Every platform has its own login, format and schedule.
+- You don't know what's working: Likes go up and down, but nobody connects posts to leads.
+
+### What's included
+- Monthly content calendar and themes
+- Posts, carousels, reels and stories created for you
+- Captions customised for each platform
+- Scheduling in Social Planner, including bulk CSV uploads
+- Facebook, Instagram, LinkedIn, TikTok, YouTube and Google Business Profile
+- Comment replies on supported platforms
+- Monthly performance report from Social Planner statistics
+- Brand Voice set up so AI drafts sound like you
+
+### Who it is for
+- Businesses with no time to post consistently
+- Agencies managing client social accounts
+- Brands that want social leads in their CRM
+
+### Inside GoHighLevel: what we set up
+- Social Planner (Marketing → Social Planner): One place to create, schedule and publish to Facebook, Instagram, LinkedIn, TikTok, YouTube, Pinterest, Google Business Profile, Threads and Bluesky.
+- Connect accounts (Social Planner → Settings → Social Accounts → + Connect Social): Several brands, locations and platforms managed from the same planner.
+- Per-platform posts (New post → customise per social): Different captions and media for each channel inside a single post.
+- Bulk scheduling (Social Planner → Advanced CSV): A month of posts, stories, reels and shorts scheduled in one upload, with optional watermarks.
+- Statistics (Marketing → Social Planner → Statistics): Posting volume, visibility and engagement across platforms. Available metrics vary by platform.
+
+### FAQ
+Q: Which platforms can you post to from HighLevel?
+A: Social Planner covers Facebook, Instagram, LinkedIn, TikTok, YouTube, Pinterest, Google Business Profile, Threads and Bluesky. What each one supports varies by platform.
+
+Q: Can each platform get its own caption?
+A: Yes. Social Planner lets you customise the caption and media for each channel in the same post, so LinkedIn doesn't get your TikTok caption.
+
+Q: Can you schedule a whole month at once?
+A: Yes. Social Planner's Advanced CSV lets us bulk-schedule posts, stories, reels and shorts across platforms in one upload.
+
+Q: Do you create the content too?
+A: Yes. Posts, graphics and short videos are all included in the plan we agree, and you approve before anything goes live.
+
+
+# Meta Ads (Facebook & Instagram)
+URL: https://ghlarchitects.com/services/gohighlevel-facebook-ads/
+
+## GoHighLevel Facebook & Instagram ads management
+
+Most ad budgets leak between the ad and the CRM: leads that never arrive, fields that don't map, and Meta optimising for cheap form fills instead of real customers. We build and run your Meta lead campaigns from HighLevel Ad Manager, map every form field into your CRM, follow up instantly and send conversion data back to Meta so it finds more people who actually buy.
+
+### Common problems
+- You're paying for leads that never reach your CRM: Lead forms sit in Meta while your team waits for a spreadsheet.
+- Leads come in, but they're junk: Meta is optimising for form fills, not for customers who book or buy.
+- You can't tell which ad made money: No tracking between the ad, the lead and the sale.
+
+### What's included
+- Campaign strategy, audiences and budget plan
+- Lead Generation campaigns built in HighLevel Ad Manager
+- Facebook Lead Forms created and mapped to contact fields
+- Ad creative: copy, images, carousels and video
+- Instant follow-up workflows for every new lead
+- Conversion data sent back to Meta through Conversions API
+- UTM tracking so you see which ad brought which lead
+- Weekly optimisation and a monthly results report
+
+### Who it is for
+- Local and service businesses buying leads
+- Agencies running Meta ads for clients
+- Anyone with leads stuck in Meta or a spreadsheet
+
+### Inside GoHighLevel: what we set up
+- Ad Manager (Marketing → Ad Manager): Activate Ad Manager, connect Facebook, choose the Meta ads account and Facebook Page, then build Lead Generation campaigns inside HighLevel.
+- Facebook Lead Forms (Campaign → Ad → Facebook Lead Form): Pick an existing form or create one, and map every answer to the right HighLevel contact field.
+- Lead follow-up (Workflow trigger: Facebook Lead Form Submitted): New leads get an instant text, email or call task the moment the form syncs.
+- Conversions API (Workflow action: Meta Conversion API): Bookings, purchases and stage changes sent back to Meta, so it optimises for customers, not just form fills.
+
+### FAQ
+Q: Do you run ads from HighLevel or from Meta Ads Manager?
+A: From HighLevel Ad Manager where it fits, since leads land straight in your CRM. Activate it under Marketing → Ad Manager, connect Facebook, pick your Meta ads account and Facebook Page, then create Lead Generation campaigns.
+
+Q: Who pays for the ad spend?
+A: You do, directly. HighLevel says Meta ad spend is charged to the payment method on the Meta ads account you select. Our fee is separate.
+
+Q: Why send conversion data back to Meta?
+A: So Meta learns which leads turned into customers. HighLevel can send these events through the Conversions API from workflows, for example when a lead books or moves to a won stage. Attribution still depends on the contact having Meta attribution data.
+
+Q: Can you fix our existing lead form sync?
+A: Yes. Unmapped fields are one of the most common problems. We map each question to the right HighLevel field and test it end to end.
+
+
+# TikTok Ads
+URL: https://ghlarchitects.com/services/gohighlevel-tiktok-ads/
+
+## GoHighLevel TikTok ads management for lead generation
+
+TikTok reaches people your other ads don't, but only if the creative stops the scroll and the leads actually get followed up. We build TikTok lead campaigns from HighLevel Ad Manager, create the video ads, connect TikTok lead forms to your CRM and trigger follow-up the moment a form comes in.
+
+### Common problems
+- You know your customers are on TikTok: But nobody on your team knows how to run ads there.
+- TikTok leads sit in TikTok: They have to be downloaded and uploaded by hand, days later.
+- Your ads look like ads: Polished brand videos that people swipe past in a second.
+
+### What's included
+- TikTok Business Center and ad account connected
+- Lead Generation campaigns built in HighLevel Ad Manager
+- Instant Form or Direct Message lead setup
+- Location, age and language controls with targeting guidance
+- Native-style video ads made for TikTok
+- TikTok Lead Ads integration with field mapping
+- Follow-up workflows triggered by TikTok Form Submitted
+- Weekly optimisation and a monthly results report
+
+### Who it is for
+- Businesses with a younger or local audience
+- Brands with products that demo well on video
+- Agencies adding TikTok to client campaigns
+
+### Inside GoHighLevel: what we set up
+- Connect TikTok (Marketing → Ad Manager → Settings → TikTok → Ad Accounts): Connect Account, approve access, then select the Business Center and ad account. One active Business Center and ad account per sub-account.
+- Lead campaigns (Ad Manager → Campaigns → Create Campaign → TikTok): Lead Generation is the supported objective, with Special Ad Categories for housing, employment or credit.
+- Lead destinations (Ad Group → destination): Instant Forms (published in TikTok Ads Manager first) or Direct Messages that start a chat with your account.
+- Run a post as an ad (Social Planner → post menu → Run as Ad): Turn an organic TikTok post that performs into a lead ad.
+- CRM capture (TikTok Lead Ads integration + TikTok Form Submitted trigger): Form fields mapped into contacts, with follow-up starting automatically.
+
+### FAQ
+Q: Can HighLevel run TikTok ads?
+A: Yes, for lead generation. HighLevel Ad Manager runs TikTok Lead Generation campaigns alongside Meta, Google and LinkedIn. Lead Generation is currently the only supported objective.
+
+Q: Instant Form or Direct Messages?
+A: Instant Forms let people send their details without leaving TikTok. Direct Messages start a chat with your TikTok account. HighLevel supports both. Instant Forms must be created in TikTok Ads Manager first.
+
+Q: How do TikTok leads get into my CRM?
+A: Through the TikTok Lead Ads integration with field mapping. Then a TikTok Form Submitted workflow can start follow-up automatically.
+
+Q: Can I manage campaigns I already built in TikTok?
+A: Not from HighLevel. HighLevel says campaigns made in TikTok Ads Manager aren't managed or reported in Ad Manager, so we rebuild the ones worth keeping.
+
+
+# Video Editing
+URL: https://ghlarchitects.com/services/gohighlevel-video-editing/
+
+## Video editing for GoHighLevel funnels, ads & social media
+
+Video sells, but raw footage doesn't. We edit your recordings into scroll-stopping reels, TikToks, YouTube Shorts, ad videos and sales videos for your funnels, with captions, hooks and your branding, then publish them through HighLevel so content, ads and follow-up all live in one place.
+
+### Common problems
+- Your best footage is sitting on your phone: You record videos, but nobody has time to edit them.
+- Your videos don't hold attention: No hook in the first seconds, no captions, no reason to keep watching.
+- Every platform wants a different format: Vertical for reels, square for feeds, longer for YouTube.
+
+### What's included
+- Short-form edits for Reels, TikTok and YouTube Shorts
+- Hooks, captions, B-roll and on-brand text
+- Ad videos for Meta and TikTok campaigns
+- Sales and testimonial videos for funnels
+- Thumbnails and covers
+- Correct formats for each platform
+- Publishing through Social Planner
+- Monthly video plan and repurposing of long videos
+
+### Who it is for
+- Coaches, consultants and experts who record content
+- Local businesses with customer stories to tell
+- Agencies that need video for client ads
+
+### Inside GoHighLevel: what we set up
+- Instagram Reels (Social Planner → new post → Reel): Reels created, saved as drafts and scheduled for supported Instagram Professional accounts.
+- YouTube Videos and Shorts (Social Planner → YouTube): Up to 1 GB per upload, Shorts up to 3 minutes, with a vertical 9:16 ratio recommended for Shorts.
+- TikTok publishing (Social Planner → TikTok): Videos created, scheduled and published to TikTok Personal or Business accounts.
+- AI video clips (Creator Studio): Short AI clips from a prompt for quick promos, alongside the edits we make by hand.
+
+### FAQ
+Q: Can you post the videos for us too?
+A: Yes. We schedule them from HighLevel's Social Planner, including Instagram Reels, TikTok and YouTube Videos and Shorts.
+
+Q: Are there limits for YouTube uploads from HighLevel?
+A: HighLevel says YouTube Videos and Shorts uploaded through Social Planner can be up to 1 GB, Shorts can be up to 3 minutes long, and a vertical 9:16 ratio is recommended for Shorts.
+
+Q: What do you need from us?
+A: Your raw footage, logo and brand colours, plus any examples of styles you like. We can also script videos with you.
+
+Q: Can you make videos without us filming?
+A: Yes, for some formats. We can build motion graphics and animated videos from your brand assets, and use HighLevel's AI tools for short clips where they fit.
+
+
+# Graphic Design
+URL: https://ghlarchitects.com/services/gohighlevel-graphic-design/
+
+## Graphic design for GoHighLevel funnels, emails, ads & social
+
+Your design is the first thing people judge. We create on-brand graphics for your ads, social posts, emails and funnel pages, set up your Brand Board in HighLevel so every asset uses the same logos, colours and fonts, and keep everything in your Media Library ready to use.
+
+### Common problems
+- Your brand looks different everywhere: Different colours on the website, the emails and the ads.
+- Your ad creatives get ignored: Stock photos and busy designs that blend into the feed.
+- You wait days for every small graphic: One banner turns into a week of back and forth.
+
+### What's included
+- Brand Board with logos, colours and typography
+- Ad creatives for Meta and TikTok
+- Social posts, carousels and story graphics
+- Email headers and banners
+- Funnel and website images and icons
+- Lead magnet and PDF design
+- Every asset saved in your HighLevel Media Library
+- Sizes prepared for each platform
+
+### Who it is for
+- Businesses without an in-house designer
+- Agencies producing creatives for clients
+- Brands that want one consistent look
+
+### Inside GoHighLevel: what we set up
+- Brand Boards (Marketing → Brand Boards): A Design Kit with your logos, brand colours and typography, so websites, emails and social graphics match.
+- Media Library editor (Media Storage → image → Edit): Crop, rotate, flip, brightness and contrast without leaving HighLevel. Edited images are available in Social Planner, funnels and the email builder.
+- Ask AI images (Content AI → Edit with Ask AI): Generate and edit images with prompts in multiple aspect ratios, then save them to the Media Library.
+
+### FAQ
+Q: What is a Brand Board in HighLevel?
+A: A central place under Marketing → Brand Boards for your logos, brand colours and typography. It keeps websites, emails and social graphics consistent.
+
+Q: Does updating the Brand Board change my existing pages?
+A: No. HighLevel says updating the Design Kit doesn't automatically change existing pages or emails, so we update those separately.
+
+Q: Do you use AI images?
+A: When they fit. HighLevel can generate and edit images with Ask AI and Content AI, but most brand work is designed by hand for quality and consistency.
+
+Q: What file types do we get?
+A: Web-ready images in your Media Library, plus source files on request.
 
 
 # GoHighLevel Sub-Account Setup Checklist: 10 Steps Before You Launch
@@ -1445,4 +1832,710 @@ A: No. Create a new mobile app instead.
 
 Q: Can I publish to the App Store or Google Play?
 A: Not yet. HighLevel currently supports downloading a signed Android APK only.
+
+
+# How to Send a Bulk SMS Campaign in GoHighLevel (with Drip Mode)
+URL: https://ghlarchitects.com/guides/gohighlevel-bulk-sms-campaign/
+Updated: December 12, 2026
+
+Bulk SMS sends one message to many contacts at once. It's the fastest way to run a promotion, a reminder or a time-sensitive update from GoHighLevel. Done badly, it's also the fastest way to collect opt-outs. Here's how to send one properly, using HighLevel's own help center as the source.
+
+## 1. Check the basics before you send
+
+- Only text people who agreed to receive texts from you. HighLevel’s SMS guide says to get consent before adding anyone to a campaign.
+- Always identify yourself and your business by name in the message.
+- If you text US contacts from a 10-digit local number, your A2P 10DLC registration must be approved first.
+
+## 2. Save your message as a snippet (optional)
+
+If you send similar texts often, save them as reusable templates: go to Marketing → Snippets, click Add Snippet → Add Text Snippet, fill in the name and message, and click Save.
+
+## 3. Select your contacts
+
+1. Go to Contacts.
+2. Filter your contacts, or open a Smart List, and tick the contacts you want (or select all).
+3. Click the Send SMS button (the speech-bubble icon) and click Ok, proceed.
+
+Tip: A Smart List built from tags or fields keeps every future campaign one click away and stops you texting the wrong people.
+
+## 4. Write the message
+
+1. Select the From phone number.
+2. Write the message body. You can insert snippets and custom values, like the contact’s first name.
+3. Keep it short, give one clear reason to reply or click, and include how to opt out.
+
+## 5. Choose how it sends
+
+- Send All at Once: goes to every selected contact immediately.
+- Send at Scheduled Time: pick a date and time.
+- Send in Drip Mode: sends in smaller batches. Set the Start On date and the Batch Quantity (how many contacts per batch).
+
+HighLevel says Drip Mode respects your account’s local time zone when it calculates send windows. Use it for large audiences, so replies come in at a pace your team can handle.
+
+## 6. Track the results
+
+Go to Contacts → Smart Lists → Bulk Actions to see each campaign’s status and progress. Check replies in Conversations and move interested contacts into your pipeline or a follow-up workflow.
+
+## Common mistakes
+
+- Sending to an old, unconsented list. Expect opt-outs and carrier filtering.
+- Blasting thousands at once with no way to answer the replies. Use Drip Mode.
+- Using bulk SMS for follow-up that depends on what a contact does. That job belongs to a workflow.
+
+## FAQ
+Q: Can I schedule a bulk SMS for later?
+A: Yes. Choose Send at Scheduled Time and pick the date and time.
+
+Q: What does Batch Quantity mean in Drip Mode?
+A: The number of contacts who receive the message in each batch.
+
+Q: Where do I see if the campaign finished?
+A: In Contacts → Smart Lists → Bulk Actions, which shows the status of each send.
+
+
+# Bulk SMS vs Workflow SMS in GoHighLevel: Which One Should You Use?
+URL: https://ghlarchitects.com/guides/gohighlevel-bulk-sms-vs-workflow-sms/
+Updated: December 12, 2026
+
+GoHighLevel gives you two ways to text many people: Bulk SMS and Workflow SMS. They both send messages, but HighLevel says they are designed for different situations, and picking the right one first saves you from building automation you don’t need.
+
+## Use Bulk SMS when…
+
+- You want to send one message at a future time: use scheduled Bulk SMS.
+- You have a large audience and need controlled pacing: use Bulk SMS with Drip Mode.
+- It’s a one-way announcement you don’t expect to turn into a long conversation.
+
+## Use Workflow SMS when…
+
+- The message should go out after an event or condition, like a form submission, a booking or a tag being added.
+- You need a multi-step follow-up sequence. HighLevel says to use a workflow for that.
+
+Tip: A simple test: if the message depends on what one contact did, it’s a workflow. If it’s the same message to a chosen group, it’s bulk SMS.
+
+## Where Drip Mode fits
+
+Drip Mode sends a bulk action in timed batches instead of all at once. HighLevel rebuilt it in 2025 so the same scheduler powers bulk SMS and MMS, bulk email, tag changes, adding contacts to workflows and opportunity updates. Use it whenever a send is big enough that replies would overwhelm your team.
+
+## The rules that apply to both
+
+- Get consent before texting anyone.
+- Always identify yourself and your business by name.
+- Make opting out easy and honour it.
+- For US 10-digit local numbers, finish A2P 10DLC registration before sending.
+
+## A typical setup that works
+
+1. Workflow SMS for speed-to-lead, booking confirmations and reminders.
+2. Bulk SMS with Drip Mode for monthly promotions to a consented Smart List.
+3. A workflow that catches replies to those promotions and routes interested contacts to your team.
+
+## FAQ
+Q: Can I use Drip Mode inside a workflow?
+A: HighLevel lists custom “Action – Drip” steps inside workflows among the actions that use the Drip Mode scheduler.
+
+Q: Is bulk SMS more likely to be filtered?
+A: Sending unwanted messages to unconsented lists is what causes problems. Consent, clear identification and sensible pacing matter more than the sending method.
+
+
+# How to A/B Test Email Campaigns in GoHighLevel
+URL: https://ghlarchitects.com/guides/gohighlevel-email-ab-testing/
+Updated: December 12, 2026
+
+A/B testing sends different versions of an email to part of your list, finds the version that performs best and sends that one to everyone else. In GoHighLevel it’s built into the email builder.
+
+## What you can test
+
+- Email Subject: different subject lines, to improve opens.
+- Email Content: different versions of the email itself, to improve clicks.
+- Up to six variations in one test.
+
+Tip: You can only test one thing per campaign: the subject or the content, not both. Change one element at a time so you know what made the difference.
+
+## How to set it up
+
+1. From the sub-account, go to Marketing → Email → Campaigns.
+2. Create a new campaign or open the one you want to test.
+3. In the Email Builder, open the A/B testing tab and turn on Enable A/B testing.
+4. Choose the test type: Email Subject or Email Content.
+5. Create your variations.
+6. Define the test audience and how HighLevel should pick the winner.
+7. Send now or schedule the campaign.
+
+## Know the limits
+
+- A/B test campaigns only work with Send Now or a scheduled send, not with batch schedule or RSS schedule.
+- If no result is clear by the end of the test window, HighLevel declares the first variation the winner by default.
+
+## Read the results
+
+Open the campaign’s statistics to see open rate, click rate and the winning variation. Note what won and use it as the starting point for your next campaign.
+
+## Ideas worth testing first
+
+- A question subject line against a direct benefit.
+- Short email against a longer story.
+- One call to action against two.
+
+## FAQ
+Q: How many versions can I test?
+A: Up to six variations of either the subject line or the content.
+
+Q: Can I A/B test emails inside workflows?
+A: HighLevel’s A/B testing article covers email campaigns. Workflows can split contacts with their own branching steps.
+
+
+# How to Read GoHighLevel Email Statistics (and What to Fix)
+URL: https://ghlarchitects.com/guides/gohighlevel-email-statistics/
+Updated: December 12, 2026
+
+Email statistics tell you which emails people open, click and act on, and which ones quietly hurt your sender reputation. HighLevel tracks campaigns, workflow emails and bulk sends in one place.
+
+## Where to find them
+
+Go to Marketing → Emails. HighLevel’s statistics cover one-time and scheduled campaigns, workflow emails and bulk action emails.
+
+## The reports that matter
+
+- Engagement Summary: a ranked list of your best emails by open or click rate, so you can see which emails and send times work.
+- Workflow email statistics: delivery outcomes for automated emails, including accepted, rejected and complained. These default to the last 30 days.
+- Bulk email statistics: results for emails sent through bulk actions.
+
+## Revenue view for campaigns
+
+HighLevel’s campaign statistics can also show top-performing emails by revenue. HighLevel says to enable it in the Beta settings first, then open Campaigns → Statistics and choose the last 7 or 30 days.
+
+## What to do with the numbers
+
+- Low opens: test subject lines and check your sending domain setup.
+- Opens but no clicks: one clearer call to action, higher up the email.
+- Complaints rising: tighten who you send to and how often.
+- Rejections: clean the list and check for invalid addresses.
+
+Tip: If you send through your own SMTP provider instead of LC Email, HighLevel notes that some statistics may be missing.
+
+## FAQ
+Q: Do workflow emails show in statistics?
+A: Yes. HighLevel tracks workflow emails separately, with a default view of the last 30 days.
+
+Q: Why are some numbers missing?
+A: HighLevel notes that accounts using their own SMTP provider may not see every statistic.
+
+
+# How to Add SEO to GoHighLevel Blog Posts (Step by Step)
+URL: https://ghlarchitects.com/guides/gohighlevel-blog-seo/
+Updated: December 12, 2026
+
+Every blog post you publish in GoHighLevel is a chance to rank for a search your customers make. But only if search engines can tell what the post is about. HighLevel lets you set SEO details for every post. Here's where they are and how to fill them in well.
+
+## Add SEO to a new post
+
+1. In your sub-account, go to Sites → Blogs.
+2. Open the blog site and click + New Post.
+3. Write and format the post.
+4. When it’s ready, click Continue in the top-right corner.
+5. Complete the post settings, such as category, author and keywords.
+6. Find the SEO Metadata settings and fill in the SEO title, post description, cover image and alt text.
+7. Choose to save, schedule or publish.
+
+## How to write each field
+
+- SEO title: put the main search phrase near the start and keep it readable.
+- Post description: HighLevel says 100 to 250 characters works best. Make it a reason to click, not a summary of everything.
+- Cover image: a relevant image people want to click.
+- Alt text: describe the image in plain words for people and search engines.
+
+Tip: One post, one main search phrase. Use it in the SEO title, the first paragraph and a heading, then write naturally.
+
+## Update SEO on existing posts
+
+1. Go to Sites → Blogs and open the blog site.
+2. Find the post in the list.
+3. Click the three dots next to it and update the SEO information. No need to recreate the post.
+
+## Beyond the fields
+
+- Link each post to the service page it supports.
+- Answer the question in the first paragraph.
+- Use clear headings so readers and search engines can scan.
+
+## FAQ
+Q: How long should a blog post description be?
+A: HighLevel suggests 100 to 250 characters.
+
+Q: Can I change SEO details after publishing?
+A: Yes. Update them from the blog post list without creating the post again.
+
+
+# GoHighLevel SEO Tool: What It Does, What It Costs and How to Use It
+URL: https://ghlarchitects.com/guides/gohighlevel-seo-tool-guide/
+Updated: December 12, 2026
+
+HighLevel has its own SEO toolkit for auditing sites, researching keywords, tracking rankings and analysing backlinks. Here is what it includes, according to HighLevel’s help center, and how to use it.
+
+## How to access it
+
+1. The agency enables SEO reselling for the sub-account. The SEO tab only appears after that.
+2. In the sub-account, go to Sites → SEO.
+3. Click Launch Advanced SEO to open the full toolkit in a new window.
+
+## The three tabs
+
+- Site Projects: monitors your domains, with site metrics, health, backlinks and traffic.
+- Local SEO: tracks Google Maps rankings for local businesses with heatmaps.
+- Settings: shows your quota usage.
+
+## What you can do
+
+- Keyword research: find keywords and check difficulty, search volume and ranking potential.
+- Rank tracking: follow rankings over time across several sites.
+- Site audits: find issues that hurt visibility, prioritised with AI recommendations.
+- AI fixes: generate fixes for meta descriptions, title tags, missing image alt text and keyword issues. Applying fixes uses credits; viewing them doesn’t.
+- Backlinks: check link quality, monitor new and lost links, disavow toxic links and research competitors’ links.
+
+## What it costs
+
+HighLevel charges agencies $79 per month for each sub-account with SEO enabled. In the reselling model, the client pays the agency, and the agency is billed by HighLevel. Agencies can review charges under Agency Settings → Billing → SEO Subscription → Show Sub-Accounts.
+
+## Quotas to plan around
+
+- 4 sites per sub-account (not refreshed monthly).
+- 1,000 keyword rank tracking credits per month and 5 rank tracking projects.
+- 100 keyword research lookups and 40 in-depth on-page audits per month.
+- 1,000 Local SEO heatmap points per month.
+
+Tip: A tool shows you what to fix. Rankings still come from the fixes, the content and the links, so plan time for the work, not just the reports.
+
+## FAQ
+Q: Why can’t I see SEO in my sub-account?
+A: The SEO tab only appears after the agency enables SEO reselling for that sub-account.
+
+Q: Does the SEO tool write content?
+A: It includes AI content suggestions and a premium AI article quota. Fixes and generations use credits.
+
+
+# How to Set Up GoHighLevel Social Planner (and Post Everywhere from One Place)
+URL: https://ghlarchitects.com/guides/gohighlevel-social-planner-setup/
+Updated: December 12, 2026
+
+Social Planner lets you create, schedule and publish social posts from your HighLevel account, so you stop switching between apps. Here’s how to set it up properly.
+
+## 1. Connect your accounts
+
+1. Go to Marketing → Social Planner.
+2. Click the Settings gear and open Social Accounts.
+3. Click + Connect Social and choose the platform.
+4. Sign in and approve the permissions. Repeat for each brand, location or profile you manage.
+
+Supported platforms include Facebook, Instagram, LinkedIn, YouTube, Pinterest, TikTok, Google Business Profile, Threads and Bluesky. What each one supports varies by platform.
+
+## 2. Write one post, customised per platform
+
+Select several platforms in one post, then customise the caption and media for each channel. A LinkedIn caption and an Instagram caption shouldn’t be the same, and you don’t need separate posts to make them different.
+
+## 3. Know the posting limits
+
+- TikTok: 15 posts per 24 hours.
+- YouTube: 25 posts per 24 hours.
+- LinkedIn: 200 posts per 24 hours.
+- Pinterest: 25 posts per 5 minutes.
+
+Tip: Instagram captions allow up to 2,200 characters. Put the hook in the first line, because that’s all most people see.
+
+## 4. Track what works
+
+Go to Marketing → Social Planner → Statistics to see posting volume, visibility and engagement across platforms. Filter by platform or account. HighLevel notes that available metrics vary by platform.
+
+## 5. Keep accounts connected
+
+Scheduled posts can’t publish to a disconnected account. If a platform disconnects, reconnect it and review your scheduled posts.
+
+## FAQ
+Q: Can I manage several brands in one Social Planner?
+A: Yes. Connect multiple accounts and manage brands, locations and profiles from the same planner.
+
+Q: Can I reply to comments in Social Planner?
+A: For supported platforms, including Facebook, Instagram and LinkedIn, on posts published through Social Planner.
+
+
+# GoHighLevel Social Planner Analytics and Post Sync: What You Can Track
+URL: https://ghlarchitects.com/guides/gohighlevel-social-planner-analytics/
+Updated: December 12, 2026
+
+Posting is half of social media. The other half is knowing what worked. Social Planner has advanced analytics and Post Sync, which brings posts you published elsewhere into HighLevel.
+
+## Advanced analytics
+
+Go to Marketing → Social Planner → Statistics for one view of posting volume, visibility and engagement. Supported platforms include Facebook, Instagram, LinkedIn, YouTube, Pinterest, TikTok, Google Business Profile, Threads and Bluesky, and the metrics available vary by platform.
+
+## Post Sync
+
+Post Sync imports supported posts you published natively, so performance is in one place. HighLevel lists Facebook, Instagram, LinkedIn, TikTok, Google Business Profile, Threads, Bluesky and Pinterest.
+
+- Once an account is connected with Post Sync enabled, HighLevel starts importing supported posts automatically.
+- Google Business Profile and Threads sync are switched on under Settings → Labs in the sub-account.
+- Sync is one-way: editing a synced post in Social Planner doesn’t change the original on the platform.
+
+## Before you report to a client
+
+- Check which metrics each platform provides, because they differ.
+- Compare the same date ranges month to month.
+- Pair engagement with leads in your CRM, since likes alone don’t pay the bills.
+
+Tip: Tag contacts who come from social with their source, so you can show leads and revenue from social, not just reach.
+
+## FAQ
+Q: Does Post Sync change my original posts?
+A: No. HighLevel says Post Sync is one-way.
+
+Q: Why do some platforms show fewer metrics?
+A: Each platform shares different data, so available metrics vary.
+
+
+# How to Run Facebook & Instagram Lead Ads from GoHighLevel Ad Manager
+URL: https://ghlarchitects.com/guides/gohighlevel-facebook-lead-ads-setup/
+Updated: December 12, 2026
+
+Running Meta lead ads from GoHighLevel Ad Manager puts the ad, the lead and the follow-up in one place. No more downloading leads from Meta. Here is the setup, step by step.
+
+## Before you start
+
+- A Meta ads account. HighLevel says onboarding can’t finish without one.
+- A Facebook Page connected during setup.
+- A payment method on the Meta ads account, because ad spend is charged there.
+
+## 1. Activate and connect
+
+1. Go to Marketing → Ad Manager. If prompted, click Activate Ads Manager.
+2. Click Connect Facebook, log in and grant permissions.
+3. Select the Meta ads account and Facebook Page, click Connect, then Get Started.
+
+## 2. Create the campaign
+
+1. Click + Create Campaign, choose Meta and click Next.
+2. Start from scratch or use a template.
+3. Choose Lead Generation as the objective and set any Special Ad Category.
+
+## 3. Set up the ad set
+
+Name it and choose the Facebook Page, the Instagram account if you have one, placements, budget and schedule, and audience and location.
+
+## 4. Add the lead form
+
+1. At the ad level, select Facebook Lead Form.
+2. Pick an existing form or click Create Facebook Form.
+3. Map every question to the matching HighLevel contact field. Unmapped answers don’t land in the right fields.
+
+Tip: Test the form before spending a dollar. Submit a test lead and check it arrives in the contact with every field filled.
+
+## 5. Add the creative and publish
+
+Add the ad name, primary text, headline, call to action and an image, carousel or video. Click Review, then Publish Campaign Now.
+
+## 6. Follow up instantly
+
+Build a workflow with the Facebook Lead Form Submitted trigger to text, email and assign every new lead the moment it syncs. Speed is what turns a form fill into a conversation.
+
+## FAQ
+Q: Why is the Get Started button disabled?
+A: HighLevel says it stays disabled until the Meta ads account and Facebook Page connection are complete.
+
+Q: Who charges the ad spend?
+A: Meta, to the payment method on the selected Meta ads account.
+
+
+# How to Send Conversions to Meta from GoHighLevel (Conversions API)
+URL: https://ghlarchitects.com/guides/gohighlevel-meta-conversions-api/
+Updated: December 12, 2026
+
+Meta only knows what you tell it. If it only sees form fills, it finds more people who fill in forms. Sending real outcomes, like bookings, purchases and won deals, back through the Conversions API teaches it what a good lead looks like.
+
+## What the Conversions API is
+
+HighLevel describes it as a server-side way to send conversion events from HighLevel to Meta. It can capture events that browser restrictions or ad blockers might otherwise stop.
+
+## Two ways to send events
+
+- Ad Manager conversion pixels: create and manage pixels in Ad Manager. When a workflow’s Meta Conversion API action uses the Ad Manager connection type, eligible pixels are available to select and HighLevel manages the access token.
+- Workflow action: add the Meta Conversion API action to any workflow and choose the event to send.
+
+## Pick the right triggers
+
+- Form or survey submitted.
+- Appointment booked.
+- Pipeline Stage Change, for example to qualified or won.
+- Contact Tag Added, when a tag marks a real outcome.
+
+## Make attribution work
+
+- HighLevel says attribution depends on the contact having Meta attribution information, such as data captured from the ad click.
+- Add UTM parameters to your Meta ads so HighLevel can record the campaign, ad set and ad on each contact.
+- Use the Test Workflow button. HighLevel confirms it works for testing Facebook conversions.
+
+Tip: Start with one high-value event, like a booked call or a purchase, before adding more.
+
+## FAQ
+Q: Does the Conversions API guarantee perfect attribution?
+A: No. HighLevel says it improves event delivery, but attribution also depends on customer data, event matching, consent and Meta’s reporting rules.
+
+Q: Can I send an event when a deal is won?
+A: Yes. A workflow triggered by a pipeline stage change can send a Conversions API event using the attribution information stored on the contact.
+
+
+# How to Launch TikTok Lead Ads from GoHighLevel Ad Manager
+URL: https://ghlarchitects.com/guides/gohighlevel-tiktok-lead-ads-campaign/
+Updated: December 12, 2026
+
+GoHighLevel Ad Manager now runs TikTok lead generation campaigns next to Meta, Google and LinkedIn. Here’s how to launch one, based on HighLevel’s help center.
+
+## 1. Connect your TikTok ad account
+
+1. Open the right sub-account and go to Marketing → Ad Manager.
+2. Open Settings → TikTok → Ad Accounts.
+3. Click Connect Account, sign in to TikTok and approve the permissions.
+4. Select the Business Center and ad account, then click Save.
+
+Each sub-account supports one active Business Center and ad account at a time.
+
+## 2. Create the campaign
+
+1. In Ad Manager, go to Campaigns and click Create Campaign.
+2. Select TikTok, then Start from Scratch.
+3. Name the campaign and confirm the objective is Lead Generation.
+4. Add any Special Ad Categories that apply: housing, employment or credit.
+
+Tip: Already have a TikTok post that performs? In Social Planner, open the post’s menu, choose Run as Ad and pick TikTok.
+
+## 3. Set up the ad group
+
+- Destination: Instant Form (people submit details without leaving TikTok) or Direct Messages (people start a chat with your account).
+- Instant Forms must already be published in TikTok Ads Manager. HighLevel can’t create them yet.
+- Budget and schedule.
+- Audience controls: locations, minimum age and languages. Targeting guidance like interests is a preference, not a strict limit.
+
+## 4. Build the ad
+
+1. Enter the ad name and confirm the destination.
+2. Choose a call to action.
+3. Under Post As, pick your TikTok identity.
+4. Write the ad text.
+5. Upload one video or carousel images.
+6. Check the preview, click Review, fix any validation messages and click Publish.
+
+## Limits to know
+
+- Lead Generation is the only supported objective.
+- Campaigns made in TikTok Ads Manager aren’t managed or reported in HighLevel.
+- Templates and snapshots aren’t supported for TikTok campaigns.
+
+## FAQ
+Q: How do the leads reach my CRM?
+A: Instant Form leads need the TikTok Lead Ads integration with field mapping. Then a TikTok Form Submitted workflow can follow up automatically.
+
+Q: Can I use images?
+A: Yes, as carousel images, or a single video.
+
+
+# How to Connect TikTok Lead Forms to GoHighLevel (Field Mapping)
+URL: https://ghlarchitects.com/guides/gohighlevel-tiktok-lead-ads-integration/
+Updated: December 12, 2026
+
+TikTok leads are only valuable if someone follows them up fast. Connecting TikTok Lead Ads to GoHighLevel sends each form submission straight into your CRM.
+
+## What you need
+
+- Access to the TikTok Business account you’re connecting.
+- A TikTok advertising account.
+- A TikTok Instant Form for your lead campaign.
+- Access to the HighLevel sub-account that will receive the leads.
+
+## 1. Connect TikTok Lead Ads
+
+1. In the sub-account, go to Settings → Integrations.
+2. Find TikTok Lead Ads and click Connect.
+3. Open External Connection to check the account name, email and status.
+4. Open Manage Tiktok Accounts → Ad Account, select your ad account and click Save.
+
+HighLevel notes that the newer Marketplace version is in Labs during early access. Existing connections keep working and are planned to migrate automatically later.
+
+## 2. Map the form fields
+
+1. Open Manage Tiktok Accounts → Form Field Mapping.
+2. Review each form’s mapping and sync status. Click Refresh Forms if a form is missing.
+3. Click the edit icon for the form.
+4. Match each TikTok field to a CRM field and click Confirm. Mapped fields show a Mapped status.
+
+Tip: HighLevel notes that multi-select answers aren’t supported in TikTok Lead Ads mapping yet. Use single-choice questions.
+
+## 3. Follow up automatically
+
+Create a workflow with the TikTok Form Submitted trigger. Send a text and email straight away, assign the lead and add it to your pipeline. Test with a real submission before your budget goes live.
+
+## FAQ
+Q: Will my existing TikTok workflows break?
+A: HighLevel says existing TikTok Lead Ads workflows remain compatible with the Marketplace migration.
+
+Q: Does it work in every country?
+A: HighLevel notes the integration won’t work in countries where TikTok is banned by the government.
+
+
+# How to Schedule YouTube Shorts and Videos in GoHighLevel
+URL: https://ghlarchitects.com/guides/gohighlevel-schedule-youtube-shorts/
+Updated: December 12, 2026
+
+You can publish YouTube Videos and Shorts from GoHighLevel’s Social Planner, alongside your other channels. Here’s how.
+
+## 1. Connect the channel
+
+1. Go to Marketing → Social Planner.
+2. Click the Settings gear and open Social Accounts.
+3. Click + Connect Social and select YouTube.
+4. Sign in with the Google account that owns the channel, approve permissions and select the channel.
+
+Tip: Only the channel’s Primary Owner can authorise the connection. Manager access isn’t enough.
+
+## 2. Create the post
+
+1. Click + New Post, then Create New Post.
+2. Select the YouTube channel and upload the video.
+3. Write the description in the caption field.
+4. Choose Video or Shorts. With Shorts, HighLevel adds #shorts to the title automatically.
+5. Enter a title, which YouTube requires.
+6. Choose Public, Private or Unlisted.
+7. Add a follow-up comment if you want one.
+8. Publish now or schedule it.
+
+## Limits
+
+- Uploads up to 1 GB for Videos and Shorts.
+- Shorts up to 3 minutes long, with a vertical 9:16 ratio recommended.
+- Custom thumbnails for eligible standard Videos only, not Shorts: PNG or JPEG up to 2 MB.
+- YouTube allows 25 posts per 24 hours from Social Planner.
+
+## Edit for the first three seconds
+
+Shorts are swiped past fast. Open with the payoff or the question, add captions for silent viewers, and keep one idea per Short.
+
+## FAQ
+Q: Why doesn’t my channel appear?
+A: HighLevel says to sign in with the Google account that owns the channel.
+
+Q: Can I bulk schedule YouTube posts?
+A: Yes, through Social Planner’s Advanced CSV, which includes YouTube title, privacy and video type fields.
+
+
+# How to Schedule Instagram Reels in GoHighLevel Social Planner
+URL: https://ghlarchitects.com/guides/gohighlevel-schedule-instagram-reels/
+Updated: December 12, 2026
+
+Instagram Reels can be created and scheduled straight from GoHighLevel. Here’s the process and the specs that stop uploads failing.
+
+## Supported accounts
+
+Instagram Business and Creator accounts. Personal accounts aren’t supported. Connect through a Facebook-linked setup or the direct Instagram integration.
+
+## Publish or schedule a Reel
+
+1. Go to Marketing → Social Planner, click + New Post and select Create New Post.
+2. Under Post To, choose your Instagram account.
+3. Select Reel as the post type.
+4. Upload one video and write your caption. Check the preview.
+5. Optional: hover over the video, click the pencil icon, choose Edit Video Thumbnail and pick or upload a cover.
+6. Choose Post Now, Schedule for Later or Save as Draft.
+
+## Video specs
+
+- Length: 3 seconds to 15 minutes.
+- Size: up to 300 MB.
+- Aspect ratio: 9:16 vertical recommended.
+- One video per Reel. Images can’t be used to create a Reel.
+- Caption: up to 2,200 characters.
+- Custom thumbnail: up to 8 MB.
+
+## If an upload fails
+
+- Check the size and length against the specs.
+- Check the account is still connected. Scheduled content can’t publish to a disconnected account.
+- Check the account permissions.
+
+## FAQ
+Q: Can I post a Reel from a personal Instagram account?
+A: No. HighLevel supports Business and Creator accounts.
+
+Q: Can I finish a Reel later?
+A: Yes. Save it as a draft and come back to it.
+
+
+# How to Create a Brand Board in GoHighLevel (Logos, Colours & Fonts)
+URL: https://ghlarchitects.com/guides/gohighlevel-brand-board/
+Updated: December 12, 2026
+
+A Brand Board is where your brand lives inside GoHighLevel. Each one holds a Design Kit with your logos, brand colours and typography, so your website, emails and social posts look like they come from the same business.
+
+## Create a Brand Board
+
+1. In the sub-account, go to Marketing.
+2. Click Brand Boards in the top navigation.
+3. Create a new board and set up its Design Kit: upload your logos, add your brand colours and choose your typography.
+
+## Edit the Design Kit
+
+1. Go to Marketing → Brand Boards and open the board.
+2. Update logos, colours or typography.
+3. Save your changes.
+
+Tip: Updating the Design Kit doesn’t automatically restyle existing pages or emails. HighLevel says to update those separately, so plan a quick sweep after a rebrand.
+
+## Good to know
+
+- Replacing a logo in the Design Kit doesn’t delete the old file from your Media Library. Delete it there if you need to.
+- You can create several boards for different brands or products.
+- Agencies can manage Brand Boards through HighLevel’s public API.
+
+## FAQ
+Q: Where are Brand Boards in GoHighLevel?
+A: Under Marketing → Brand Boards.
+
+Q: Will changing my colours update my website?
+A: Not automatically. Existing pages and emails need updating separately.
+
+
+# How to Create and Edit Images in GoHighLevel (Ask AI + Image Editor)
+URL: https://ghlarchitects.com/guides/gohighlevel-ai-images-and-editor/
+Updated: December 12, 2026
+
+GoHighLevel has two image tools: AI generation and editing with Ask AI, and a simple built-in editor in your Media Library. Used together, they cover quick visuals for posts, emails and pages.
+
+## Generate and edit images with Ask AI
+
+1. Open a Content AI workflow, for example Marketing → Social Planner, and create a post with an AI image or open one you made.
+2. Click Edit with Ask AI.
+3. Type your edit in plain words, like “make the background lighter”.
+4. Submit and wait for the new version.
+5. Click the Save icon to add the image to your Media Library permanently.
+
+Tip: Images stay inside the Ask AI session until you click Save. Save the ones you want to keep.
+
+Ask AI supports several aspect ratios for social posts, Stories, banners, portrait and landscape graphics.
+
+## Crop and adjust in the Media Library
+
+1. Click Media Storage in the sub-account, or open the Media Library from Social Planner via Upload from Media Storage.
+2. Hover over the image, click the three dots and click Edit.
+3. Crop, rotate, flip and adjust brightness and contrast. Use undo and redo as needed.
+4. Click Save and name the image.
+
+Edited images are immediately available anywhere the Media Library appears, including Social Planner, funnels and the email builder.
+
+## When to use a designer instead
+
+- Ad creatives you’ll spend real money behind.
+- Anything with exact brand text, which AI images often get wrong.
+- A consistent series of graphics that must match each other.
+
+## FAQ
+Q: Do AI image edits cost extra?
+A: HighLevel says these capabilities are included for accounts with AI Employee access and when using Pay Per Use for Content AI.
+
+Q: Can the editor resize images?
+A: It can crop, rotate, flip and adjust brightness and contrast.
 

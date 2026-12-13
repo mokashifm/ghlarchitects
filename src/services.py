@@ -9,6 +9,7 @@ CATS = [
     ("deliver", "Messaging & deliverability", "Make sure your texts and emails actually arrive."),
     ("connect", "Integrations & migration", "Connect your tools and move everything into one place."),
     ("support", "Ongoing support", "Keep your system running and growing every month."),
+    ("grow", "Marketing & growth", "Traffic, content and campaigns that run through your HighLevel."),
 ]
 
 S = []
@@ -58,10 +59,11 @@ svc(slug="funnels-landing-pages", cat="build", icon="funnel", name="Funnels & La
     pains=[("Your pages look dated or break on mobile", "Visitors leave before they even read the offer."),
            ("Funnels aren't connected to anything", "Leads land in GoHighLevel with no follow-up and no tracking."),
            ("You keep rebuilding the same pages", "Every campaign starts from a blank page.")],
-    includes=["Lead-capture and opt-in funnels", "Booking and application funnels", "Sales pages with order forms, bumps and upsells", "Webinar and event registration", "Thank-you and confirmation pages", "Mobile-first design and speed checks", "Pixel and conversion tracking", "Connected forms, tags and follow-up"],
+    includes=["Lead-capture and opt-in funnels", "Booking and application funnels", "Sales pages with order bumps, one-click upsells and downsells", "Webinar and event registration", "Thank-you and confirmation pages", "Mobile-first design and speed checks", "Pixel and conversion tracking", "Connected forms, tags and follow-up"],
     who=["Coaches, consultants and course creators", "Local and service businesses", "Agencies needing funnels for clients"],
     faqs=[("Can you copy a design I like?", "We can match a layout and style you like, using your own brand and content."),
-          ("Do you connect my domain?", "Yes. We connect your domain or subdomain and check that SSL is working.")])
+          ("Do you connect my domain?", "Yes. We connect your domain or subdomain and check that SSL is working."),
+          ("Can you add order bumps, upsells and downsells?", "Yes. We add order bumps to your checkout, one-click upsells after purchase that reuse the buyer's payment details, and a lower-priced downsell for buyers who say no. HighLevel recommends keeping upsell steps on the same domain, and we do.")])
 
 svc(slug="website-design", cat="build", icon="layout", name="Website Design",
     short="Fast, mobile-ready websites built inside GoHighLevel and wired to your CRM.",
@@ -396,10 +398,127 @@ svc(slug="training-consulting", cat="support", icon="cap", name="Training & Stra
     faqs=[("Are sessions recorded?", "Yes, you get the recording."),
           ("Can you train my whole team?", "Yes, sessions can include your team.")])
 
+# ---------------- GROW (marketing that runs through HighLevel) ----------------
+svc(slug="gohighlevel-sms-marketing", cat="grow", icon="sms", name="SMS Marketing",
+    short="Bulk SMS campaigns, drip sends and automated text follow-up from your HighLevel account, written and sent for you.",
+    h1="GoHighLevel SMS marketing, done for you",
+    intro="Text gets read. But a badly timed blast to a cold list gets you opt-outs, carrier filtering and a dead number. We plan, write and send your GoHighLevel SMS campaigns the right way: consented lists, the right sending method for each message, drip pacing for big sends and follow-up workflows that turn replies into bookings.",
+    pains=[("You blasted a list and got opt-outs instead of sales", "One generic message to everyone, all at once, with no reason to reply."),
+           ("Nobody on your team owns SMS", "The tool is there, but campaigns only go out when someone remembers."),
+           ("Replies come in and nothing happens", "A lead texts back “yes” and waits hours for a human.")],
+    includes=["SMS campaign calendar for promotions, reminders and re-engagement", "Copy written for each message, with your business name and opt-out wording", "Smart Lists so each send targets the right people", "Bulk SMS with scheduling or Drip Mode pacing", "Workflow SMS for messages triggered by actions", "Reply handling that routes hot leads to your team or AI", "Text snippets saved as reusable templates", "Send results reviewed in Bulk Actions after each campaign"],
+    who=["Local businesses with a customer list", "Agencies running SMS for clients", "Anyone whose texts go out but don't convert"],
+    faqs=[("Do I need A2P 10DLC registration first?", "To text US contacts from a 10-digit local number, yes. We check your registration before any campaign goes out, and can handle it for you if it isn't done."),
+          ("Bulk SMS or a workflow: which do you use?", "HighLevel's own rule of thumb: Bulk SMS for one message to a chosen audience, Drip Mode for large audiences that need pacing, and Workflow SMS or a full workflow for messages triggered by an action or multi-step follow-up. We pick per campaign."),
+          ("What is Drip Mode?", "A HighLevel setting that sends a large bulk message in smaller timed batches instead of all at once. You set the start date and how many contacts go in each batch."),
+          ("Can you text people who never opted in?", "No. HighLevel's SMS guide says to get consent before adding anyone to an SMS campaign and to always identify your business. We only send to consented contacts."),
+          ("Where do I see how a campaign did?", "In Contacts → Bulk Actions, where each send shows its status and results.")])
+
+svc(slug="gohighlevel-email-marketing", cat="grow", icon="mail", name="Email Marketing",
+    short="Newsletters, promotions and nurture sequences written, designed, tested and sent from HighLevel.",
+    h1="GoHighLevel email marketing that gets opened and clicked",
+    intro="Your list is the one audience you own. We write and design your GoHighLevel email campaigns, build the nurture sequences behind them, A/B test subject lines and content, and read the statistics after every send, so your emails turn into replies, bookings and sales instead of unread clutter.",
+    pains=[("Your list hasn't heard from you in months", "Then one promo goes out, and the unsubscribes pile up."),
+           ("Every email is a guess", "No testing, so you never learn which subject lines or offers actually work."),
+           ("Emails look fine to you but break for readers", "Images missing, buttons too small on phones, links that go nowhere.")],
+    includes=["Monthly email plan: newsletters, offers and launches", "Copy and design in the HighLevel email builder", "Brand colors, fonts and logo applied to every template", "A/B tests on subject lines or content", "Nurture and re-engagement sequences in workflows", "Segmented sends so each email reaches the right people", "Statistics reviewed after each campaign", "Technical checks on your sending domain before launch"],
+    who=["Businesses with a list they rarely email", "Coaches, course creators and local services", "Agencies that want email handled for clients"],
+    faqs=[("Can you A/B test our emails?", "Yes. HighLevel lets you test up to six variations of either the subject line or the content in one campaign. Not both at once, and A/B tests can't use batch or RSS scheduling."),
+          ("Where are the results?", "Marketing → Emails shows email statistics across campaigns, workflows and bulk sends, so we can see what worked and what to change."),
+          ("Is this the same as email deliverability?", "No. Deliverability is the technical setup that gets emails into the inbox: sending domain, SPF, DKIM and DMARC. Email marketing is what you send once that's in place. We check the setup first and fix it if needed."),
+          ("Do you write the emails?", "Yes. We write, design and schedule them, and you approve before anything goes out.")])
+
+svc(slug="gohighlevel-seo-services", cat="grow", icon="trend", name="SEO: On-Page & Off-Page",
+    short="On-page SEO for your HighLevel website, funnels and blog, plus off-page work: backlinks, local rankings and Google Business Profile.",
+    h1="GoHighLevel SEO services: on-page and off-page",
+    intro="A beautiful HighLevel website that nobody finds is a brochure in a drawer. We fix the on-page side, from titles, descriptions, headings, images and internal links to blog posts written for real searches, and build the off-page side with backlinks, local map rankings and a Google Business Profile that stays active.",
+    pains=[("Your site gets almost no search traffic", "It looks good, but it doesn't show up for the searches your customers make."),
+           ("Every page has the same title or none at all", "Search engines can't tell what each page is about."),
+           ("You're invisible on Google Maps", "Competitors with worse service outrank you locally.")],
+    includes=["Keyword research for your services and locations", "SEO titles, meta descriptions and headings on every page", "Image alt text and internal links", "SEO blog posts with titles, descriptions and cover images set", "Site audit with issues fixed in order of impact", "Backlink analysis, new links and toxic-link cleanup", "Local SEO and Google Business Profile posting", "Monthly ranking and traffic report"],
+    who=["Local businesses that rely on Google", "Businesses with a HighLevel website or blog", "Agencies offering SEO to their clients"],
+    faqs=[("Can GoHighLevel websites rank on Google?", "Yes, if the pages are built and optimised properly. Every page needs a clear topic, its own title and description, good headings, fast images with alt text and links from other pages and sites."),
+          ("Do you use HighLevel's SEO tool?", "Where you have it. HighLevel's SEO feature lives under Sites → SEO once the agency enables SEO reselling for the sub-account. It covers site audits, keyword research, rank tracking, backlink analysis and Local SEO heatmaps. We also work without it."),
+          ("What's the difference between on-page and off-page SEO?", "On-page is everything on your own site: content, titles, descriptions, headings, images and internal links. Off-page is everything elsewhere that builds trust: backlinks, local listings, reviews and your Google Business Profile."),
+          ("How long does SEO take?", "It's gradual. Technical fixes can be picked up as soon as Google recrawls a page, while new content and links usually take months to build rankings. We report progress monthly."),
+          ("Can you guarantee first place on Google?", "No one can honestly guarantee a ranking. We do the work that moves rankings and show you the results every month.")])
+
+svc(slug="gohighlevel-social-media-management", cat="grow", icon="share", name="Social Media Management",
+    short="Content planned, created and scheduled through HighLevel Social Planner across Facebook, Instagram, LinkedIn, TikTok, YouTube and Google Business Profile.",
+    h1="Social media management with GoHighLevel Social Planner",
+    intro="Posting once a month and hoping is not a strategy. We plan your content, create the posts, reels and graphics, schedule everything from HighLevel's Social Planner and track what performs, so every platform stays active and your social media starts bringing in leads you can follow up in the same CRM.",
+    pains=[("Your social accounts look abandoned", "The last post is from months ago, and prospects notice."),
+           ("You log into six apps to post one thing", "Every platform has its own login, format and schedule."),
+           ("You don't know what's working", "Likes go up and down, but nobody connects posts to leads.")],
+    includes=["Monthly content calendar and themes", "Posts, carousels, reels and stories created for you", "Captions customised for each platform", "Scheduling in Social Planner, including bulk CSV uploads", "Facebook, Instagram, LinkedIn, TikTok, YouTube and Google Business Profile", "Comment replies on supported platforms", "Monthly performance report from Social Planner statistics", "Brand Voice set up so AI drafts sound like you"],
+    who=["Businesses with no time to post consistently", "Agencies managing client social accounts", "Brands that want social leads in their CRM"],
+    faqs=[("Which platforms can you post to from HighLevel?", "Social Planner covers Facebook, Instagram, LinkedIn, TikTok, YouTube, Pinterest, Google Business Profile, Threads and Bluesky. What each one supports varies by platform."),
+          ("Can each platform get its own caption?", "Yes. Social Planner lets you customise the caption and media for each channel in the same post, so LinkedIn doesn't get your TikTok caption."),
+          ("Can you schedule a whole month at once?", "Yes. Social Planner's Advanced CSV lets us bulk-schedule posts, stories, reels and shorts across platforms in one upload."),
+          ("Do you create the content too?", "Yes. Posts, graphics and short videos are all included in the plan we agree, and you approve before anything goes live.")])
+
+svc(slug="gohighlevel-facebook-ads", cat="grow", icon="target", name="Meta Ads (Facebook & Instagram)",
+    short="Facebook and Instagram lead campaigns run from HighLevel Ad Manager, with leads mapped into your CRM and conversions sent back to Meta.",
+    h1="GoHighLevel Facebook & Instagram ads management",
+    intro="Most ad budgets leak between the ad and the CRM: leads that never arrive, fields that don't map, and Meta optimising for cheap form fills instead of real customers. We build and run your Meta lead campaigns from HighLevel Ad Manager, map every form field into your CRM, follow up instantly and send conversion data back to Meta so it finds more people who actually buy.",
+    pains=[("You're paying for leads that never reach your CRM", "Lead forms sit in Meta while your team waits for a spreadsheet."),
+           ("Leads come in, but they're junk", "Meta is optimising for form fills, not for customers who book or buy."),
+           ("You can't tell which ad made money", "No tracking between the ad, the lead and the sale.")],
+    includes=["Campaign strategy, audiences and budget plan", "Lead Generation campaigns built in HighLevel Ad Manager", "Facebook Lead Forms created and mapped to contact fields", "Ad creative: copy, images, carousels and video", "Instant follow-up workflows for every new lead", "Conversion data sent back to Meta through Conversions API", "UTM tracking so you see which ad brought which lead", "Weekly optimisation and a monthly results report"],
+    who=["Local and service businesses buying leads", "Agencies running Meta ads for clients", "Anyone with leads stuck in Meta or a spreadsheet"],
+    faqs=[("Do you run ads from HighLevel or from Meta Ads Manager?", "From HighLevel Ad Manager where it fits, since leads land straight in your CRM. Activate it under Marketing → Ad Manager, connect Facebook, pick your Meta ads account and Facebook Page, then create Lead Generation campaigns."),
+          ("Who pays for the ad spend?", "You do, directly. HighLevel says Meta ad spend is charged to the payment method on the Meta ads account you select. Our fee is separate."),
+          ("Why send conversion data back to Meta?", "So Meta learns which leads turned into customers. HighLevel can send these events through the Conversions API from workflows, for example when a lead books or moves to a won stage. Attribution still depends on the contact having Meta attribution data."),
+          ("Can you fix our existing lead form sync?", "Yes. Unmapped fields are one of the most common problems. We map each question to the right HighLevel field and test it end to end.")])
+
+svc(slug="gohighlevel-tiktok-ads", cat="grow", icon="music", name="TikTok Ads",
+    short="TikTok lead generation campaigns from HighLevel Ad Manager, with Instant Form leads synced to your CRM and followed up automatically.",
+    h1="GoHighLevel TikTok ads management for lead generation",
+    intro="TikTok reaches people your other ads don't, but only if the creative stops the scroll and the leads actually get followed up. We build TikTok lead campaigns from HighLevel Ad Manager, create the video ads, connect TikTok lead forms to your CRM and trigger follow-up the moment a form comes in.",
+    pains=[("You know your customers are on TikTok", "But nobody on your team knows how to run ads there."),
+           ("TikTok leads sit in TikTok", "They have to be downloaded and uploaded by hand, days later."),
+           ("Your ads look like ads", "Polished brand videos that people swipe past in a second.")],
+    includes=["TikTok Business Center and ad account connected", "Lead Generation campaigns built in HighLevel Ad Manager", "Instant Form or Direct Message lead setup", "Location, age and language controls with targeting guidance", "Native-style video ads made for TikTok", "TikTok Lead Ads integration with field mapping", "Follow-up workflows triggered by TikTok Form Submitted", "Weekly optimisation and a monthly results report"],
+    who=["Businesses with a younger or local audience", "Brands with products that demo well on video", "Agencies adding TikTok to client campaigns"],
+    faqs=[("Can HighLevel run TikTok ads?", "Yes, for lead generation. HighLevel Ad Manager runs TikTok Lead Generation campaigns alongside Meta, Google and LinkedIn. Lead Generation is currently the only supported objective."),
+          ("Instant Form or Direct Messages?", "Instant Forms let people send their details without leaving TikTok. Direct Messages start a chat with your TikTok account. HighLevel supports both. Instant Forms must be created in TikTok Ads Manager first."),
+          ("How do TikTok leads get into my CRM?", "Through the TikTok Lead Ads integration with field mapping. Then a TikTok Form Submitted workflow can start follow-up automatically."),
+          ("Can I manage campaigns I already built in TikTok?", "Not from HighLevel. HighLevel says campaigns made in TikTok Ads Manager aren't managed or reported in Ad Manager, so we rebuild the ones worth keeping.")])
+
+svc(slug="gohighlevel-video-editing", cat="grow", icon="video", name="Video Editing",
+    short="Reels, TikToks, YouTube Shorts, ad videos and funnel videos edited and published through your HighLevel account.",
+    h1="Video editing for GoHighLevel funnels, ads & social media",
+    intro="Video sells, but raw footage doesn't. We edit your recordings into scroll-stopping reels, TikToks, YouTube Shorts, ad videos and sales videos for your funnels, with captions, hooks and your branding, then publish them through HighLevel so content, ads and follow-up all live in one place.",
+    pains=[("Your best footage is sitting on your phone", "You record videos, but nobody has time to edit them."),
+           ("Your videos don't hold attention", "No hook in the first seconds, no captions, no reason to keep watching."),
+           ("Every platform wants a different format", "Vertical for reels, square for feeds, longer for YouTube.")],
+    includes=["Short-form edits for Reels, TikTok and YouTube Shorts", "Hooks, captions, B-roll and on-brand text", "Ad videos for Meta and TikTok campaigns", "Sales and testimonial videos for funnels", "Thumbnails and covers", "Correct formats for each platform", "Publishing through Social Planner", "Monthly video plan and repurposing of long videos"],
+    who=["Coaches, consultants and experts who record content", "Local businesses with customer stories to tell", "Agencies that need video for client ads"],
+    faqs=[("Can you post the videos for us too?", "Yes. We schedule them from HighLevel's Social Planner, including Instagram Reels, TikTok and YouTube Videos and Shorts."),
+          ("Are there limits for YouTube uploads from HighLevel?", "HighLevel says YouTube Videos and Shorts uploaded through Social Planner can be up to 1 GB, Shorts can be up to 3 minutes long, and a vertical 9:16 ratio is recommended for Shorts."),
+          ("What do you need from us?", "Your raw footage, logo and brand colours, plus any examples of styles you like. We can also script videos with you."),
+          ("Can you make videos without us filming?", "Yes, for some formats. We can build motion graphics and animated videos from your brand assets, and use HighLevel's AI tools for short clips where they fit.")])
+
+svc(slug="gohighlevel-graphic-design", cat="grow", icon="palette", name="Graphic Design",
+    short="Ad creatives, social graphics, email headers and funnel visuals, designed to your brand and saved in HighLevel.",
+    h1="Graphic design for GoHighLevel funnels, emails, ads & social",
+    intro="Your design is the first thing people judge. We create on-brand graphics for your ads, social posts, emails and funnel pages, set up your Brand Board in HighLevel so every asset uses the same logos, colours and fonts, and keep everything in your Media Library ready to use.",
+    pains=[("Your brand looks different everywhere", "Different colours on the website, the emails and the ads."),
+           ("Your ad creatives get ignored", "Stock photos and busy designs that blend into the feed."),
+           ("You wait days for every small graphic", "One banner turns into a week of back and forth.")],
+    includes=["Brand Board with logos, colours and typography", "Ad creatives for Meta and TikTok", "Social posts, carousels and story graphics", "Email headers and banners", "Funnel and website images and icons", "Lead magnet and PDF design", "Every asset saved in your HighLevel Media Library", "Sizes prepared for each platform"],
+    who=["Businesses without an in-house designer", "Agencies producing creatives for clients", "Brands that want one consistent look"],
+    faqs=[("What is a Brand Board in HighLevel?", "A central place under Marketing → Brand Boards for your logos, brand colours and typography. It keeps websites, emails and social graphics consistent."),
+          ("Does updating the Brand Board change my existing pages?", "No. HighLevel says updating the Design Kit doesn't automatically change existing pages or emails, so we update those separately."),
+          ("Do you use AI images?", "When they fit. HighLevel can generate and edit images with Ask AI and Content AI, but most brand work is designed by hand for quality and consistency."),
+          ("What file types do we get?", "Web-ready images in your Media Library, plus source files on request.")])
+
 assert len({s['slug'] for s in S}) == len(S)
 
 # Services live on the site now. Add a slug here to publish its page.
 LIVE = ["ai-voice-agents", "conversation-ai-chatbots", "workflow-automation", "funnels-landing-pages",
         "gohighlevel-sub-account-setup", "saas-mode-setup", "dedicated-ghl-va", "gohighlevel-a2p-registration", "gohighlevel-integrations",
-        "gohighlevel-troubleshooting", "gohighlevel-email-deliverability", "gohighlevel-snapshot-setup", "gohighlevel-vibe-coding"]
+        "gohighlevel-troubleshooting", "gohighlevel-email-deliverability", "gohighlevel-snapshot-setup", "gohighlevel-vibe-coding",
+        "gohighlevel-sms-marketing", "gohighlevel-email-marketing", "gohighlevel-seo-services", "gohighlevel-social-media-management",
+        "gohighlevel-facebook-ads", "gohighlevel-tiktok-ads", "gohighlevel-video-editing", "gohighlevel-graphic-design"]
 assert all(any(x["slug"] == l for x in S) for l in LIVE)

@@ -16,6 +16,8 @@ Rules followed (Google Search Central):
 import glob, html, json, os, re
 
 D = 'https://ghlarchitects.com'
+AREAS = [{"@type": "Country", "name": n} for n in ("United States", "United Kingdom", "Canada", "Australia", "United Arab Emirates")]
+SCAT = {}
 ORG = D + '/#organization'
 SITE = D + '/#website'
 PERSON = D + '/about/#mukashif-muzaffar'
@@ -56,10 +58,12 @@ def org_node(services, full):
         "sameAs": SAME_AS,
         "founder": {"@id": PERSON},
         "knowsAbout": KNOWS,
-        "areaServed": "Worldwide",
+        "areaServed": AREAS,
         "hasOfferCatalog": {"@type": "OfferCatalog", "name": "GoHighLevel services", "itemListElement": [
-            {"@type": "Offer", "itemOffered": {"@type": "Service", "@id": f'{D}/services/{s["slug"]}/#service',
-                                                "name": s["name"], "url": f'{D}/services/{s["slug"]}/'}} for s in services]},
+            {"@type": "OfferCatalog", "name": cname, "itemListElement": [
+                {"@type": "Offer", "itemOffered": {"@type": "Service", "@id": f'{D}/services/{s["slug"]}/#service',
+                                                    "name": s["name"], "url": f'{D}/services/{s["slug"]}/'}} for s in services if (s["cat"] == "grow") == grow]}
+            for cname, grow in (("Build & automate in GoHighLevel", False), ("Marketing & growth on GoHighLevel", True))]},
     })
     return n
 
@@ -92,6 +96,8 @@ def _crumbs(url, name, items=None):
 
 
 def run(out, services, guides, cases):
+    for _s in services:
+        SCAT[f'/services/{_s["slug"]}/'] = "Marketing & growth on GoHighLevel" if _s["cat"] == "grow" else "GoHighLevel services"
     svc_urls = {f'{D}/services/{s["slug"]}/' for s in services}
     sname = {s["slug"]: s["name"] for s in services}
     topic = {f'/guides/{x["slug"]}/': x['service'] for x in guides}
@@ -139,8 +145,9 @@ def run(out, services, guides, cases):
                 n['@id'] = url + '#breadcrumb'; has_crumb = True; g.append(n)
             elif t == 'Service':
                 n.update({"@id": url + "#service", "provider": {"@id": ORG}, "mainEntityOfPage": {"@id": url + "#webpage"},
-                          "areaServed": "Worldwide", "audience": {"@type": "BusinessAudience", "audienceType": "Agencies and businesses using GoHighLevel"},
-                          "termsOfService": D + "/terms/", "category": "GoHighLevel services"})
+                          "areaServed": AREAS, "audience": {"@type": "BusinessAudience", "audienceType": "Agencies and businesses using GoHighLevel"},
+                          "termsOfService": D + "/terms/", "category": SCAT.get(rel, "GoHighLevel services"),
+                          "availableChannel": {"@type": "ServiceChannel", "serviceUrl": D + "/book/", "availableLanguage": "English"}})
                 if img: n["image"] = img
                 page["mainEntity"] = {"@id": url + "#service"}
                 g.append(n)

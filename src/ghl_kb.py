@@ -198,4 +198,107 @@ GHL = {
   ('Connected to your CRM', 'Connect to CRM and calendar cards', 'Forms create contacts and trigger the AI Studio Form Submitted workflow trigger, and calendars take real bookings.'),
  ],
  'docs': []},
+
+'gohighlevel-sms-marketing': {
+ 'feat': [
+  ('Bulk SMS', 'Contacts → select contacts → Send SMS', 'One message to many contacts, sent all at once, at a scheduled time, or in Drip Mode. Message bodies can use snippets and custom values for personalisation.'),
+  ('Drip Mode', 'Bulk SMS → Send in Drip Mode', 'Large sends go out in timed batches. You set the start date and batch quantity, and HighLevel processes send windows in your account time zone.'),
+  ('Workflow SMS', 'Automation → Workflows', 'For messages triggered by an event, or multi-step follow-up. HighLevel recommends workflows over bulk sends for anything conditional.'),
+  ('Text snippets', 'Marketing → Snippets', 'Reusable SMS templates so campaigns stay consistent and fast to send.'),
+  ('Campaign results', 'Contacts → Smart Lists → Bulk Actions', 'Each campaign shows its status and progress so we can review it after every send.'),
+ ],
+ 'docs': [
+  ('Getting started: launch an SMS campaign', H+'155000005065-getting-started-launch-an-sms-campaign'),
+  ('Sending bulk SMS via Contacts', H+'155000003859'),
+  ('Drip Mode for bulk actions', H+'155000006472'),
+  ('Guide to bulk SMS', H+'155000002100'),
+ ]},
+'gohighlevel-email-marketing': {
+ 'feat': [
+  ('Email campaigns', 'Marketing → Email → Campaigns', 'Newsletters, promotions and announcements built in the HighLevel email builder, sent now or scheduled.'),
+  ('A/B testing', 'Email Builder → A/B testing tab', 'Up to six variations of the subject line or the content. One test type per campaign; not available with batch or RSS scheduling.'),
+  ('Email statistics', 'Marketing → Emails', 'Results across campaigns, workflows and bulk sends, so every campaign teaches the next one.'),
+  ('Nurture sequences', 'Automation → Workflows', 'Welcome, nurture and re-engagement emails that send themselves based on what each contact does.'),
+ ],
+ 'docs': [
+  ('A/B testing in email campaigns', H+'155000006660-a-b-testing-in-email-campaigns'),
+  ('Email statistics', H+'48001215386'),
+  ('Email sending guide and best practices', H+'155000001021-email-sending-guide-email-best-practices-email-warm-up'),
+ ]},
+'gohighlevel-seo-services': {
+ 'feat': [
+  ('SEO dashboard', 'Sites → SEO', 'Appears once the agency enables SEO reselling for the sub-account. Tabs for Site Projects, Local SEO and Settings, with an advanced toolkit for audits, keywords, rank tracking and backlinks.'),
+  ('Blog SEO', 'Sites → Blogs → post → Continue → SEO Metadata', 'SEO title, post description, cover image and alt text for every post. HighLevel suggests a description of 100 to 250 characters.'),
+  ('Local SEO', 'Sites → SEO → Local SEO', 'Google Maps ranking heatmaps for local businesses, so we can see where you rank street by street.'),
+  ('Backlinks', 'SEO → backlink analysis', 'Backlink quality checks, new and lost link monitoring, toxic link disavow and competitor backlink research.'),
+ ],
+ 'docs': [
+  ('SEO: a guide to boosting your search rankings', H+'155000004723-seo-a-guide-to-boosting-your-search-rankings'),
+  ('Add and edit SEO information for blog posts', H+'48001220287-how-to-add-and-edit-seo-information-for-blog-posts'),
+  ('SEO meta data', H+'48000980312-seo-meta-data'),
+ ]},
+'gohighlevel-social-media-management': {
+ 'feat': [
+  ('Social Planner', 'Marketing → Social Planner', 'One place to create, schedule and publish to Facebook, Instagram, LinkedIn, TikTok, YouTube, Pinterest, Google Business Profile, Threads and Bluesky.'),
+  ('Connect accounts', 'Social Planner → Settings → Social Accounts → + Connect Social', 'Several brands, locations and platforms managed from the same planner.'),
+  ('Per-platform posts', 'New post → customise per social', 'Different captions and media for each channel inside a single post.'),
+  ('Bulk scheduling', 'Social Planner → Advanced CSV', 'A month of posts, stories, reels and shorts scheduled in one upload, with optional watermarks.'),
+  ('Statistics', 'Marketing → Social Planner → Statistics', 'Posting volume, visibility and engagement across platforms. Available metrics vary by platform.'),
+ ],
+ 'docs': [
+  ('Getting started: set up Social Planner', H+'155000005063-getting-started-setup-social-planner'),
+  ('Social Planner advanced analytics', H+'155000004101-social-planner-statistics'),
+  ('Social Planner content guidelines', H+'48001210585-posting-content-image-video-and-text-guidelines'),
+  ('Advanced CSV for bulk scheduling', H+'155000005542'),
+ ]},
+'gohighlevel-facebook-ads': {
+ 'feat': [
+  ('Ad Manager', 'Marketing → Ad Manager', 'Activate Ad Manager, connect Facebook, choose the Meta ads account and Facebook Page, then build Lead Generation campaigns inside HighLevel.'),
+  ('Facebook Lead Forms', 'Campaign → Ad → Facebook Lead Form', 'Pick an existing form or create one, and map every answer to the right HighLevel contact field.'),
+  ('Lead follow-up', 'Workflow trigger: Facebook Lead Form Submitted', 'New leads get an instant text, email or call task the moment the form syncs.'),
+  ('Conversions API', 'Workflow action: Meta Conversion API', 'Bookings, purchases and stage changes sent back to Meta, so it optimises for customers, not just form fills.'),
+ ],
+ 'docs': [
+  ('Set up Facebook and Instagram lead ads', H+'155000005064-getting-started-setup-facebook-and-instagram-lead-ads'),
+  ('Create a Facebook Lead Form in Ad Manager', H+'155000002439-how-to-create-a-facebook-lead-form-in-ad-manager'),
+  ('Send Meta conversion data from Ad Manager', H+'155000002478-how-to-send-meta-conversion-data-from-highlevel-ad-manager'),
+  ('Facebook Conversions API in workflows', H+'48001185099'),
+ ]},
+'gohighlevel-tiktok-ads': {
+ 'feat': [
+  ('Connect TikTok', 'Marketing → Ad Manager → Settings → TikTok → Ad Accounts', 'Connect Account, approve access, then select the Business Center and ad account. One active Business Center and ad account per sub-account.'),
+  ('Lead campaigns', 'Ad Manager → Campaigns → Create Campaign → TikTok', 'Lead Generation is the supported objective, with Special Ad Categories for housing, employment or credit.'),
+  ('Lead destinations', 'Ad Group → destination', 'Instant Forms (published in TikTok Ads Manager first) or Direct Messages that start a chat with your account.'),
+  ('Run a post as an ad', 'Social Planner → post menu → Run as Ad', 'Turn an organic TikTok post that performs into a lead ad.'),
+  ('CRM capture', 'TikTok Lead Ads integration + TikTok Form Submitted trigger', 'Form fields mapped into contacts, with follow-up starting automatically.'),
+ ],
+ 'docs': [
+  ('TikTok Ads: launch lead-gen campaigns in Ad Manager', H+'155000009244-tiktok-ads-launch-lead-gen-campaigns-in-ad-manager'),
+  ('How to integrate TikTok Lead Ads', H+'48001223558-how-to-integrate-tiktok-lead-ads'),
+  ('Connect TikTok in Social Planner', H+'48001227317-connect-tiktok-in-social-planner'),
+ ]},
+'gohighlevel-video-editing': {
+ 'feat': [
+  ('Instagram Reels', 'Social Planner → new post → Reel', 'Reels created, saved as drafts and scheduled for supported Instagram Professional accounts.'),
+  ('YouTube Videos and Shorts', 'Social Planner → YouTube', 'Up to 1 GB per upload, Shorts up to 3 minutes, with a vertical 9:16 ratio recommended for Shorts.'),
+  ('TikTok publishing', 'Social Planner → TikTok', 'Videos created, scheduled and published to TikTok Personal or Business accounts.'),
+  ('AI video clips', 'Creator Studio', 'Short AI clips from a prompt for quick promos, alongside the edits we make by hand.'),
+ ],
+ 'docs': [
+  ('Schedule YouTube Shorts and videos', H+'155000002838-schedule-your-youtube-shorts-and-videos-in-social-planner'),
+  ('Instagram Reels publishing guide', H+'155000000441-instagram-reels-publishing-guide-for-the-social-planner'),
+  ('Social Planner content guidelines', H+'48001210585-posting-content-image-video-and-text-guidelines'),
+ ]},
+'gohighlevel-graphic-design': {
+ 'feat': [
+  ('Brand Boards', 'Marketing → Brand Boards', 'A Design Kit with your logos, brand colours and typography, so websites, emails and social graphics match.'),
+  ('Media Library editor', 'Media Storage → image → Edit', 'Crop, rotate, flip, brightness and contrast without leaving HighLevel. Edited images are available in Social Planner, funnels and the email builder.'),
+  ('Ask AI images', 'Content AI → Edit with Ask AI', 'Generate and edit images with prompts in multiple aspect ratios, then save them to the Media Library.'),
+ ],
+ 'docs': [
+  ('Create a Brand Board', H+'155000003136-how-to-create-a-brand-board-in-highlevel'),
+  ('Edit your Brand Board Design Kit', H+'155000009304'),
+  ('Built-in image editor', H+'155000006538-media-storage-built-in-image-editor'),
+  ('Generate and edit images with Ask AI', H+'155000005764-how-to-generate-and-edit-images-using-ask-ai'),
+ ]},
 }

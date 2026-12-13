@@ -7,6 +7,11 @@ BOOK = '/book/'          # swap for your calendar link when ready
 E = html.escape
 
 I = {  # 24px stroke icons
+ 'sms':'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/>',
+ 'trend':'<path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/>',
+ 'share':'<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/>',
+ 'target':'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+ 'music':'<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>',
  'clock':'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
  'alert':'<path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/>',
  'video':'<rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l6-3v10l-6-3z"/>',
@@ -48,7 +53,7 @@ I = {  # 24px stroke icons
 def ic(n, cls='ic'): return f'<svg class="{cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{I[n]}</svg>'
 
 TINT = {'build': ('#E5F4FF', '#0075E3'), 'ai': ('#FFEEE3', '#E05500'), 'agency': ('#F3F3FE', '#4A4FC4'),
-        'deliver': ('#FFF5DC', '#B7790A'), 'connect': ('#ECF6DE', '#4F8A00'), 'support': ('#FCF1E1', '#C25A00')}
+        'deliver': ('#FFF5DC', '#B7790A'), 'connect': ('#ECF6DE', '#4F8A00'), 'support': ('#FCF1E1', '#C25A00'), 'grow': ('#FFEAF3', '#C2185B')}
 
 LOGO = '<a class="logo" href="/" aria-label="GHL Architects home"><img src="/assets/logo.png" alt="GHL Architects" width="244" height="34"></a>'
 
@@ -61,7 +66,9 @@ CAT_BY_SLUG = {
  'website-design':'cat-design','calendar-booking-setup':'cat-va','reputation-management':'cat-mail',
  'gohighlevel-email-deliverability':'cat-mail','gohighlevel-a2p-registration':'cat-mail',
  'gohighlevel-sub-account-setup':'cat-dashboard','crm-pipeline-setup':'cat-dashboard','reporting-dashboards':'cat-dashboard','workflow-automation':'cat-funnel',
- 'gohighlevel-integrations':'cat-design','migration-to-gohighlevel':'cat-funnel','account-migration-transfer':'cat-dashboard'}
+ 'gohighlevel-integrations':'cat-design','migration-to-gohighlevel':'cat-funnel','account-migration-transfer':'cat-dashboard',
+ 'gohighlevel-sms-marketing':'cat-mail','gohighlevel-email-marketing':'cat-mail','gohighlevel-seo-services':'cat-dashboard','gohighlevel-social-media-management':'cat-design',
+ 'gohighlevel-facebook-ads':'cat-funnel','gohighlevel-tiktok-ads':'cat-funnel','gohighlevel-video-editing':'cat-design','gohighlevel-graphic-design':'cat-theme'}
 def mascot(name, alt, cls='mascot', eager=False):
     return f'<img class="{cls}" src="/assets/{name}.webp" alt="{E(alt)}" {"" if eager else "loading=\"lazy\" "}decoding="async">'
 

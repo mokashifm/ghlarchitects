@@ -6,6 +6,7 @@ from services import S as ALL_S, CATS as ALL_CATS, LIVE
 S = [x for x in ALL_S if x['slug'] in LIVE]
 CATS = [c for c in ALL_CATS if any(x['cat'] == c[0] for x in S)]
 from build import I, ic, TINT, CAT_BY_SLUG, STEPS, HOME_FAQ, faq_ld, E, BOOK, BRAND, OUT, write
+BUILD_DATE = '2026-12-12'
 
 DOMAIN = 'https://ghlarchitects.com'
 EMAIL = 'hello@ghlarchitects.com'
@@ -86,11 +87,24 @@ a{color:var(--blue2)}img,svg{display:block}
 .mi span{display:block;color:var(--mut);font-size:13.5px;line-height:1.45}
 .mi:hover b{color:var(--blue2)}
 .mgrid.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.mgrid.mg-s{display:block}
+.msub{margin:0 0 12px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.msub2{margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+.sgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px 18px}
+.si{display:flex;gap:12px;align-items:flex-start;text-decoration:none;padding:9px 10px;border-radius:12px;transition:background .15s}
+.si:hover{background:var(--lav)}
+.sic{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;color:#fff}
+.sic .ic{width:18px;height:18px}
+.si b{display:block;color:var(--navy);font-size:14.5px;line-height:1.3}
+.si span span{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;color:var(--mut);font-size:12.5px;line-height:1.45;margin-top:2px}
+@media(max-width:1180px){.sgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:980px){.sgrid{grid-template-columns:1fr}.si span span{display:none}}
+
 .mega-g{padding:0;background:linear-gradient(90deg,#F6F7FC 50%,#fff 50%)}
 .gwrap{display:flex;max-width:1208px;margin:0 auto;padding:0 24px;box-sizing:border-box}
-.gside{flex:0 0 280px;box-sizing:border-box;background:#F6F7FC;padding:30px 24px 30px 0;display:flex;flex-direction:column;gap:6px;border-right:1px solid var(--line)}
+.gside{flex:0 0 280px;box-sizing:border-box;background:#F6F7FC;padding:30px 24px 30px 0;display:flex;flex-direction:column;gap:2px;border-right:1px solid var(--line)}
 .gbrowse{font-size:13.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--navy);margin:0 0 14px 4px}
-.gcat{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;font:inherit;font-size:15.5px;font-weight:600;color:var(--navy);background:none;border:0;border-radius:12px;padding:11px 14px;cursor:pointer;white-space:nowrap}
+.gcat{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;font:inherit;font-size:14.5px;font-weight:600;color:var(--navy);background:none;border:0;border-radius:10px;padding:7px 12px;cursor:pointer;white-space:nowrap}
 .gcat .chr{width:16px;height:16px;opacity:.7}
 .gcat:hover,.gcat.on{background:#E9ECFB;color:var(--blue2)}
 .gall{margin-top:auto;padding:18px 16px 0;border-top:1px solid var(--line);font-weight:700;color:var(--blue2);text-decoration:none;display:flex;justify-content:space-between;align-items:center;font-size:15px}.gall svg{width:16px;height:16px}
@@ -401,7 +415,7 @@ a.card:hover:after{transform:scaleX(1)}
 .mini h3{font-size:17.5px}.mini p{margin:4px 0 0;font-size:15px}
 /* footer */
 footer{padding:64px 0 30px;font-size:15px;background:#fff;border-top:1px solid var(--line)}
-.fgrid{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:32px}
+.fgrid{display:grid;grid-template-columns:1.3fr repeat(4,1fr);gap:28px}
 @media(max-width:900px){.fgrid{grid-template-columns:1fr 1fr}}@media(max-width:520px){.fgrid{grid-template-columns:1fr}}
 footer h4{font-size:16px;margin-bottom:14px}
 footer ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
@@ -478,7 +492,7 @@ footer a{color:var(--text);text-decoration:none}footer a:hover{color:var(--blue2
 @media (prefers-reduced-motion:reduce){.shot .view img{transition:none!important}}
 """
 
-SOLID = {'build': '#1E7BFF', 'ai': '#E5329E', 'agency': '#7B2FF2', 'deliver': '#F59E0B', 'connect': '#22B455', 'support': '#FF6100'}
+SOLID = {'build': '#1E7BFF', 'ai': '#E5329E', 'agency': '#7B2FF2', 'deliver': '#F59E0B', 'connect': '#22B455', 'support': '#FF6100', 'grow': '#E5266B'}
 
 from work import WORK
 def showcase(title='<span class="hand">Showcase</span> Funnels built to turn clicks into booked calls', sub='Real pages we built. Hover or tap one to scroll through it.', cls='cream'):
@@ -576,12 +590,12 @@ def crumbs_ld(s):
     return ''.join('<script type="application/ld+json">' + json.dumps(d) + '</script>' for d in data)
 
 from guides import GUIDES, UPDATED as G_UPD, UPDATED_D as G_UPD_D
-G_BY_SERVICE = {g['service']: g for g in GUIDES}
+G_BY_SERVICE = {}
+for _g in GUIDES: G_BY_SERVICE.setdefault(_g['service'], []).append(_g)
 def guide_card(slug):
-    g = G_BY_SERVICE.get(slug)
-    if not g: return ''
-    return (f'<a class="gcard rv" href="/guides/{g["slug"]}/"><span class="gico" style="background:{GCOL.get(g["service"], "#FF6100")}">{ic(GICON_ALL.get(g["service"], "book"))}</span><span><small>Free guide · {g["mins"]} min read</small>'
-            f'<h3>{E(g["title"])}</h3><p>{E(g["short"])}</p></span><span class="go">Read the guide {ic("arrow")}</span></a>')
+    return ''.join(
+        (f'<a class="gcard rv" href="/guides/{g["slug"]}/" style="margin-top:16px"><span class="gico" style="background:{GCOL.get(g["service"], "#FF6100")}">{ic(GICON_ALL.get(g["service"], "book"))}</span><span><small>Free guide · {g["mins"]} min read</small>'
+         f'<h3>{E(g["title"])}</h3><p>{E(g["short"])}</p></span><span class="go">Read the guide {ic("arrow")}</span></a>') for g in G_BY_SERVICE.get(slug, []))
 def cs_card(slug):
     from casestudies import CASES
     c = next((c for c in CASES if c['service'] == slug), None)
@@ -617,7 +631,7 @@ const wide=()=>matchMedia('(min-width:981px)').matches;let t;
 const close=(x)=>dds.forEach(d=>{if(d!==x){d.classList.remove('open');d.querySelector('.ddb').setAttribute('aria-expanded','false')}});
 const open=(d,on)=>{close(d);d.classList.toggle('open',on);d.querySelector('.ddb').setAttribute('aria-expanded',on)};
 dds.forEach(d=>{const b=d.querySelector('.ddb');
- b.addEventListener('click',()=>open(d,!d.classList.contains('open')));
+ b.addEventListener('click',()=>{if(wide()&&matchMedia('(hover:hover)').matches){clearTimeout(t);open(d,true)}else open(d,!d.classList.contains('open'))});
  d.addEventListener('mouseenter',()=>{if(wide()&&matchMedia('(hover:hover)').matches){clearTimeout(t);open(d,true)}});
  d.addEventListener('mouseleave',()=>{if(wide()&&matchMedia('(hover:hover)').matches){t=setTimeout(()=>open(d,false),180)}});});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){close();top.classList.remove('menu-open');bg&&bg.setAttribute('aria-expanded','false')}});
@@ -637,8 +651,11 @@ CHEV_R = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-widt
 CHEV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>'
 def _mega_nav():
     from guides import GUIDES as _G
-    svc = ''.join(f'<a class="mi" href="/services/{x["slug"]}/"><span class="mt" style="background:{MT_BG[i % len(MT_BG)]}"><img src="/assets/{CAT_BY_SLUG.get(x["slug"], "cat-dashboard")}.webp" alt="" loading="lazy" decoding="async"></span>'
-                  f'<span><b>{E(x["name"])}</b><span>{E(x["short"])}</span></span></a>' for i, x in enumerate(S))
+    def _si(x):
+        return (f'<a class="si" href="/services/{x["slug"]}/"><span class="sic" style="background:{SOLID[x["cat"]]}">{ic(x["icon"])}</span>'
+                f'<span><b>{E(x["name"])}</b><span>{E(x["short"])}</span></span></a>')
+    svc = (f'<p class="msub">Build &amp; automate in HighLevel</p><div class="sgrid">{"".join(_si(x) for x in S if x["cat"] != "grow")}</div>'
+           f'<p class="msub msub2">Marketing &amp; growth</p><div class="sgrid">{"".join(_si(x) for x in S if x["cat"] == "grow")}</div>')
     gd = ''.join(f'<a class="mi" href="/guides/{g["slug"]}/"><span class="mt" style="background:{MT_BG[(i + 3) % len(MT_BG)]}"><img src="/assets/{CAT_BY_SLUG.get(g["service"], "cat-design")}.webp" alt="" loading="lazy" decoding="async"></span>'
                  f'<span><b>{E(g.get("nav", g["title"]))}</b><span>{E(g["short"])}</span></span></a>' for i, g in enumerate(_G))
     def dd(key, label, head, allurl, alltxt, items, cls=''):
@@ -649,19 +666,24 @@ def _mega_nav():
              'conversation-ai-chatbots': ('chat', 'Conversation AI'), 'saas-mode-setup': ('cloud', 'SaaS Mode'), 'dedicated-ghl-va': ('team', 'Team & VA'), 'gohighlevel-a2p-registration': ('shield', 'A2P & SMS'), 'gohighlevel-vibe-coding': ('spark', 'New AI tools')}
     SVCN = {x['slug']: x for x in S}
     def gitem(g):
-        icn = GICON.get(g['service'], ('book', ''))[0]
+        icn = GICON_ALL.get(g['service'], 'book')
         return (f'<a class="gi" href="/guides/{g["slug"]}/"><span class="gic" style="background:{GCOL.get(g["service"], "#0075E3")}">{ic(icn)}</span><span><b>{E(g.get("nav", g["title"]))}</b>'
                 f'<span>{E(g["short"])}</span></span></a>')
+    _seen = set(); _FEAT = _G[:6] + [g for g in _G[6:] if g['service'].startswith('gohighlevel-') and SVCN.get(g['service'], {}).get('cat') == 'grow' and not (g['service'] in _seen or _seen.add(g['service']))]
     side = '<button class="gcat on" type="button" data-pane="feat">Featured guides' + CHEV_R + '</button>'
-    panes = f'<div class="gpane on" data-pane="feat"><div class="mh"><b>Featured guides</b><a href="/guides/">See all {ic("arrow")}</a></div><div class="ggrid">{"".join(gitem(g) for g in _G)}</div></div>'
-    for svc_slug, (icn, label) in GICON.items():
-        gs = [g for g in _G if g['service'] == svc_slug]
-        if not gs or svc_slug not in SVCN: continue
-        side += f'<button class="gcat" type="button" data-pane="{svc_slug}">{E(label)}{CHEV_R}</button>'
-        sv = SVCN[svc_slug]
-        panes += (f'<div class="gpane" data-pane="{svc_slug}"><div class="mh"><b>{E(label)} guides</b><a href="/guides/">All guides {ic("arrow")}</a></div>'
-                  f'<div class="ggrid">{"".join(gitem(g) for g in gs)}'
-                  f'<a class="gi gsvc" href="/services/{svc_slug}/"><span class="gic" style="background:#FF6100">{ic("rocket")}</span><span><b>Done for you: {E(sv["name"])}</b><span>{E(sv["short"])}</span></span></a></div></div>')
+    panes = f'<div class="gpane on" data-pane="feat"><div class="mh"><b>Featured guides</b><a href="/guides/">See all {ic("arrow")}</a></div><div class="ggrid">{"".join(gitem(g) for g in _FEAT)}</div></div>'
+    PANES = [(k, v[0], v[1], [k]) for k, v in GICON.items()] + [
+        ('grow-msg', 'mail', 'SMS & email marketing', ['gohighlevel-sms-marketing', 'gohighlevel-email-marketing']),
+        ('grow-seo', 'trend', 'SEO', ['gohighlevel-seo-services']),
+        ('grow-ads', 'target', 'Meta & TikTok ads', ['gohighlevel-facebook-ads', 'gohighlevel-tiktok-ads']),
+        ('grow-social', 'share', 'Social, video & design', ['gohighlevel-social-media-management', 'gohighlevel-video-editing', 'gohighlevel-graphic-design'])]
+    for key, icn, label, slugs in PANES:
+        gs = [g for g in _G if g['service'] in slugs]
+        if not gs or not all(x in SVCN for x in slugs): continue
+        side += f'<button class="gcat" type="button" data-pane="{key}">{E(label)}{CHEV_R}</button>'
+        done = ''.join(f'<a class="gi gsvc" href="/services/{x}/"><span class="gic" style="background:#FF6100">{ic("rocket")}</span><span><b>Done for you: {E(SVCN[x]["name"])}</b><span>{E(SVCN[x]["short"])}</span></span></a>' for x in slugs)
+        panes += (f'<div class="gpane" data-pane="{key}"><div class="mh"><b>{E(label)} guides</b><a href="/guides/">All guides {ic("arrow")}</a></div>'
+                  f'<div class="ggrid">{"".join(gitem(g) for g in gs)}{done}</div></div>')
     side += f'<a class="gall" href="/guides/">See all guides {ic("arrow")}</a>'
     strip = (f'<div class="gstrip"><b>Popular topics</b>' + ''.join(f'<a href="/guides/{g["slug"]}/">{E(t)}</a>' for t, g in
              zip(['A2P & SMS setup', 'Workflow fixes', 'Funnel checkout', 'Voice AI', 'SaaS Mode'], [_G[0], _G[1], _G[2], _G[3], _G[5]]))
@@ -669,14 +691,18 @@ def _mega_nav():
     guides_dd = (f'<div class="dd" data-dd><button class="ddb" type="button" aria-expanded="false" aria-controls="mm-guides">Guides{CHEV}</button>'
                  f'<div class="mega mega-g" id="mm-guides"><div class="gwrap"><div class="gside"><b class="gbrowse">Browse</b>{side}</div>'
                  f'<div class="gmain">{panes}{strip}</div></div></div></div>')
-    return (dd('services', 'Services', 'Services', '/services/', 'See all services', svc)
+    return (dd('services', 'Services', 'Services', '/services/', 'See all services', svc, 'mg-s')
             + guides_dd
             + '<a href="/#demo">What we build</a><a href="/about/">About</a><span class="nsep" aria-hidden="true"></span>')
 
 GCOL = {'gohighlevel-sub-account-setup': '#0075E3', 'workflow-automation': '#7B4DFF', 'funnels-landing-pages': '#FF6100',
-        'ai-voice-agents': '#E5266B', 'conversation-ai-chatbots': '#00A86B', 'saas-mode-setup': '#0AA3C2', 'dedicated-ghl-va': '#F2A100', 'gohighlevel-a2p-registration': '#4C6EF5', 'gohighlevel-vibe-coding': '#C2255C'}
+        'ai-voice-agents': '#E5266B', 'conversation-ai-chatbots': '#00A86B', 'saas-mode-setup': '#0AA3C2', 'dedicated-ghl-va': '#F2A100', 'gohighlevel-a2p-registration': '#4C6EF5', 'gohighlevel-vibe-coding': '#C2255C',
+        'gohighlevel-sms-marketing': '#12B886', 'gohighlevel-email-marketing': '#1C7ED6', 'gohighlevel-seo-services': '#2F9E44', 'gohighlevel-social-media-management': '#AE3EC9',
+        'gohighlevel-facebook-ads': '#1877F2', 'gohighlevel-tiktok-ads': '#111827', 'gohighlevel-video-editing': '#E8590C', 'gohighlevel-graphic-design': '#D6336C'}
 GICON_ALL = {'gohighlevel-sub-account-setup': 'settings', 'workflow-automation': 'workflow', 'funnels-landing-pages': 'funnel',
-             'ai-voice-agents': 'phone', 'conversation-ai-chatbots': 'chat', 'saas-mode-setup': 'cloud', 'dedicated-ghl-va': 'team', 'gohighlevel-a2p-registration': 'shield', 'gohighlevel-vibe-coding': 'spark'}
+             'ai-voice-agents': 'phone', 'conversation-ai-chatbots': 'chat', 'saas-mode-setup': 'cloud', 'dedicated-ghl-va': 'team', 'gohighlevel-a2p-registration': 'shield', 'gohighlevel-vibe-coding': 'spark',
+             'gohighlevel-sms-marketing': 'sms', 'gohighlevel-email-marketing': 'mail', 'gohighlevel-seo-services': 'trend', 'gohighlevel-social-media-management': 'share',
+             'gohighlevel-facebook-ads': 'target', 'gohighlevel-tiktok-ads': 'music', 'gohighlevel-video-editing': 'video', 'gohighlevel-graphic-design': 'palette'}
 
 OG_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'assets', 'og')
 def og_tags(path, title):
@@ -729,6 +755,7 @@ def footer(revs=True):
 <p style="margin:20px 0 0"><a class="btn btn--orange" href="{BOOK}">Book a consultation</a></p></div>
 <div><h4>Build &amp; setup</h4><ul>{lst(['build'])}</ul></div>
 <div><h4>AI, agency &amp; SaaS</h4><ul>{lst(['ai','agency'])}</ul></div>
+<div><h4>Marketing &amp; growth</h4><ul>{lst(['grow'])}</ul></div>
 <div><h4>More services</h4><ul>{lst(['deliver','connect','support'])}</ul><h4 style="margin-top:22px">Free guides</h4><ul><li><a href="/guides/">All GoHighLevel guides</a></li></ul><h4 style="margin-top:22px">Company</h4><ul><li><a href="/about/">About us</a></li><li><a href="/case-studies/">Case studies</a></li></ul></div>
 </div><div class="legal"><span>© 2026 {BRAND}. All rights reserved. · <a href="/privacy-policy/">Privacy Policy</a> · <a href="/terms/">Terms</a></span><span>GoHighLevel is a trademark of HighLevel, Inc. {BRAND} is an independent service provider.</span></div></div></footer>
 {JS}<script src="https://widgets.leadconnectorhq.com/loader.js" data-resources-url="https://widgets.leadconnectorhq.com/chat-widget/loader.js" data-widget-id="6a33f2be8778a60677396e59"></script></body></html>"""
@@ -860,7 +887,7 @@ def build():
 {band()}{faq_ld(HOME_FAQ)}""" + footer()
     write('/', home)
 
-    hub = head(f'GoHighLevel Services | {BRAND}', f'GoHighLevel services: sub-account setup, workflow automation, funnels, AI voice and chat agents, SaaS mode and a dedicated GHL VA.', '/services/') + f"""
+    hub = head(f'GoHighLevel Services | {BRAND}', f'GoHighLevel services: setup, workflow automation, funnels, AI agents and SaaS mode, plus SMS and email marketing, SEO, social media, Meta and TikTok ads.', '/services/') + f"""
 <section class="hero" style="padding:60px 0 70px"><div class="wrap"><div><span class="eyebrow">{ic('layers')}All services</span>
 <h1>GoHighLevel services, <span class="grad">all in one place.</span></h1><p class="lead">Everything we build, grouped by what it does for you. Open any service to see exactly what's included.</p>
 <div class="cta-row"><a class="btn btn--orange" href="{BOOK}">Book a consultation <span class="free">— it's free</span> {ic('arrow')}</a></div></div>
@@ -1085,8 +1112,9 @@ def build():
     with open(os.path.join(OUT, 'robots.txt'), 'w') as f:
         f.write('User-agent: *\nAllow: /\n' + (f'Sitemap: {DOMAIN}/sitemap.xml\n' if DOMAIN else ''))
     if DOMAIN:
+        _LM = {f'/guides/{g["slug"]}/': g['date'] for g in GUIDES}
         with open(os.path.join(OUT, 'sitemap.xml'), 'w') as f:
-            f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join(f'<url><loc>{DOMAIN}{u}</loc></url>' for u in urls) + '</urlset>\n')
+            f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join(f'<url><loc>{DOMAIN}{u}</loc><lastmod>{_LM.get(u, BUILD_DATE)}</lastmod></url>' for u in urls) + '</urlset>\n')
     import schema
     from casestudies import CASES as _CASES
     schema.run(OUT, S, GUIDES, _CASES)
