@@ -1867,33 +1867,33 @@ Bulk SMS sends one message to many contacts at once. It's the fastest way to run
 
 ## 2. Save your message as a snippet (optional)
 
-If you send similar texts often, save them as reusable templates: go to Marketing → Snippets, click Add Snippet → Add Text Snippet, fill in the name and message, and click Save.
+If you send similar texts often, save them as reusable snippets: go to Marketing → Snippets, create a new text snippet, give it a name you’ll recognize, add the message (with personalization if you want) and save it.
 
 ## 3. Select your contacts
 
 1. Go to Contacts.
-2. Filter your contacts, or open a Smart List, and tick the contacts you want (or select all).
-3. Click the Send SMS button (the speech-bubble icon) and click Ok, proceed.
+2. Select the contacts you want to message. Filter the list or open a Smart List to narrow it down first.
+3. Choose the Send SMS bulk action.
 
 Tip: A Smart List built from tags or fields keeps every future campaign one click away and stops you texting the wrong people.
 
 ## 4. Write the message
 
-1. Select the From phone number.
+1. Select the sending phone number when asked.
 2. Write the message body. You can insert snippets and custom values, like the contact’s first name.
 3. Keep it short, give one clear reason to reply or click, and include how to opt out.
 
 ## 5. Choose how it sends
 
-- Send All at Once: goes to every selected contact immediately.
-- Send at Scheduled Time: pick a date and time.
-- Send in Drip Mode: sends in smaller batches. Set the Start On date and the Batch Quantity (how many contacts per batch).
+- Send immediately: goes to every selected contact now.
+- Schedule for later: pick a date and time.
+- Drip Mode: sends in batches. Set the Batch Quantity, how often batches go out, the days to send (Send On) and the allowed hours (Process Between).
 
-HighLevel says Drip Mode respects your account’s local time zone when it calculates send windows. Use it for large audiences, so replies come in at a pace your team can handle.
+HighLevel says the Process Between hours follow your account’s time zone, and it automatically leaves out contacts who can’t receive the message, such as those with an SMS opt-out or DND. Use Drip Mode for large audiences so replies come in at a pace your team can handle.
 
 ## 6. Track the results
 
-Go to Contacts → Smart Lists → Bulk Actions to see each campaign’s status and progress. Check replies in Conversations and move interested contacts into your pipeline or a follow-up workflow.
+Go to Contacts → Bulk Actions, find the SMS bulk action and open its details or Show Stats to see how the send went and which messages didn’t go through. Check replies in Conversations and move interested contacts into your pipeline or a follow-up workflow.
 
 ## Common mistakes
 
@@ -1903,13 +1903,13 @@ Go to Contacts → Smart Lists → Bulk Actions to see each campaign’s status 
 
 ## FAQ
 Q: Can I schedule a bulk SMS for later?
-A: Yes. Choose Send at Scheduled Time and pick the date and time.
+A: Yes. Choose Schedule for later and pick the date and time.
 
 Q: What does Batch Quantity mean in Drip Mode?
 A: The number of contacts who receive the message in each batch.
 
 Q: Where do I see if the campaign finished?
-A: In Contacts → Smart Lists → Bulk Actions, which shows the status of each send.
+A: In Contacts → Bulk Actions. Open the SMS bulk action’s details or Show Stats to see how the send progressed.
 
 
 # Bulk SMS vs Workflow SMS in GoHighLevel: Which One Should You Use?
@@ -3058,38 +3058,39 @@ HighLevel’s official MCP server lets an AI assistant find records and take act
 ## Endpoints by AI app
 
 - Claude.ai, Claude Code and Claude Cowork: https://services.leadconnectorhq.com/mcp/anthropic/v2
-- ChatGPT and Codex: https://services.leadconnectorhq.com/mcp/openai/v2/ (ChatGPT users can also install the official HighLevel plugin with no URL).
+- ChatGPT, Codex and other compatible OpenAI clients: https://services.leadconnectorhq.com/mcp/openai/v2/ (keep the trailing slash). In ChatGPT you can also use the official HighLevel plugin with no URL.
 - Cursor: https://services.leadconnectorhq.com/mcp/cursor/v2
-- Muse and Grok Bot: connect the HighLevel app inside each tool.
+- Muse: https://services.leadconnectorhq.com/mcp/muse/v2/ or the official LeadConnector app.
+- Grok Bot: no URL. Add HighLevel from Connect apps.
 
 ## Connect it
 
-- Claude.ai: Settings → Connectors → Add custom connector, paste the URL, sign in and choose sub-accounts.
-- Claude Code: claude mcp add --transport http leadconnector <URL>, then authorize in the browser.
-- ChatGPT: Plugins → search HighLevel → connect and choose sub-accounts.
+- Claude.ai: Settings → Connectors → Add custom connector, paste the URL, click Connect, sign in, choose sub-accounts, approve, then start a new chat.
+- Claude Code: claude mcp add --transport http leadconnector <URL>. A browser opens to authorize on first use; check it with claude mcp list.
+- ChatGPT: open Plugins, select the plus button, create a new plugin, choose the official HighLevel plugin, sign in, select sub-accounts and approve.
 - Codex: codex mcp add leadconnector --url <URL>, then codex mcp login leadconnector.
-- Cursor: add a leadconnector entry to your MCP config file and complete sign-in.
+- Cursor: add a leadconnector entry with the Cursor URL to .cursor/mcp.json (one project) or ~/.cursor/mcp.json (all projects), then complete sign-in.
 
 ## What the AI can do
 
-The server gives the AI four tools: list your sub-accounts, search for the right operation, describe an operation, and run it. HighLevel lists tasks from managing contacts and scheduling appointments to creating email campaigns and managing workflows. Actions are limited to the scopes and sub-accounts you approved, and sensitive or irreversible operations have extra confirmation and safety checks.
+The server gives the AI four tools: list_locations (your sub-accounts), search_operations (find the right operation), describe_operation (inputs, scopes and safety details) and execute_operation (run it). HighLevel lists contact management, appointment scheduling, email campaigns and workflow management, with operations across CRM, marketing, automation, payments and AI depending on your scopes. Actions stay inside the scopes and sub-accounts you approved, and sensitive or irreversible operations need confirmation and pass safety checks first.
 
 ## What about Microsoft Copilot?
 
-HighLevel’s MCP guide doesn’t list Microsoft Copilot as a supported app. HighLevel says support depends on whether a client can connect to HTTP-based MCP servers and pass the required authentication. Third-party connector services advertise GoHighLevel-to-Copilot connections, but review their access and security before giving them your account.
+HighLevel’s MCP guide doesn’t mention Microsoft Copilot. What HighLevel does say is that other compatible clients can use the OpenAI endpoint as a remote Streamable HTTP MCP server and complete the LeadConnector OAuth sign-in. So before you rely on Copilot, confirm your Copilot setup can add a remote MCP server with OAuth, then test it on one sub-account.
 
 ## Keep it safe
 
 - Connect only the sub-accounts the AI needs.
-- Review what you approved, and revoke access from your LeadConnector account when you’re done.
+- Review or revoke the connection’s access from your LeadConnector account at any time.
 - Check results before letting AI change many records at once.
 
 ## FAQ
 Q: Do I need a Private Integration Token for the MCP server?
-A: Not for the client connections HighLevel lists. They all use OAuth sign-in.
+A: No. HighLevel’s MCP guide connects every listed app with OAuth, so there’s no token to create or rotate. HighLevel’s Claude article also allows a Private Integration Token, but recommends OAuth because it gives access to more scopes and operations.
 
 Q: Can one connection reach all my sub-accounts?
-A: A connection reaches only the sub-accounts you chose. HighLevel says agency-wide connections are rolling out and aren’t available in every app yet.
+A: A connection reaches only the sub-accounts you chose, and each request targets one of them. Single sub-account connections are available now; HighLevel says agency-wide connections are rolling out, and if sign-in only offers one sub-account, that option isn’t on for your app yet.
 
 
 # GoHighLevel API Guide: Private Integration Tokens, OAuth and Rate Limits
@@ -3104,8 +3105,9 @@ HighLevel says API v1 reached end of support on December 31, 2025. Old integrati
 
 ## Private Integration Token or OAuth 2.0?
 
-- Private Integration Token (PIT): for internal tools in your own account. Generated in settings, with the permissions you choose.
-- OAuth 2.0: for public or Marketplace apps, apps used across many accounts, and anything that needs user approval.
+- Private Integration Token (PIT): created in Settings → Private Integrations with only the scopes you pick. HighLevel calls it the safe replacement for old API keys and advises a separate integration for each tool you connect.
+- OAuth 2.0: the sign-in-and-approve flow. HighLevel documents the API v2 rate limits for OAuth per Marketplace application.
+- HighLevel recommends both, and says new legacy API keys are being phased out.
 
 ## Create a Private Integration Token
 
@@ -3113,7 +3115,7 @@ HighLevel says API v1 reached end of support on December 31, 2025. Old integrati
 2. Click Create New Integration and add a name and description.
 3. Select only the scopes the integration needs.
 4. Generate the token and copy it straight away. HighLevel may only show it once.
-5. Send it in the Authorization header as a Bearer token, with the API version header the docs require.
+5. Send it as Authorization: Bearer <token>, plus the Version header. HighLevel says newer APIs may use named versions such as v3, so check each endpoint in the docs.
 
 Tip: Each level can hold up to 20 Private Integration tokens. You can change scopes later without generating a new token.
 
@@ -3127,15 +3129,15 @@ Tip: Each level can hold up to 20 Private Integration tokens. You can change sco
 
 - Burst: 100 requests per 10 seconds.
 - Daily: 200,000 requests per day.
-- Limits apply per Marketplace app and per location or company. Response headers like X-RateLimit-Remaining show what you have left.
+- Limits apply per Marketplace application and per resource (location or company). Headers X-RateLimit-Remaining, X-RateLimit-Max, X-RateLimit-Daily-Remaining and X-RateLimit-Limit-Daily show where you stand.
 
 ## Plan access
 
-OAuth and Private Integration Tokens are available on Starter ($97), Unlimited ($297) and Founder ($497). Some endpoints need a higher plan: HighLevel lists Create Sub-Account and Enable SaaS for Sub-Account as requiring Founder. Having a token doesn’t unlock every endpoint.
+OAuth and Private Integration Tokens are available on Starter ($97), Unlimited ($297) and Founder ($497). Some endpoints need a higher plan: HighLevel lists Create Sub-Account and Enable SaaS for Sub-Account as requiring Founder (formerly Agency Pro). Even on Founder, access depends on scopes and permissions.
 
 ## Where to get help
 
-The full API reference is at marketplace.gohighlevel.com/docs. HighLevel support doesn’t build or debug custom integrations, but developers can report bugs through developer support and ask the developer Slack community.
+The full API reference is at marketplace.gohighlevel.com/docs. HighLevel Support doesn’t provide custom API development, code auditing or integration setup. Report API bugs at developers.gohighlevel.com/support and ask questions in the developer Slack community.
 
 ## FAQ
 Q: Is the GoHighLevel API free?
@@ -3160,15 +3162,16 @@ The most valuable job for a GoHighLevel AI agent is putting appointments on your
 ## Chat: Conversation AI
 
 1. Open the agent under AI Agents → Conversation AI and go to Bot Goals.
-2. Turn on Appointment Booking and choose how it works: pick a calendar so the agent offers times in the chat, or send the booking link only.
+2. Turn on Appointment Booking and pick a calendar so the agent offers times in the chat, or choose Send booking link only. Prompt-based agents can also route across multiple calendars (with descriptions, keywords and a fallback calendar) or book Services.
 3. Choose what happens after booking: pause the bot, trigger a workflow, or transfer to a person or another bot.
-4. Add Contact Info to collect missing details before booking.
+4. Choose only the contact fields you need (name, email or phone) so booking stays quick.
+5. Turn on cancel and reschedule if contacts should manage existing appointments in the chat.
 
 ## Phone: Voice AI
 
 1. Open the agent under AI Agents → Voice AI and add an Appointment Booking action. An agent can have one booking action.
-2. Connect the calendar, or choose Services as the booking method to offer specific services.
-3. Under the advanced options, decide whether callers can also manage existing appointments.
+2. Connect one calendar, let the agent route across multiple eligible calendars, or choose Services as the booking method.
+3. If you enable it, the agent can also reschedule or cancel existing appointments after verifying the caller.
 4. Add a post-call action to update contact fields with what was collected.
 
 ## Follow-up that protects the booking
@@ -3186,7 +3189,7 @@ The most valuable job for a GoHighLevel AI agent is putting appointments on your
 
 ## FAQ
 Q: Can the AI book on more than one calendar?
-A: In Conversation AI, routing across multiple calendars is available for prompt-based agents.
+A: Yes. In Conversation AI, multi-calendar routing works on prompt-based agents; Guided and Flow Builder bots use a single calendar. Voice AI agents can also route across multiple eligible calendars.
 
 Q: Can a Voice AI agent book appointments during a call?
 A: Yes. Add the Appointment Booking action and connect a calendar. Each agent can have one booking action.

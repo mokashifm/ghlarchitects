@@ -613,8 +613,20 @@ def guide_body(g, svc):
         elif kind == 'cta': out += (f'<div class="acta"><p>Rather have it done for you? Our {E(svc["name"])} service sets this up inside your account and tests it before handover.</p>'
                                      f'<a class="btn btn--orange" href="/services/{svc["slug"]}/">See the service {ic("arrow")}</a></div>')
     return out
+KB_URL = 'https://help.gohighlevel.com/support/solutions/articles/'
+def kb_refs(g):
+    out = []
+    for k in g.get('kb') or []:
+        aid, _, t = k.partition(' ')
+        if aid.isdigit(): out.append((KB_URL + aid, t.strip() or 'HighLevel Help Center article'))
+    return out
+def kb_html(g):
+    r = kb_refs(g)
+    if not r: return ''
+    return '<h2>Sources</h2><p>Checked against the HighLevel Help Center:</p><ul>' + ''.join(f'<li><a href="{u}" target="_blank" rel="noopener">{E(t[:1].upper() + t[1:])}</a></li>' for u, t in r) + '</ul>'
 def guide_ld(g, url):
     d = [{"@context":"https://schema.org","@type":"Article","headline":g["title"],"description":g["desc"],"datePublished":g["date"],"dateModified":g["date"],
+          **({"citation":[{"@type":"CreativeWork","name":t,"url":u} for u, t in kb_refs(g)]} if kb_refs(g) else {}),
           "author":{"@type":"Organization","name":"GHL Architects","url":DOMAIN},"publisher":{"@type":"Organization","name":"GHL Architects","logo":{"@type":"ImageObject","url":DOMAIN+"/assets/icon-512.png"}},
           "mainEntityOfPage":url},
          {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":DOMAIN+"/"},
@@ -1047,6 +1059,7 @@ def build():
 <div class="byline"><span>By GHL Architects</span><span>Updated {g['date_d']}</span><span>{g['mins']} min read</span></div></div></section>
 <section style="padding-top:34px"><div class="wrap" style="display:block"><article class="article">{guide_body(g, svc)}
 <h2>Frequently asked questions</h2>{faq_html(g['faqs'])}
+{kb_html(g)}
 <h2>More GoHighLevel guides</h2><ul>{others}</ul></article></div></section>
 {band(f'Want us to handle {svc["name"]} for you?')}{faq_ld(g['faqs'])}""" + footer())
 
