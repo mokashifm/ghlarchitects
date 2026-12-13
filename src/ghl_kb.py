@@ -71,6 +71,8 @@ GHL = {
   ('After-call actions', 'Send SMS · Update field · Trigger workflow', 'Texts, contact updates, tags and workflows run from the call, so nothing is lost.'),
   ('Deployment', 'Deploy → Answer calls directly or Use as backup', 'Answer every call, or only when your team misses it, on the numbers and hours you choose.'),
   ('Outbound calls', 'Workflow action: Voice AI Outbound Call', 'AI calls for lead follow-up, reminders and reactivation, placed from your workflows.'),
+  ('Speech-to-speech models', 'Voice AI → agent → Model', 'Gemini 3.8 Live, GPT Realtime and GPT Live models hear and speak directly for faster, more natural calls.'),
+  ('Voices and languages', 'Voice AI → agent → Voice', '340+ voices in 54+ languages, plus up to 10 custom ElevenLabs or cloned voices per agency.'),
  ],
  'docs': [
   ('Create, test and deploy a Voice AI agent', H+'155000004107-how-to-create-voice-ai-agents'),
@@ -90,6 +92,7 @@ GHL = {
   ('Bot goals', 'Bot Goals tab', 'Collect contact details, ask qualifying questions, book appointments, trigger workflows and notify your team.'),
   ('Knowledge Base', 'AI Agents → Knowledge Base', 'Answers come from your approved business information, not guesses.'),
   ('Outbound campaigns', 'Contacts → AI Campaign', 'The AI starts SMS conversations with contacts you select and keeps talking when they reply, including booking appointments.'),
+  ('Model choice', 'Settings → Labs → Conversations AI Provider Support', 'Run each agent on an OpenAI, Claude or Gemini model, with an optional secondary model that takes over if the primary is unavailable.'),
  ],
  'docs': [
   ('Create and set up a Conversation AI bot', H+'155000004401-setting-up-conversation-ai'),

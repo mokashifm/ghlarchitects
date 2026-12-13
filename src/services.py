@@ -145,10 +145,12 @@ svc(slug="ai-voice-agents", cat="ai", icon="phone", name="AI Voice Agents",
     pains=[("Calls go to voicemail after hours", "Callers hang up and ring the next business."),
            ("Your team spends the day on repeat questions", "Hours, prices and directions, over and over."),
            ("Hiring a receptionist is expensive", "And they can't work around the clock.")],
-    includes=["Voice AI agent setup in your account", "Call script and prompt design", "Knowledge base from your FAQs and website", "Qualifying questions and data capture", "Calendar booking during the call", "Call transfer to a human", "Post-call workflows and notes in the CRM", "Testing and tuning on real calls"],
+    includes=["Voice AI agent setup in your account", "Call script and prompt design", "Knowledge base from your FAQs and website", "Qualifying questions and data capture", "Calendar booking during the call", "Call transfer to a human", "Post-call workflows and notes in the CRM", "Speech-to-speech models: Gemini Live, GPT Realtime or GPT Live", "Voice choice, custom ElevenLabs voices and languages", "Outbound AI calls from workflows", "Testing and tuning on real calls"],
     who=["Service businesses that live on the phone", "Clinics, salons and med spas", "Agencies reselling AI receptionists"],
     faqs=[("Does it sound robotic?", "We tune the voice, pace and script, and test on real calls before going live."),
-          ("Can it book appointments?", "Yes. With HighLevel's Appointment Booking action, it books the caller on your calendar during the call.")])
+          ("Can it book appointments?", "Yes. With HighLevel's Appointment Booking action, it books the caller on your calendar during the call."),
+          ("What is a speech-to-speech voice agent?", "One realtime model hears and speaks directly instead of converting speech to text and back, which cuts delays and handles interruptions more naturally. HighLevel offers Gemini 3.8 Live, GPT Realtime and GPT Live models."),
+          ("Can the agent speak more than one language?", "Yes. You can choose several languages, and speech-to-speech agents can reply in the caller's language. We test each language before going live.")])
 
 svc(slug="conversation-ai-chatbots", cat="ai", icon="chat", name="Conversation AI & Chatbots",
     short="AI that replies to SMS, website chat, Facebook and Instagram DMs and books appointments.",
@@ -157,10 +159,12 @@ svc(slug="conversation-ai-chatbots", cat="ai", icon="chat", name="Conversation A
     pains=[("Messages wait hours for a reply", "Leads who message at night have moved on by morning."),
            ("DMs are scattered across apps", "Some never get answered at all."),
            ("Your team answers the same questions all day", "Time that should go to closing.")],
-    includes=["Conversation AI bot setup", "Website chat widget", "SMS, Facebook and Instagram channels", "Training on your FAQs, services and website", "Lead qualification and data capture", "Appointment booking in chat", "Human hand-off rules", "Prompt tuning and testing"],
+    includes=["Conversation AI bot setup", "Website chat widget", "SMS, Facebook and Instagram channels", "Training on your FAQs, services and website", "Lead qualification and data capture", "Appointment booking in chat", "Human hand-off rules", "Model choice: GPT, Claude or Gemini, with a backup model", "Prompt tuning and testing"],
     who=["Businesses that get lots of enquiries", "E-commerce and appointment businesses", "Agencies adding AI to client accounts"],
     faqs=[("Will it make things up?", "We train it on your content and set clear rules on what it can and can't answer."),
-          ("Can my team take over a chat?", "Yes. We set hand-off rules and your team can step in anytime.")])
+          ("Can my team take over a chat?", "Yes. We set hand-off rules and your team can step in anytime."),
+          ("Can GoHighLevel Conversation AI use Claude or Gemini?", "Yes. Once Conversations AI Provider Support is turned on in Labs, each agent can run on a Claude, Gemini or OpenAI model, with an optional backup model. We pick the model per agent for quality and cost, and test before switching."),
+          ("Is my agent affected by the GPT-4.1 retirement?", "If it runs on GPT-4.1 or GPT-4.1 Mini, yes. HighLevel retires both from Conversation AI on December 15, 2026 and moves remaining agents to GPT-6 Sol automatically. We switch and retest agents before that happens.")])
 
 svc(slug="gohighlevel-vibe-coding", cat="ai", icon="spark", name="Vibe Coding: AI Apps & Sites",
     short="Custom web apps, member portals, Android apps and AI websites, built with HighLevel's vibe coding tools.",
