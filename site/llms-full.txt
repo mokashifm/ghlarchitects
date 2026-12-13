@@ -51,7 +51,7 @@ A: Yes. We review what's there, keep what works and rebuild what doesn't.
 # Workflow Automation
 URL: https://ghlarchitects.com/services/workflow-automation/
 
-## GoHighLevel automation expert for workflows that run without you
+## GoHighLevel automation services: workflows that run without you
 
 Workflows are where GoHighLevel earns its keep. We build the follow-up, nurture, reminder and internal-alert automations your business needs, with clean triggers and logic, and we test every path before it goes live.
 
@@ -196,7 +196,7 @@ A: Yes. You can choose several languages, and speech-to-speech agents can reply 
 # Conversation AI & Chatbots
 URL: https://ghlarchitects.com/services/conversation-ai-chatbots/
 
-## GoHighLevel Conversation AI & AI agent setup
+## GoHighLevel Conversation AI, chatbot & AI agent setup
 
 We set up GoHighLevel Conversation AI to reply to website chat, SMS, email, Facebook, Instagram and WhatsApp messages instantly, answer questions from your own content, qualify leads and book them in, handing over to your team when it should.
 
@@ -498,7 +498,7 @@ A: It fixes the technical side, which is where most problems start. List quality
 # GoHighLevel Integrations
 URL: https://ghlarchitects.com/services/gohighlevel-integrations/
 
-## GoHighLevel integration services & workflow automation
+## GoHighLevel integrations & API services
 
 We connect GoHighLevel to the tools your business already runs on, from payment and booking tools to spreadsheets, other CRMs and custom software. We use HighLevel's own webhook triggers and actions, scoped Private Integration tokens for the API, and Zapier, Make or n8n where they fit best.
 
@@ -596,7 +596,7 @@ A: Often, yes. Many problems are in how the account is set up rather than a plat
 # Dedicated GHL VA
 URL: https://ghlarchitects.com/services/dedicated-ghl-va/
 
-## Hire a dedicated GoHighLevel virtual assistant
+## Hire a dedicated GoHighLevel virtual assistant (GHL VA)
 
 Get a GoHighLevel specialist who knows your account and handles builds, changes, fixes and day-to-day tasks every month, without hiring in-house or chasing a new freelancer each time.
 
@@ -3004,4 +3004,236 @@ A: It covers Voice AI usage, subject to fair use, but phone system charges are a
 
 Q: Are workflow AI actions included in Unlimited?
 A: No. Workflow AI actions are billed separately on every plan.
+
+
+# How to Send Direct Mail from GoHighLevel (Postcards, Letters & More)
+URL: https://ghlarchitects.com/guides/gohighlevel-direct-mail/
+Updated: December 12, 2026
+
+Direct mail still gets noticed, and GoHighLevel can trigger it automatically: a postcard when a lead goes quiet, a handwritten card when a deal closes, a letter on a birthday. HighLevel’s help center doesn’t describe a built-in print-and-mail service, so direct mail runs through a mail provider connected to your workflows.
+
+## Two ways to connect a mail provider
+
+- A provider’s own workflow action: some providers add an action you can find by searching in the workflow builder.
+- A webhook: HighLevel’s Webhook and Custom Webhook actions send contact data from a workflow to any provider that accepts it.
+
+## Method 1: a provider’s workflow action (example: DOPE Marketing)
+
+1. In DOPE, create a mail automation and choose the mail type: postcards, handwritten cards, goodie boxes or a combination.
+2. In a GoHighLevel workflow, add your trigger, then add an action, search for DOPE and select Send Direct Mail Via DOPE Marketing.
+3. Paste the DOPE Authentication Token and the DOPE Automation ID from your DOPE account.
+4. Map first name, last name, address, city, state and ZIP, then save the action.
+5. Use Test Workflow, confirm the test contact arrived in DOPE, set the DOPE automation to Active and publish the workflow.
+
+## Method 2: the webhook (example: Postalytics)
+
+1. In Postalytics, connect HighLevel and create a Triggered Drip campaign, then copy its Webhook URL and request headers.
+2. In GoHighLevel, create a workflow and add your trigger, such as a contact or pipeline change.
+3. Add the Webhook action, set the method to POST, paste the URL, and add the Authorization and Content-Type headers from Postalytics.
+4. Publish the workflow and update a test contact. New Postalytics campaigns start in Test Mode, which creates the mail piece without printing it.
+5. Switch to Live Mode when you’re ready. Postalytics requires at least 100 direct mail credits in the matching format.
+
+Tip: Test with a webhook testing site first. HighLevel’s webhook guide suggests using one to see exactly what data your workflow sends.
+
+## Before you send
+
+- Make sure contacts have a complete postal address. Missing fields mean returned or failed mail.
+- Add a filter so mail only goes to contacts in the countries your provider serves.
+- Track responses with a unique phone number, URL or QR code on each piece.
+
+## FAQ
+Q: Does GoHighLevel have built-in direct mail?
+A: HighLevel’s help center doesn’t describe a built-in print-and-mail service. Direct mail runs through a provider connected with a workflow action or a webhook.
+
+Q: Can I test without paying for postage?
+A: With providers that offer a test mode, yes. Postalytics, for example, generates the piece in Test Mode without printing or mailing it.
+
+
+# How to Connect GoHighLevel to ChatGPT, Claude, Cursor and Copilot (MCP)
+URL: https://ghlarchitects.com/guides/connect-gohighlevel-to-chatgpt-claude-copilot/
+Updated: December 12, 2026
+
+HighLevel’s official MCP server lets an AI assistant find records and take actions in your account from plain instructions, such as finding a contact, adding a tag and creating an opportunity. Every connection uses OAuth, so you don’t create or rotate a token by hand.
+
+## Endpoints by AI app
+
+- Claude.ai, Claude Code and Claude Cowork: https://services.leadconnectorhq.com/mcp/anthropic/v2
+- ChatGPT and Codex: https://services.leadconnectorhq.com/mcp/openai/v2/ (ChatGPT users can also install the official HighLevel plugin with no URL).
+- Cursor: https://services.leadconnectorhq.com/mcp/cursor/v2
+- Muse and Grok Bot: connect the HighLevel app inside each tool.
+
+## Connect it
+
+- Claude.ai: Settings → Connectors → Add custom connector, paste the URL, sign in and choose sub-accounts.
+- Claude Code: claude mcp add --transport http leadconnector <URL>, then authorize in the browser.
+- ChatGPT: Plugins → search HighLevel → connect and choose sub-accounts.
+- Codex: codex mcp add leadconnector --url <URL>, then codex mcp login leadconnector.
+- Cursor: add a leadconnector entry to your MCP config file and complete sign-in.
+
+## What the AI can do
+
+The server gives the AI four tools: list your sub-accounts, search for the right operation, describe an operation, and run it. HighLevel lists tasks from managing contacts and scheduling appointments to creating email campaigns and managing workflows. Actions are limited to the scopes and sub-accounts you approved, and sensitive or irreversible operations have extra confirmation and safety checks.
+
+## What about Microsoft Copilot?
+
+HighLevel’s MCP guide doesn’t list Microsoft Copilot as a supported app. HighLevel says support depends on whether a client can connect to HTTP-based MCP servers and pass the required authentication. Third-party connector services advertise GoHighLevel-to-Copilot connections, but review their access and security before giving them your account.
+
+## Keep it safe
+
+- Connect only the sub-accounts the AI needs.
+- Review what you approved, and revoke access from your LeadConnector account when you’re done.
+- Check results before letting AI change many records at once.
+
+## FAQ
+Q: Do I need a Private Integration Token for the MCP server?
+A: Not for the client connections HighLevel lists. They all use OAuth sign-in.
+
+Q: Can one connection reach all my sub-accounts?
+A: A connection reaches only the sub-accounts you chose. HighLevel says agency-wide connections are rolling out and aren’t available in every app yet.
+
+
+# GoHighLevel API Guide: Private Integration Tokens, OAuth and Rate Limits
+URL: https://ghlarchitects.com/guides/gohighlevel-api-guide/
+Updated: December 12, 2026
+
+The GoHighLevel API lets your own tools read and write CRM data. Here’s what you need to know in 2026, from HighLevel’s own documentation.
+
+## API v1 is unsupported
+
+HighLevel says API v1 reached end of support on December 31, 2025. Old integrations may still run, but they get no updates or support. Build new work on API v2, and move old integrations from legacy API keys to Private Integration Tokens.
+
+## Private Integration Token or OAuth 2.0?
+
+- Private Integration Token (PIT): for internal tools in your own account. Generated in settings, with the permissions you choose.
+- OAuth 2.0: for public or Marketplace apps, apps used across many accounts, and anything that needs user approval.
+
+## Create a Private Integration Token
+
+1. Go to Settings → Private Integrations, at agency or sub-account level.
+2. Click Create New Integration and add a name and description.
+3. Select only the scopes the integration needs.
+4. Generate the token and copy it straight away. HighLevel may only show it once.
+5. Send it in the Authorization header as a Bearer token, with the API version header the docs require.
+
+Tip: Each level can hold up to 20 Private Integration tokens. You can change scopes later without generating a new token.
+
+## Rotate and protect tokens
+
+- HighLevel recommends rotating every 90 days. Rotate and expire this token later keeps both tokens working for seven days while you switch.
+- If a token leaks, use Rotate and expire this token now, then update your app.
+- Delete integrations you no longer use.
+
+## Rate limits
+
+- Burst: 100 requests per 10 seconds.
+- Daily: 200,000 requests per day.
+- Limits apply per Marketplace app and per location or company. Response headers like X-RateLimit-Remaining show what you have left.
+
+## Plan access
+
+OAuth and Private Integration Tokens are available on Starter ($97), Unlimited ($297) and Founder ($497). Some endpoints need a higher plan: HighLevel lists Create Sub-Account and Enable SaaS for Sub-Account as requiring Founder. Having a token doesn’t unlock every endpoint.
+
+## Where to get help
+
+The full API reference is at marketplace.gohighlevel.com/docs. HighLevel support doesn’t build or debug custom integrations, but developers can report bugs through developer support and ask the developer Slack community.
+
+## FAQ
+Q: Is the GoHighLevel API free?
+A: API access comes with every plan, but some endpoints need a higher plan.
+
+Q: What are the GoHighLevel API rate limits?
+A: For public API v2 with OAuth: 100 requests per 10 seconds and 200,000 per day, per app and location or company.
+
+
+# How to Build a GoHighLevel AI Agent That Books Appointments (Chat and Voice)
+URL: https://ghlarchitects.com/guides/gohighlevel-ai-appointment-booking-agent/
+Updated: December 12, 2026
+
+The most valuable job for a GoHighLevel AI agent is putting appointments on your calendar while you’re busy. You can do it by chat with Conversation AI, by phone with Voice AI, or both.
+
+## Before you build
+
+- Set up the booking calendar first, with the right availability, duration and team members.
+- Decide what the agent must collect before booking, like name, email and the service needed.
+- Keep appointment slots out of the prompt. HighLevel warns that slot details in a prompt go out of date; the booking settings handle availability.
+
+## Chat: Conversation AI
+
+1. Open the agent under AI Agents → Conversation AI and go to Bot Goals.
+2. Turn on Appointment Booking and choose how it works: pick a calendar so the agent offers times in the chat, or send the booking link only.
+3. Choose what happens after booking: pause the bot, trigger a workflow, or transfer to a person or another bot.
+4. Add Contact Info to collect missing details before booking.
+
+## Phone: Voice AI
+
+1. Open the agent under AI Agents → Voice AI and add an Appointment Booking action. An agent can have one booking action.
+2. Connect the calendar, or choose Services as the booking method to offer specific services.
+3. Under the advanced options, decide whether callers can also manage existing appointments.
+4. Add a post-call action to update contact fields with what was collected.
+
+## Follow-up that protects the booking
+
+- Trigger a confirmation and reminder workflow after every booking.
+- Notify your team with the summary of the chat or call.
+- Send a reschedule link to no-shows automatically.
+
+## Test it like a customer
+
+- Book, reschedule and cancel in a test chat or call.
+- Ask for a time that isn’t available.
+- Ask something off-topic, then return to booking.
+- For Voice AI, test with a real Phone Call; some actions, like transfers, don’t run in a Web Call.
+
+## FAQ
+Q: Can the AI book on more than one calendar?
+A: In Conversation AI, routing across multiple calendars is available for prompt-based agents.
+
+Q: Can a Voice AI agent book appointments during a call?
+A: Yes. Add the Appointment Booking action and connect a calendar. Each agent can have one booking action.
+
+
+# How to Set Up a GoHighLevel AI Receptionist (After Hours and Missed Calls)
+URL: https://ghlarchitects.com/guides/gohighlevel-ai-receptionist/
+Updated: December 12, 2026
+
+An AI receptionist doesn’t have to replace your front desk. In GoHighLevel, you can set a Voice AI agent to answer only when your team doesn’t, or only outside business hours, so every caller still gets help.
+
+## 1. Build the agent
+
+Go to AI Agents → Voice AI → Agent List → + Create Agent and choose Create Custom Agent. Set the name, voice, model, language and timezone, then write a welcome message that says who the caller has reached.
+
+## 2. Write what it should and shouldn’t do
+
+- Its role, and the questions it can answer from your knowledge base.
+- What it collects: name, reason for calling, best callback number.
+- When to transfer to a person, and what it must never promise.
+- Tell it not to guess when the answer isn’t available.
+
+## 3. Add actions
+
+- Appointment Booking for callers who want a time.
+- Call Transfer for urgent calls, to a person or external number.
+- Send SMS with a link or confirmation.
+- Trigger a Workflow to alert your team.
+- After the call: update contact fields. HighLevel allows up to 25 contact field updates after a call.
+
+## 4. Make it answer only when needed
+
+- Call Routing: choose Use as Backup so the agent answers calls your team doesn’t, or Answer Calls Directly.
+- Working Hours: choose a Custom Schedule to run only at night and weekends, or All Hours.
+
+## 5. Get the details to your team
+
+In the post-call settings, send notifications and save the AI call summary to the contact’s notes, so whoever calls back already knows what the caller needed.
+
+## 6. Test before go-live
+
+Test with a Phone Call, not only a Web Call, because Call Transfer doesn’t run in Web Call tests. Then call the real number during and outside working hours to confirm the routing.
+
+## FAQ
+Q: Can the AI receptionist answer only when we miss a call?
+A: Yes. Set Call Routing to Use as Backup.
+
+Q: Can it work only after hours?
+A: Yes. Set Working Hours to a Custom Schedule covering the times you want it to answer.
 
