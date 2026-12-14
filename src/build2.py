@@ -389,7 +389,7 @@ a.card:hover:after{transform:scaleX(1)}
 .shero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
 .shero h1{font-size:clamp(34px,4.8vw,56px);margin-top:12px}
 .shero p.lead{font-size:18.5px;margin:18px 0 0}
-.shero .stage{min-height:400px}.shero .stage .mascot{max-width:440px}
+.shero .stage{min-height:400px}.shero .stage .mascot{max-width:520px}
 @media(max-width:960px){.shero .wrap{grid-template-columns:1fr;text-align:center}.shero .cta-row{justify-content:center}.shero .stage{min-height:0;max-width:440px;margin:0 auto}}
 .pains{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 @media(max-width:860px){.pains{grid-template-columns:1fr}}
@@ -865,7 +865,7 @@ def build():
 <div class="cta-row"><a class="btn btn--orange" href="{BOOK}">Book a consultation <span class="free">— it's free</span> {ic('arrow')}</a><a class="btn btn--ghost" href="#explore-services">Explore our services</a></div>
 <span class="note hand">{SQUIGGLE}free call, clear quote</span>
 <ul class="ticks"><li>{ic('check')}Work inside your own account</li><li>{ic('check')}Scope agreed before we start</li><li>{ic('check')}Tested before handover</li></ul>
-</div><div class="stage"><i class="dot d1"></i><i class="dot d2"></i><i class="dot d3"></i>{mascot('cat-dashboard','GHL Architects mascot showing a CRM dashboard', eager=True)}
+</div><div class="stage"><i class="dot d1"></i><i class="dot d2"></i><i class="dot d3"></i>{mascot('m-home','GHL Architects mascot showing a CRM dashboard', eager=True)}
 {chip('c1','phone','#22B455','Missed call texted back','Just now')}{chip('c2','calendar','#7B2FF2','Appointment booked','Thu, 1:00 PM')}
 {chip('c3','star','#F59E0B','New 5-star review','Google')}{chip('c4','dollar','#E5329E','Invoice paid','via text-to-pay')}
 </div></div></section>
@@ -879,11 +879,11 @@ def build():
 <div><span class="eyebrow">{ic('spark')}AI agents</span><h2 style="margin-top:10px">Never miss a lead.<br>Day or night.</h2><p>Voice and chat AI that answers calls, replies to messages and books appointments straight into your calendar.</p>
 <ul><li><span class="ic-w">{ic('check')}</span>Voice AI receptionist</li><li><span class="ic-w">{ic('check')}</span>Chat AI on SMS, web chat, Facebook and Instagram</li><li><span class="ic-w">{ic('check')}</span>Hand-off to your team when needed</li></ul>
 <a class="btn btn--navy" href="/services/ai-voice-agents/">Explore AI agents {ic('arrow')}</a></div></div>
-<div class="row flip rv"><div class="art" style="--bgc:#E3DDFF">{mascot('cat-theme','GHL Architects mascot designing a branded dashboard')}{chip('c1','brand','#7B2FF2','Your brand, your domain','White-label ready')}</div>
+<div class="row flip rv"><div class="art" style="--bgc:#E3DDFF">{mascot('m-snapshots','GHL Architects mascot launching client accounts from one snapshot')}{chip('c1','brand','#7B2FF2','Your brand, your domain','White-label ready')}</div>
 <div><span class="eyebrow">{ic('cloud')}Agency &amp; SaaS</span><h2 style="margin-top:10px">Build once.<br>Launch for every client.</h2><p>Snapshots, SaaS mode, white-label branding and custom themes, so every new client account launches in minutes under your brand.</p>
 <ul><li><span class="ic-w">{ic('check')}</span>Niche snapshots and deployment</li><li><span class="ic-w">{ic('check')}</span>SaaS mode, Stripe and rebilling</li><li><span class="ic-w">{ic('check')}</span>Custom dashboard themes</li></ul>
 <a class="btn btn--navy" href="/services/saas-mode-setup/">Explore agency services {ic('arrow')}</a></div></div>
-<div class="row rv"><div class="art" style="--bgc:#D6EEFF">{mascot('cat-va','GHL Architects mascot with a task checklist')}{chip('c4','check','#22B455','Task done','Workflow fixed and tested')}</div>
+<div class="row rv"><div class="art" style="--bgc:#D6EEFF">{mascot('m-va','GHL Architects mascot with a task checklist')}{chip('c4','check','#22B455','Task done','Workflow fixed and tested')}</div>
 <div><span class="eyebrow">{ic('user')}Ongoing support</span><h2 style="margin-top:10px">Your own GoHighLevel team.<br>On call every month.</h2><p>A dedicated specialist who knows your account handles builds, fixes and daily tasks, without you hiring in-house.</p>
 <ul><li><span class="ic-w">{ic('check')}</span>Dedicated GHL VA</li><li><span class="ic-w">{ic('check')}</span>Builds, fixes and daily tasks</li><li><span class="ic-w">{ic('check')}</span>Monthly summary of work</li></ul>
 <a class="btn btn--navy" href="/services/dedicated-ghl-va/">Explore support {ic('arrow')}</a></div></div>
@@ -905,7 +905,7 @@ def build():
 <section class="hero" style="padding:60px 0 70px"><div class="wrap"><div><span class="eyebrow">{ic('layers')}All services</span>
 <h1>GoHighLevel services, <span class="grad">all in one place.</span></h1><p class="lead">Everything we build, grouped by what it does for you. Open any service to see exactly what's included.</p>
 <div class="cta-row"><a class="btn btn--orange" href="{BOOK}">Book a consultation <span class="free">— it's free</span> {ic('arrow')}</a></div></div>
-<div class="stage" style="min-height:360px">{mascot('cat-funnel','GHL Architects mascot building a funnel', eager=True)}{chip('c1','workflow','#F59E0B','Workflow live','Tested end to end')}{chip('c4','check','#22B455','Handover done','Walkthrough recorded')}</div></div></section>
+<div class="stage" style="min-height:360px">{mascot('m-services','GHL Architects mascot with GoHighLevel services', eager=True)}{chip('c1','workflow','#F59E0B','Workflow live','Tested end to end')}{chip('c4','check','#22B455','Handover done','Walkthrough recorded')}</div></div></section>
 <section style="padding-top:64px"><div class="wrap">{tabs}{grid}</div></section>{band()}""" + footer()
     write('/services/', hub)
 
@@ -946,7 +946,7 @@ def build():
 <section class="hero" style="padding:56px 0 40px"><div class="wrap"><div><span class="eyebrow">{ic('calendar')}Free consultation</span><h1>Book a call with a <span class="grad">GoHighLevel expert.</span></h1>
 <p class="lead">Pick a time. We'll go through your setup and goals, and you'll get a clear plan and quote afterwards.</p>
 <ul class="ticks"><li>{ic('check')}Free, no obligation</li><li>{ic('check')}Clear quote after the call</li></ul></div>
-<div class="stage" style="min-height:340px">{mascot('cat-mail','GHL Architects mascot holding an envelope', eager=True)}</div></div></section>
+<div class="stage" style="min-height:340px">{mascot('m-book','GHL Architects mascot booking a call', eager=True)}</div></div></section>
 <section style="padding-top:40px"><div class="wrap"><div class="bookbox cal"><iframe src="https://api.leadconnectorhq.com/widget/booking/dY2MqnK6WPt2HxQ3VLuW" title="Book a consultation with GHL Architects" allow="payment" style="width:100%;border:none;overflow:hidden" scrolling="no" id="dY2MqnK6WPt2HxQ3VLuW_1796728788111"></iframe><script src="https://link.msgsndr.com/js/form_embed.js" type="text/javascript"></script></div></div></section>""" + footer()
     write('/book/', book)
 
@@ -958,7 +958,7 @@ def build():
 <section class="hero" style="padding:56px 0 50px"><div class="wrap"><div><div class="ty-check">{ic('check')}</div><span class="eyebrow">{ic('check')}Payment received</span><h1>You're in. <span class="grad">Welcome to GHL Architects.</span></h1>
 <p class="lead">Thank you for your purchase. Your order is confirmed and our team has been notified.</p>
 <div class="cta-row"><a class="btn btn--orange" href="#kickoff">Book your kickoff call {ic('arrow')}</a></div></div>
-<div class="stage" style="min-height:340px">{mascot('cat-wave','GHL Architects mascot waving hello', eager=True)}</div></div></section>
+<div class="stage" style="min-height:340px">{mascot('m-success','GHL Architects mascot celebrating', eager=True)}</div></div></section>
 <section class="cream"><div class="wrap"><div class="head rv"><h2><span class="hand" style="color:var(--orange)">Next</span> What happens now</h2></div>
 <div class="ty-steps">{''.join(f'<div class="ty-step rv" style="background:{c}"><span class="n">{i+1}</span><h3>{E(a)}</h3><p>{E(b)}</p></div>' for i,(c,a,b) in enumerate(steps))}</div></div></section>
 <section id="kickoff"><div class="wrap"><div class="head rv"><span class="eyebrow">{ic('calendar')}Kickoff call</span><h2 style="margin-top:10px">Pick a time that suits you</h2><p>30 minutes. Bring any logins or examples you want us to look at.</p></div>{cal}<p style="text-align:center;margin-top:30px;color:var(--mut)">Questions about your order? Reach us any time.</p><div class="reach"><a class="btn btn--white" href="mailto:{EMAIL}">{ic('mail')}{EMAIL}</a><a class="btn btn--white" href="tel:{PHONE}">{ic('phone')}{PHONE_D}</a></div></div></section>""" + footer()
@@ -972,7 +972,7 @@ def build():
 <section class="hero" style="padding:56px 0 50px"><div class="wrap"><div><div class="ty-check">{ic('check')}</div><span class="eyebrow">{ic('check')}Payment received</span><h1>Great to have you. <span class="grad">Let's build it.</span></h1>
 <p class="lead">Thanks for the call and for your purchase. Your order is confirmed and we're getting your project ready now.</p>
 <div class="cta-row"><a class="btn btn--orange" href="#next">See what happens next {ic('arrow')}</a></div></div>
-<div class="stage" style="min-height:340px">{mascot('cat-wave','GHL Architects mascot waving hello', eager=True)}</div></div></section>
+<div class="stage" style="min-height:340px">{mascot('m-success','GHL Architects mascot celebrating', eager=True)}</div></div></section>
 <section class="cream" id="next"><div class="wrap"><div class="head rv"><h2><span class="hand" style="color:var(--orange)">Next</span> What happens now</h2></div>
 <div class="ty-steps">{''.join(f'<div class="ty-step rv" style="background:{c}"><span class="n">{i+1}</span><h3>{E(a)}</h3><p>{E(b)}</p></div>' for i,(c,a,b) in enumerate(steps2))}</div></div></section>
 <section><div class="wrap"><div class="head rv"><span class="eyebrow">{ic('chat')}Questions?</span><h2 style="margin-top:10px">Need to talk before we start?</h2><p>Book a quick follow-up call any time.</p>
@@ -985,13 +985,13 @@ def build():
 <p class="lead">Your free consultation is confirmed. Check your email for the details and the meeting link.</p>
 <ul class="ticks"><li>{ic('check')}Add it to your calendar from the confirmation email</li><li>{ic('check')}Have your GoHighLevel login handy if you can</li><li>{ic('check')}Note what&#39;s not working today, so we can dig straight in</li></ul>
 <div class="cta-row"><a class="btn btn--ghost" href="/guides/">Browse our guides while you wait {ic('arrow')}</a></div></div>
-<div class="stage" style="min-height:340px">{mascot('cat-wave','GHL Architects mascot waving hello', eager=True)}</div></div></section>""" + footer()
+<div class="stage" style="min-height:340px">{mascot('m-success','GHL Architects mascot celebrating', eager=True)}</div></div></section>""" + footer()
     bk = bk.replace('</body>', "<script>dataLayer.push({event:'generate_lead',lead_source:'consultation_booking'});</script></body>", 1)
     write('/booked/', bk)
 
     from about import FOUNDER, PHOTO, LETTER, VALUES, PILLARS, HERO_H1, HERO_LEAD
     photo = (f'<img src="{PHOTO}" alt="{FOUNDER}, founder of GHL Architects" style="width:100%;max-width:380px;aspect-ratio:4/5;object-fit:cover;border-radius:28px;box-shadow:0 30px 60px -34px rgba(10,21,81,.55)">'
-             if PHOTO else mascot('cat-va', 'GHL Architects mascot', eager=True))
+             if PHOTO else mascot('m-about', 'GHL Architects mascot', eager=True))
     person = {"@context":"https://schema.org","@type":"AboutPage","url":DOMAIN+"/about/","name":"About GHL Architects",
               "mainEntity":{"@type":"Person","name":FOUNDER,"jobTitle":"Founder","award":["Top Rated Plus on Upwork","HighLevel Certified Admin"],"hasCredential":[{"@type":"EducationalOccupationalCredential","name":n,"recognizedBy":{"@type":"Organization","name":"HighLevel"}} for n in ["HighLevel Certified Admin"] + [a.replace('HighLevel ', '').replace(' skills badge', '') + ' Skills Badge (HighLevel)' for _, a in BADGES[1:]]],"description":"Digital marketing specialist who builds marketing operating systems on GoHighLevel.",
                             "worksFor":{"@type":"Organization","name":"GHL Architects","url":DOMAIN},"sameAs":[u for _, u, _ in SOCIAL if 'linkedin' in u]}}
@@ -1026,7 +1026,7 @@ def build():
     write('/case-studies/', head('GoHighLevel Case Studies – GHL Architects', 'Real GoHighLevel projects from GHL Architects: A2P 10DLC and toll-free setup, ongoing agency support and a cold calling system fix, with client feedback.', '/case-studies/') + f"""
 <section class="hero" style="padding:56px 0 40px"><div class="wrap"><div><span class="eyebrow">{ic('star')}Case studies</span><h1>Real GoHighLevel projects, <span class="grad">in our clients' words.</span></h1>
 <p class="lead">What the client needed, what we did inside GoHighLevel, and what they said when it was done. Every project here is a real Upwork job.</p></div>
-<div class="stage" style="min-height:300px">{mascot('cat-dashboard','GHL Architects mascot with a GoHighLevel dashboard')}</div></div></section>
+<div class="stage" style="min-height:300px">{mascot('m-case-studies','GHL Architects mascot showing project results')}</div></div></section>
 <section class="cream"><div class="wrap"><div class="glist">{cs_items}</div></div></section>{band()}""" + footer())
     for c in CASES:
         sv = SVCX[c['service']]; path = f'/case-studies/{c["slug"]}/'
@@ -1050,7 +1050,7 @@ def build():
     write('/guides/', head('GoHighLevel Guides & Tutorials – GHL Architects', 'Free GoHighLevel guides from GHL Architects: sub-account setup, workflow fixes, funnels, AI voice agents, Conversation AI, SaaS Mode and hiring a GHL VA.', '/guides/') + f"""
 <section class="hero" style="padding:56px 0 40px"><div class="wrap"><div><span class="eyebrow">{ic('book')}Free guides</span><h1>GoHighLevel guides <span class="grad">from people who build it daily.</span></h1>
 <p class="lead">Step-by-step guides for setting up, fixing and growing your GoHighLevel account. Written from real client builds.</p></div>
-<div class="stage" style="min-height:300px">{mascot('cat-design','GHL Architects mascot reading a guide')}</div></div></section>
+<div class="stage" style="min-height:300px">{mascot('m-guides','GHL Architects mascot with GoHighLevel guides')}</div></div></section>
 <section class="cream"><div class="wrap"><div class="glist">{items}</div></div></section>{band()}""" + footer())
     for g in GUIDES:
         svc = SVC[g['service']]; path = f'/guides/{g["slug"]}/'
@@ -1075,7 +1075,7 @@ def build():
     # 404, robots, sitemap
 
     # ---- Hire pages (AEO: who to hire for GoHighLevel work)
-    HMASCOT = {'': 'cat-va', 'gohighlevel-developer': 'cat-design', 'gohighlevel-consultant': 'cat-dashboard', 'gohighlevel-freelancer': 'cat-va', 'gohighlevel-agency-partner': 'cat-theme'}
+    HMASCOT = {'': 'm-hire', 'gohighlevel-developer': 'm-hire-developer', 'gohighlevel-consultant': 'm-hire-consultant', 'gohighlevel-freelancer': 'm-hire-freelancer', 'gohighlevel-agency-partner': 'm-hire-agency'}
     GBY = {g['slug']: g for g in GUIDES}
     SBY = {s['slug']: s for s in S}
     for h in HIRE:
@@ -1110,7 +1110,7 @@ def build():
         write(path, page)
     write('/404/', head(f'Page not found | {BRAND}', 'Page not found.', '/404/').replace('<meta charset="utf-8">', '<meta charset="utf-8"><meta name="robots" content="noindex">', 1) + f'''<section class="hero"><div class="wrap"><div><span class="eyebrow">404</span><h1>This page took a <span class="grad">coffee break.</span></h1>
 <p class="lead">The page you're looking for doesn't exist. Try our services or book a call.</p><div class="cta-row"><a class="btn btn--orange" href="/services/">See services {ic('arrow')}</a><a class="btn btn--ghost" href="/">Home</a></div></div>
-<div class="stage" style="min-height:320px">{mascot('cat-wave','GHL Architects mascot waving', eager=True)}</div></div></section>''' + footer(False))
+<div class="stage" style="min-height:320px">{mascot('m-404','GHL Architects mascot looking for a page', eager=True)}</div></div></section>''' + footer(False))
     os.replace(os.path.join(OUT, '404', 'index.html'), os.path.join(OUT, '404.html')); os.rmdir(os.path.join(OUT, '404'))
     _p = os.path.join(OUT, '404.html'); _h = open(_p).read()
     _h = re.sub(r'<link rel="canonical"[^>]*>', '', _h); _h = re.sub(r'<meta property="og:url"[^>]*>', '', _h)

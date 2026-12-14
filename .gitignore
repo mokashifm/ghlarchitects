@@ -1,2 +1,4 @@
 __pycache__/
 *.pyc
+tools/mascots/out/
+tools/mascots/__pycache__/

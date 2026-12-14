@@ -58,17 +58,17 @@ TINT = {'build': ('#E5F4FF', '#0075E3'), 'ai': ('#FFEEE3', '#E05500'), 'agency':
 LOGO = '<a class="logo" href="/" aria-label="GHL Architects home"><img src="/assets/logo.png" alt="GHL Architects" width="244" height="34"></a>'
 
 CAT_BY_SLUG = {
- 'dedicated-ghl-va':'cat-va','white-label-fulfillment-team':'cat-va','training-consulting':'cat-va','gohighlevel-troubleshooting':'cat-dashboard',
- 'dashboard-theme-customization':'cat-theme','white-label-branding':'cat-theme','gohighlevel-snapshot-setup':'cat-theme','saas-mode-setup':'cat-dashboard',
- 'client-onboarding-automation':'cat-va','custom-app-development':'cat-design','gohighlevel-vibe-coding':'cat-design',
- 'ai-voice-agents':'cat-ai','conversation-ai-chatbots':'cat-ai','ai-agent-studio':'cat-ai','whatsapp-integration':'cat-ai',
- 'funnels-landing-pages':'cat-funnel','ecommerce-payments-setup':'cat-funnel','memberships-courses-communities':'cat-funnel',
+ 'dedicated-ghl-va':'m-va','white-label-fulfillment-team':'cat-va','training-consulting':'cat-va','gohighlevel-troubleshooting':'m-troubleshooting',
+ 'dashboard-theme-customization':'cat-theme','white-label-branding':'cat-theme','gohighlevel-snapshot-setup':'m-snapshots','saas-mode-setup':'m-saas',
+ 'client-onboarding-automation':'cat-va','custom-app-development':'cat-design','gohighlevel-vibe-coding':'m-vibe-coding',
+ 'ai-voice-agents':'m-voice-ai','conversation-ai-chatbots':'m-conversation-ai','ai-agent-studio':'cat-ai','whatsapp-integration':'cat-ai',
+ 'funnels-landing-pages':'m-funnels','ecommerce-payments-setup':'cat-funnel','memberships-courses-communities':'cat-funnel',
  'website-design':'cat-design','calendar-booking-setup':'cat-va','reputation-management':'cat-mail',
- 'gohighlevel-email-deliverability':'cat-mail','gohighlevel-a2p-registration':'cat-mail',
- 'gohighlevel-sub-account-setup':'cat-dashboard','crm-pipeline-setup':'cat-dashboard','reporting-dashboards':'cat-dashboard','workflow-automation':'cat-funnel',
- 'gohighlevel-integrations':'cat-design','migration-to-gohighlevel':'cat-funnel','account-migration-transfer':'cat-dashboard',
- 'gohighlevel-sms-marketing':'cat-mail','gohighlevel-email-marketing':'cat-mail','gohighlevel-seo-services':'cat-dashboard','gohighlevel-social-media-management':'cat-design',
- 'gohighlevel-facebook-ads':'cat-funnel','gohighlevel-tiktok-ads':'cat-funnel','gohighlevel-video-editing':'cat-design','gohighlevel-graphic-design':'cat-theme'}
+ 'gohighlevel-email-deliverability':'m-deliverability','gohighlevel-a2p-registration':'m-a2p',
+ 'gohighlevel-sub-account-setup':'m-sub-account','crm-pipeline-setup':'cat-dashboard','reporting-dashboards':'cat-dashboard','workflow-automation':'m-workflow',
+ 'gohighlevel-integrations':'m-integrations','migration-to-gohighlevel':'cat-funnel','account-migration-transfer':'cat-dashboard',
+ 'gohighlevel-sms-marketing':'m-sms','gohighlevel-email-marketing':'m-email-marketing','gohighlevel-seo-services':'m-seo','gohighlevel-social-media-management':'m-social',
+ 'gohighlevel-facebook-ads':'m-meta-ads','gohighlevel-tiktok-ads':'m-tiktok-ads','gohighlevel-video-editing':'m-video-editing','gohighlevel-graphic-design':'m-graphic-design'}
 def mascot(name, alt, cls='mascot', eager=False):
     return f'<img class="{cls}" src="/assets/{name}.webp" alt="{E(alt)}" {"" if eager else "loading=\"lazy\" "}decoding="async">'
 
