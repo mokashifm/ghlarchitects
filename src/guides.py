@@ -422,8 +422,8 @@ GUIDES.append(dict(
 
 GUIDES.append(dict(
     slug='how-to-use-gohighlevel-ai-studio', date='2026-12-10', nav='How to use AI Studio', service=NEWF_SVC,
-    title='How to Use GoHighLevel AI Studio: Build, Connect and Publish AI Websites',
-    seo='How to Use GoHighLevel AI Studio (Step by Step) – GHL Architects',
+    title='How to Use GoHighLevel AI Studio (GHL AI Studio): Build, Connect and Publish AI Websites',
+    seo='GHL AI Studio: How to Use GoHighLevel AI Studio (Step by Step)',
     desc='Step-by-step guide to GoHighLevel AI Studio: write prompts, choose a design, edit visually, connect forms and calendars to your CRM, trigger workflows and publish on your own domain.',
     short='Prompt, design, Visual Edits, forms and calendars, workflows and publishing on your domain.',
     mins=10, kb=['155000007587 AI Studio in HighLevel'],
@@ -971,8 +971,8 @@ GUIDES.append(dict(slug='gohighlevel-ai-images-and-editor', date=_D12, nav='Crea
 # ---------------- AI agent guides (Dec 12, 2026). Every HighLevel fact checked against help.gohighlevel.com ----------------
 _A = '2026-12-12'
 GUIDES.append(dict(slug='gohighlevel-ai-agents-explained', date=_A, nav='GoHighLevel AI agents explained', service='conversation-ai-chatbots',
-    title='GoHighLevel AI Agents Explained: Which One Should You Use?',
-    seo='GoHighLevel AI Agents Explained: Conversation AI, Voice AI & More – GHL Architects',
+    title='GoHighLevel AI Explained: Every GHL AI Agent and Tool (2026)',
+    seo='GoHighLevel AI (GHL AI) Explained: Every AI Agent & Tool – GHL Architects',
     desc='A clear map of every GoHighLevel AI agent: Conversation AI, Voice AI, Managed Agents, Agent Studio, the workflow AI Agent action and Ask AI, and which one fits each job.',
     short='Conversation AI, Voice AI, Managed Agents, Agent Studio and workflow AI: which fits which job.', mins=7,
     kb=['155000008362 Managed Agents, Conversation AI & Ask AI: what’s the difference', '155000002166 AI tools in HighLevel', '155000007600 Workflow Action - AI Agent', '155000004107 How to create Voice AI agents'],
@@ -1401,6 +1401,63 @@ GUIDES.append(dict(slug='gohighlevel-freelancer-vs-agency-vs-va', date=_H, nav='
     faqs=[('Should I hire a GoHighLevel freelancer or an agency?', 'A freelancer for small, defined tasks; an agency for full builds, migrations and anything your business depends on.'),
           ('What does a GoHighLevel VA do?', 'Ongoing work in your account after setup: updates, campaigns, contact management, small fixes and client onboarding.'),
           ('Can one provider do both build and ongoing support?', 'Yes. GHL Architects builds the system and can then provide a dedicated GoHighLevel VA to run it.')]))
+
+
+# ---------------- Mortgage snapshot guide (Dec 15, 2026): Search Console shows "mortgage snapshot gohighlevel" at position 2-3 ----------------
+GUIDES.append(dict(slug='gohighlevel-mortgage-snapshot', date='2026-12-15', nav='GoHighLevel mortgage snapshot', service='gohighlevel-snapshot-setup',
+    title='GoHighLevel Mortgage Snapshot: What It Should Include and How to Load It',
+    seo='GoHighLevel Mortgage Snapshot: What to Include & How to Load It – GHL Architects',
+    desc='What a GoHighLevel mortgage snapshot should include for loan officers and mortgage brokers (pipeline stages, forms, calendars, follow-up workflows and custom fields) and how to create and load it.',
+    short='Pipeline, forms, calendars, follow-up and fields for loan officers, plus how to load it.', mins=6,
+    kb=['48000982511 Snapshots overview', '48000982512 How to create new snapshots', '48000982582 Load a snapshot into an existing sub-account', '155000005917 How to view snapshot assets'],
+    related=['gohighlevel-sub-account-setup-checklist', 'gohighlevel-a2p-campaign-rejected', 'gohighlevel-workflow-not-triggering'],
+    body=[('p', 'A GoHighLevel mortgage snapshot is a ready-made sub-account setup for loan officers and mortgage brokers: the pipeline, forms, calendars, follow-up workflows and fields a mortgage business needs, loaded into a new account in minutes instead of built from scratch every time.'),
+          ('p', 'HighLevel describes a snapshot as a reusable template that captures selected assets from a sub-account, such as workflows, funnels, calendars, forms and dashboards, so they can be copied into new or existing sub-accounts.'),
+          ('h2', 'What a mortgage snapshot should include'),
+          ('p', 'This is the setup we recommend for a mortgage business. Adjust the stages and fields to how the loan officer actually works.'),
+          ('ul', ['Pipeline stages: New lead, Contacted, Application started, Pre-approved, In underwriting, Closed, and Lost.',
+                  'Lead forms and funnel pages: separate purchase and refinance forms, so each lead lands in the right follow-up.',
+                  'Calendars: a consultation call calendar with reminders, so booked calls actually happen.',
+                  'Custom fields: loan type, purchase or refinance, property type, price range, timeline and how the lead heard about you.',
+                  'Speed-to-lead workflow: an instant text and email when a lead comes in, plus a task for the loan officer.',
+                  'Stalled-application workflow: follow-up when an application sits too long in one stage.',
+                  'After closing: a review request, and a check-in workflow to stay in touch for future refinance or referrals.']),
+          ('tip', 'Mortgage marketing is regulated. Add the licensing details and disclosures your regulator requires to funnel pages and message templates before the snapshot goes live.'),
+          ('h2', 'How to create the snapshot'),
+          ('ol', ['Build and test everything in one source sub-account first. HighLevel notes you don’t build a snapshot directly; you create it from a sub-account.',
+                  'Go to Agency View, then Account Snapshots, and click + Create New Snapshot.',
+                  'Give it a clear name, like “Mortgage – Loan Officer”, and select the source sub-account.',
+                  'Choose the assets to include: Select All, or expand each category to pick individual assets.']),
+          ('h2', 'How to load it into a client account'),
+          ('ol', ['From the agency dashboard, go to Sub-Accounts, click the three-dot menu next to the account and choose Manage Client.',
+                  'Click Actions, then Load Snapshot.',
+                  'Pick the mortgage snapshot and click Proceed. You can also create a brand-new sub-account from the snapshot.']),
+          ('p', 'Before loading, open the snapshot from Account Snapshots to see every asset it contains, so you don’t overwrite anything you need in the client account.'),
+          ('cta', None),
+          ('h2', 'After loading: launch checklist'),
+          ('ul', ['Set the loan officer as the calendar user and check availability.', 'Connect the phone number and email sending domain.', 'Texting US numbers requires A2P 10DLC registration, so confirm it before the workflows send texts.', 'Submit a test lead through each form and follow it through every workflow.'])],
+    faqs=[('Does GoHighLevel come with a mortgage snapshot?', 'HighLevel’s help center doesn’t list an official mortgage snapshot. Mortgage snapshots are built by agencies and specialists, or custom-built for one loan officer’s process.'),
+          ('Can I load a mortgage snapshot into an existing account?', 'Yes. Use Manage Client, then Actions, then Load Snapshot. Review the snapshot’s assets first so nothing you need is overwritten.'),
+          ('Can you build a custom mortgage snapshot for us?', 'Yes. GHL Architects builds and tests mortgage snapshots in a source account, then loads them into each client account.')]))
+
+# ---------------- Internal-link + AI overview patches (Dec 15, 2026) ----------------
+_by = {x['slug']: x for x in GUIDES}
+_ai = _by['gohighlevel-ai-agents-explained']
+_ai['desc'] = 'GoHighLevel AI explained: every GHL AI agent and tool, including Conversation AI, Voice AI, Managed Agents, Agent Studio, the workflow AI Agent action, Ask AI, Content AI, AI Studio and Creator Studio, and which one fits each job.'
+_ai['body'][0] = ('p', 'GoHighLevel AI (often called GHL AI) is the set of AI agents and AI tools built into HighLevel. They overlap enough to confuse anyone, and picking the wrong one means rebuilding later. Here is what each one is for, based on HighLevel’s own help center.')
+_i = [k for k, b in enumerate(_ai['body']) if b[0] == 'cta'][0]
+_ai['body'][_i+1:_i+1] = [('h2', 'Other AI tools in GoHighLevel'),
+    ('ul', ['Content AI writes social posts, emails, website headlines and blogs inside HighLevel, using your Brand Voice.',
+            'AI Studio is a conversational builder: describe a page or site and it builds it, then you refine it by chatting, editing visually or editing the code.',
+            'Creator Studio is HighLevel’s AI design studio for social posts, ad designs, flyers, AI images and short promotional video clips.'])]
+_ai['faqs'] = [('What is GoHighLevel AI?', 'GoHighLevel AI, or GHL AI, is the set of AI features built into HighLevel: customer-facing agents (Conversation AI and Voice AI), Managed Agents, the workflow AI Agent action, Ask AI, and content tools like Content AI, AI Studio and Creator Studio.')] + _ai['faqs']
+_AI_FAMILY = ['gohighlevel-ai-agents-explained', 'gohighlevel-conversation-ai-setup', 'gohighlevel-ai-voice-agent-setup', 'how-to-use-gohighlevel-content-ai',
+              'how-to-use-gohighlevel-ai-studio', 'how-to-use-gohighlevel-creator-studio', 'gohighlevel-managed-agents', 'gohighlevel-claude-gemini-conversation-ai', 'gohighlevel-ai-pricing']
+for _s in _AI_FAMILY:
+    if _s in _by: _by[_s].setdefault('related', [x for x in _AI_FAMILY if x != _s][:6] if _s == 'gohighlevel-ai-agents-explained' else ['gohighlevel-ai-agents-explained'] + [x for x in _AI_FAMILY[1:4] if x != _s][:2])
+for _s in ('gohighlevel-api-guide', 'connect-gohighlevel-to-chatgpt-claude-copilot'):
+    _by[_s].setdefault('related', [x for x in ('gohighlevel-direct-mail', 'gohighlevel-api-guide', 'connect-gohighlevel-to-chatgpt-claude-copilot') if x != _s])
+_by['gohighlevel-direct-mail'].setdefault('related', ['gohighlevel-api-guide', 'connect-gohighlevel-to-chatgpt-claude-copilot'])
 
 import datetime as _dt
 for _g in GUIDES:

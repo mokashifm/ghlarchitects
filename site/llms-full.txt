@@ -1117,7 +1117,7 @@ A: Yes. HighLevel’s official MCP server connects Claude, ChatGPT, Codex and Cu
 # Hire a GoHighLevel consultant
 URL: https://ghlarchitects.com/hire/gohighlevel-consultant/
 
-A GoHighLevel consultant tells you what to build, what to fix and what to stop paying for. GHL Architects audits your account, finds the gaps (broken workflows, unused features, texting and email problems), and gives you a clear, prioritised plan. You can run the plan yourself, or have us build it.
+GHL consulting from a certified specialist: a GoHighLevel consultant tells you what to build, what to fix and what to stop paying for. GHL Architects audits your account, finds the gaps (broken workflows, unused features, texting and email problems), and gives you a clear, prioritised plan. You can run the plan yourself, or have us build it.
 
 ## When a consultant makes sense
 
@@ -1777,7 +1777,7 @@ Q: Can I still use Zoom or Google Meet?
 A: Yes. Meeting Room can replace them, but you can still use external providers.
 
 
-# How to Use GoHighLevel AI Studio: Build, Connect and Publish AI Websites
+# How to Use GoHighLevel AI Studio (GHL AI Studio): Build, Connect and Publish AI Websites
 URL: https://ghlarchitects.com/guides/how-to-use-gohighlevel-ai-studio/
 Updated: December 10, 2026
 
@@ -2768,11 +2768,11 @@ Q: Can the editor resize images?
 A: It can crop, rotate, flip and adjust brightness and contrast.
 
 
-# GoHighLevel AI Agents Explained: Which One Should You Use?
+# GoHighLevel AI Explained: Every GHL AI Agent and Tool (2026)
 URL: https://ghlarchitects.com/guides/gohighlevel-ai-agents-explained/
 Updated: December 12, 2026
 
-HighLevel now has several kinds of AI agent, and they overlap enough to confuse anyone. Picking the wrong one means rebuilding later. Here is what each one is for, based on HighLevel’s own help center.
+GoHighLevel AI (often called GHL AI) is the set of AI agents and AI tools built into HighLevel. They overlap enough to confuse anyone, and picking the wrong one means rebuilding later. Here is what each one is for, based on HighLevel’s own help center.
 
 ## Conversation AI: your messaging agent
 
@@ -2794,6 +2794,12 @@ The visual, node-based builder. HighLevel now positions it for maintaining exist
 
 An AI step inside a workflow that decides which tools to use, such as searching your knowledge base, sending a text or updating a field, and can return text or JSON for later steps. Use it when the automation already lives in a workflow and one step needs judgement.
 
+## Other AI tools in GoHighLevel
+
+- Content AI writes social posts, emails, website headlines and blogs inside HighLevel, using your Brand Voice.
+- AI Studio is a conversational builder: describe a page or site and it builds it, then you refine it by chatting, editing visually or editing the code.
+- Creator Studio is HighLevel’s AI design studio for social posts, ad designs, flyers, AI images and short promotional video clips.
+
 ## Which one to pick
 
 - Leads message you and need fast, accurate replies: Conversation AI.
@@ -2805,6 +2811,9 @@ An AI step inside a workflow that decides which tools to use, such as searching 
 Tip: Most businesses need two: Conversation AI for messages and Voice AI for calls, sharing one knowledge base so both give the same answers.
 
 ## FAQ
+Q: What is GoHighLevel AI?
+A: GoHighLevel AI, or GHL AI, is the set of AI features built into HighLevel: customer-facing agents (Conversation AI and Voice AI), Managed Agents, the workflow AI Agent action, Ask AI, and content tools like Content AI, AI Studio and Creator Studio.
+
 Q: Is Agent Studio being replaced?
 A: HighLevel recommends Managed Agents for new agents. Existing flow agents keep running and stay editable.
 
@@ -3617,4 +3626,59 @@ A: Ongoing work in your account after setup: updates, campaigns, contact managem
 
 Q: Can one provider do both build and ongoing support?
 A: Yes. GHL Architects builds the system and can then provide a dedicated GoHighLevel VA to run it.
+
+
+# GoHighLevel Mortgage Snapshot: What It Should Include and How to Load It
+URL: https://ghlarchitects.com/guides/gohighlevel-mortgage-snapshot/
+Updated: December 15, 2026
+
+A GoHighLevel mortgage snapshot is a ready-made sub-account setup for loan officers and mortgage brokers: the pipeline, forms, calendars, follow-up workflows and fields a mortgage business needs, loaded into a new account in minutes instead of built from scratch every time.
+
+HighLevel describes a snapshot as a reusable template that captures selected assets from a sub-account, such as workflows, funnels, calendars, forms and dashboards, so they can be copied into new or existing sub-accounts.
+
+## What a mortgage snapshot should include
+
+This is the setup we recommend for a mortgage business. Adjust the stages and fields to how the loan officer actually works.
+
+- Pipeline stages: New lead, Contacted, Application started, Pre-approved, In underwriting, Closed, and Lost.
+- Lead forms and funnel pages: separate purchase and refinance forms, so each lead lands in the right follow-up.
+- Calendars: a consultation call calendar with reminders, so booked calls actually happen.
+- Custom fields: loan type, purchase or refinance, property type, price range, timeline and how the lead heard about you.
+- Speed-to-lead workflow: an instant text and email when a lead comes in, plus a task for the loan officer.
+- Stalled-application workflow: follow-up when an application sits too long in one stage.
+- After closing: a review request, and a check-in workflow to stay in touch for future refinance or referrals.
+
+Tip: Mortgage marketing is regulated. Add the licensing details and disclosures your regulator requires to funnel pages and message templates before the snapshot goes live.
+
+## How to create the snapshot
+
+1. Build and test everything in one source sub-account first. HighLevel notes you don’t build a snapshot directly; you create it from a sub-account.
+2. Go to Agency View, then Account Snapshots, and click + Create New Snapshot.
+3. Give it a clear name, like “Mortgage – Loan Officer”, and select the source sub-account.
+4. Choose the assets to include: Select All, or expand each category to pick individual assets.
+
+## How to load it into a client account
+
+1. From the agency dashboard, go to Sub-Accounts, click the three-dot menu next to the account and choose Manage Client.
+2. Click Actions, then Load Snapshot.
+3. Pick the mortgage snapshot and click Proceed. You can also create a brand-new sub-account from the snapshot.
+
+Before loading, open the snapshot from Account Snapshots to see every asset it contains, so you don’t overwrite anything you need in the client account.
+
+## After loading: launch checklist
+
+- Set the loan officer as the calendar user and check availability.
+- Connect the phone number and email sending domain.
+- Texting US numbers requires A2P 10DLC registration, so confirm it before the workflows send texts.
+- Submit a test lead through each form and follow it through every workflow.
+
+## FAQ
+Q: Does GoHighLevel come with a mortgage snapshot?
+A: HighLevel’s help center doesn’t list an official mortgage snapshot. Mortgage snapshots are built by agencies and specialists, or custom-built for one loan officer’s process.
+
+Q: Can I load a mortgage snapshot into an existing account?
+A: Yes. Use Manage Client, then Actions, then Load Snapshot. Review the snapshot’s assets first so nothing you need is overwritten.
+
+Q: Can you build a custom mortgage snapshot for us?
+A: Yes. GHL Architects builds and tests mortgage snapshots in a source account, then loads them into each client account.
 

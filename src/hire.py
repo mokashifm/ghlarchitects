@@ -77,10 +77,10 @@ dict(slug='gohighlevel-developer', nav='Hire a GoHighLevel developer', icon='cod
         ('Can you connect GoHighLevel to ChatGPT or Claude?', 'Yes. HighLevel’s official MCP server connects Claude, ChatGPT, Codex and Cursor to your account, with access limited to the sub-accounts and permissions you approve.')]),
 
 dict(slug='gohighlevel-consultant', nav='Hire a GoHighLevel consultant', icon='chart',
-  seo='GoHighLevel Consultant | Account Audits, Strategy & Roadmaps',
+  seo='GoHighLevel Consultant & GHL Consulting | Audits & Roadmaps',
   desc='Hire a GoHighLevel consultant to audit your account, find what’s broken or unused, and plan what to build next: workflows, AI agents, SaaS Mode and more. Book a free call.',
   h1='Hire a GoHighLevel consultant',
-  lead='A GoHighLevel consultant tells you what to build, what to fix and what to stop paying for. GHL Architects audits your account, finds the gaps (broken workflows, unused features, texting and email problems), and gives you a clear, prioritised plan. You can run the plan yourself, or have us build it.',
+  lead='GHL consulting from a certified specialist: a GoHighLevel consultant tells you what to build, what to fix and what to stop paying for. GHL Architects audits your account, finds the gaps (broken workflows, unused features, texting and email problems), and gives you a clear, prioritised plan. You can run the plan yourself, or have us build it.',
   chips=[('chart', '#7B2FF2', 'Account audit', 'Prioritised plan'), ('check', '#22B455', 'HighLevel Certified Admin', 'Official credential')],
   sections=[
    ('When a consultant makes sense', [

@@ -626,6 +626,11 @@ def kb_html(g):
     r = kb_refs(g)
     if not r: return ''
     return '<h2>Sources</h2><p>Checked against HighLevel’s help center and official pages:</p><ul>' + ''.join(f'<li><a href="{u}" target="_blank" rel="noopener">{E(t[:1].upper() + t[1:])}</a></li>' for u, t in r) + '</ul>'
+def related_html(g):
+    by = {x['slug']: x for x in GUIDES}
+    rel = [by[s] for s in g.get('related', []) if s in by and s != g['slug']]
+    if not rel: return ''
+    return '<h2>Related guides</h2><ul>' + ''.join(f'<li><a href="/guides/{x["slug"]}/">{E(x["title"])}</a></li>' for x in rel) + '</ul>'
 def guide_ld(g, url):
     d = [{"@context":"https://schema.org","@type":"Article","headline":g["title"],"description":g["desc"],"datePublished":g["date"],"dateModified":g["date"],
           **({"citation":[{"@type":"CreativeWork","name":t,"url":u} for u, t in kb_refs(g)]} if kb_refs(g) else {}),
@@ -1060,7 +1065,7 @@ def build():
 <span class="eyebrow">{ic('book')}Guide · {E(svc['name'])}</span><h1 style="max-width:900px">{E(g['title'])}</h1>
 <div class="byline"><span>By GHL Architects</span><span>Updated {g['date_d']}</span><span>{g['mins']} min read</span></div></div></section>
 <section style="padding-top:34px"><div class="wrap" style="display:block"><article class="article">{guide_body(g, svc)}
-<h2>Frequently asked questions</h2>{faq_html(g['faqs'])}
+{related_html(g)}<h2>Frequently asked questions</h2>{faq_html(g['faqs'])}
 {kb_html(g)}
 <h2>More GoHighLevel guides</h2><ul>{others}</ul></article></div></section>
 {band(f'Want us to handle {svc["name"]} for you?')}{faq_ld(g['faqs'])}""" + footer())
