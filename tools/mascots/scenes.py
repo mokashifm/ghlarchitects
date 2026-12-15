@@ -42,6 +42,9 @@ SC['m-about']=lambda: S('m-about','wave',items=[(medal(250),1440,330,-6,F),(card
 SC['m-case-studies']=lambda: S('m-case-studies','laptop',screenfn=results,items=[(tile('trophy',200,GOLD),420,220,-8,F),(tile('up',170,GREEN),760,200,6,F),(card(220,150,stars),270,1070,-6,F)],sparks_=[(560,160,120,190,3)])
 SC['m-guides']=lambda: S('m-guides','wavep',board=(books,900,430),items=[(tile('bulb',210,GOLD),1450,270,-8,F),(tile('book',180,PURPLE),240,360,8,F),(tile('check',150,GREEN),1500,780,6,F)],sparks_=[(1340,250,130,150,3),(240,250,150,200,3)])
 SC['m-404']=lambda: S('m-404','wavep',items=[(tile('question',230,PURPLE),1450,290,-8,F),(tile('search',200,PINK),250,360,8,F),(tile('door',170,BLUE),1440,900,6,F)],sparks_=[(1340,250,130,150,3),(240,250,150,200,3)])
+SC['m-ai-agents']=lambda: S('m-ai-agents','wave',board=(agents3,1150,460),items=[(tile('robot',220,PURPLE),1450,270,-8,F),(chat_bubble(290,190,'dots',PINK),240,360,6,F),(tile('mic',160,BLUE),1500,780,6,F)],sparks_=[(1340,250,130,150,3),(240,250,150,200,3)])
+if __name__=='__main__' and False: pass
+
 import sys
 names=sys.argv[1:] or list(SC)
 for n in names: SC[n]()

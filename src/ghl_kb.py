@@ -305,3 +305,19 @@ GHL = {
   ('Generate and edit images with Ask AI', H+'155000005764-how-to-generate-and-edit-images-using-ask-ai'),
  ]},
 }
+
+GHL['gohighlevel-ai-agents'] = dict(
+  feat=[('Conversation AI', 'AI Agents → Conversation AI', 'Replies to SMS, website chat, Facebook, Instagram and WhatsApp, answers questions and books appointments.'),
+        ('Voice AI', 'AI Agents → Voice AI', 'Answers inbound calls, books appointments, transfers callers and can make outbound calls from workflows.'),
+        ('Managed Agents', 'AI Agents → Agent Studio → Managed Agents', 'Autonomous agents built from plain-language instructions, with triggers, CRM actions and connectors.'),
+        ('Workflow AI Agent action', 'Automations → Workflows → Workflow AI → AI Agent', 'An AI step inside a workflow that can use tools and return text or structured output.'),
+        ('Knowledge Base', 'AI Agents → Knowledge Base', 'Website crawler, FAQs, files and tables your agents answer from.'),
+        ('Model choice', 'Settings → Labs → Conversations AI Provider Support', 'Pick OpenAI, Anthropic (Claude) or Google (Gemini) models per Conversation AI agent.')],
+  docs=[('Managed Agents, Conversation AI and Ask AI: what’s the difference?', 'https://help.gohighlevel.com/support/solutions/articles/155000008362'),
+        ('AI tools in HighLevel', 'https://help.gohighlevel.com/support/solutions/articles/155000002166'),
+        ('Create and set up a Conversation AI bot', 'https://help.gohighlevel.com/support/solutions/articles/155000004401'),
+        ('Create, test and deploy a Voice AI agent', 'https://help.gohighlevel.com/support/solutions/articles/155000004107'),
+        ('Build Managed Agents', 'https://help.gohighlevel.com/support/solutions/articles/155000007931'),
+        ('AI Agent action in workflows', 'https://help.gohighlevel.com/support/solutions/articles/155000007600'),
+        ('Use Claude and Gemini in Conversation AI', 'https://help.gohighlevel.com/support/solutions/articles/155000009540'),
+        ('HighLevel AI product pricing', 'https://help.gohighlevel.com/support/solutions/articles/155000006652')])

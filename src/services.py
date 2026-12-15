@@ -520,7 +520,111 @@ svc(slug="gohighlevel-graphic-design", cat="grow", icon="palette", name="Graphic
 assert len({s['slug'] for s in S}) == len(S)
 
 # Services live on the site now. Add a slug here to publish its page.
-LIVE = ["ai-voice-agents", "conversation-ai-chatbots", "workflow-automation", "funnels-landing-pages",
+
+# ---------------- AI AGENTS HUB (Dec 15, 2026): Search Console sends "gohighlevel ai agent(s)" to the Voice AI page; this is the proper page ----------------
+svc(slug="gohighlevel-ai-agents", cat="ai", icon="spark", name="AI Agents",
+    short="Chat, voice and workflow AI agents that answer, qualify, book and follow up inside your GoHighLevel account.",
+    h1="GoHighLevel AI agent services",
+    intro="We design, build and test GoHighLevel AI agents inside your account: Conversation AI for texts, website chat and DMs, Voice AI for phone calls, and AI agents inside your workflows and Agent Studio. Each one is connected to your calendar, CRM and follow-up, so leads get answered, qualified and booked day and night.",
+    pains=[("Leads wait hours for a reply", "By the time someone answers, the lead has booked with a competitor that replied first."),
+           ("Calls go to voicemail", "After hours and during busy times, callers hang up and rarely call back."),
+           ("AI that makes things up", "A rushed setup with no knowledge base or rules gives wrong answers to real customers."),
+           ("Too many AI options", "Conversation AI, Voice AI, Managed Agents, Agent Studio and workflow AI overlap, and picking the wrong one means rebuilding later.")],
+    includes=["Choosing the right agent type for each job", "Conversation AI for SMS, website chat, Facebook, Instagram and WhatsApp",
+              "Voice AI receptionist for inbound and outbound calls", "AI Agent actions inside your workflows", "Managed Agents and Agent Studio builds",
+              "Knowledge base from your website and FAQs", "Appointment booking and human hand-off", "Model choice: GPT, Claude or Gemini", "Testing on real conversations and calls"],
+    who=["Businesses losing leads to slow replies or missed calls", "Agencies adding AI agents to client accounts", "Teams who tried AI and got poor answers"],
+    faqs=[("What is a GoHighLevel AI agent?", "An AI agent inside HighLevel that talks to your contacts or works in your CRM. HighLevel’s customer-facing agents are Conversation AI (texts, chat and DMs) and Voice AI (phone calls). Managed Agents and the workflow AI Agent action handle tasks inside your account."),
+          ("Which GoHighLevel AI agent do I need?", "For replying to messages and booking, Conversation AI. For answering calls, Voice AI. For tasks inside your CRM, Managed Agents or an AI Agent step in a workflow. We map this out with you on the first call."),
+          ("How much does GoHighLevel AI cost?", "HighLevel lists AI Employee plans per sub-account, such as Growth at $50 and Unlimited at $97 a month, or pay-per-use. Prices change, so we check HighLevel’s current AI pricing with you before we build."),
+          ("Can GoHighLevel AI agents use Claude or Gemini?", "Yes. Conversation AI lets each agent pick an OpenAI, Anthropic (Claude) or Google (Gemini) model. Claude and Gemini need the Conversations AI Provider Support option turned on in Settings → Labs.")])
+_i = next(i for i, x in enumerate(S) if x["cat"] == "ai"); S.insert(_i, S.pop())
+
+# ---------------- Keyword-rich sections for the main service pages (Dec 15, 2026) ----------------
+_BY = {x["slug"]: x for x in S}
+_BY["workflow-automation"].update(
+  anchor="GoHighLevel automation services",
+  h2s=dict(inc="What’s included in our GoHighLevel automation services", fit="Who our GHL automation services are for", faq="GoHighLevel automation FAQs"),
+  deep=[("GoHighLevel workflow automation examples we build", [
+           ("ul", ["Speed-to-lead: a text and email the moment a form is submitted, plus a task for your team.",
+                   "Missed-call text-back, so callers you couldn’t answer get a reply straight away.",
+                   "Appointment confirmations, reminders and no-show recovery.",
+                   "Long-term nurture for leads who aren’t ready yet.",
+                   "Pipeline automation: move opportunities between stages and alert the owner.",
+                   "Review requests after a job or appointment.",
+                   "Re-engagement campaigns for old leads, sent in batches."])]),
+        ("GoHighLevel automation for your industry", [
+           ("ul", ["Med spas and clinics: reminders, rebooking prompts and review requests.",
+                   "Coaches and course creators: application, booking and onboarding sequences.",
+                   "Real estate and mortgage: instant lead response, long nurture and stalled-deal alerts.",
+                   "Home services and solar: missed-call text-back, quote follow-up and appointment confirmations.",
+                   "Agencies: tested workflow sets that load into every client account."])]),
+        ("How our GoHighLevel automation service works", [
+           ("ol", ["We map your lead journey from first contact to paying customer.",
+                   "We build the workflows in your own account, with clear names and folders.",
+                   "We test every path with test contacts, including what happens when someone replies, books or drops out.",
+                   "We check how the workflows connect. HighLevel’s Workflow Maps shows workflows and their links to tags, forms, calendars, pipelines and custom fields.",
+                   "We launch, watch the first runs and hand over notes on what each workflow does."])]),
+        ("DIY GoHighLevel automation vs hiring an expert", [
+           ("p", "Most broken automations we fix have the same causes: re-entry settings that let contacts in twice or block them from ever coming back, triggers that fire at the same moment and clash, and workflows that were published without being tested. HighLevel’s Allow Re-entry setting controls whether a contact can enter a workflow again, and HighLevel’s help center has a guide on troubleshooting workflow race conditions. Getting these right from the start is what our GoHighLevel automation services are for.")])],
+  faqs_extra=[("What is GoHighLevel workflow automation?", "Workflows in HighLevel start from a trigger, like a form submission or a booked appointment, and run actions on their own: texts, emails, tasks, pipeline moves and internal alerts."),
+              ("Can you add AI to my workflows?", "Yes. HighLevel’s AI Agent workflow action can make decisions and take steps inside a workflow, such as qualifying a lead or summarising a call."),
+              ("How much do GoHighLevel automation services cost?", "It depends on how many workflows you need and how complex they are. After a free call you get a clear quote before we start.")])
+_BY["funnels-landing-pages"].update(
+  anchor="GoHighLevel funnel building service",
+  h2s=dict(inc="What’s included in our GoHighLevel funnel building service", fit="Who our GHL sales funnel service is for", faq="GoHighLevel sales funnel FAQs"),
+  deep=[("Types of GoHighLevel sales funnels we build", [
+           ("ul", ["Lead magnet and opt-in funnels that grow your list.",
+                   "Booking and application funnels for calls and consultations.",
+                   "Sales funnels with an order form, order bump, one-click upsell and downsell.",
+                   "Webinar and event registration funnels with reminders.",
+                   "Course and membership sales funnels connected to your offer."])]),
+        ("What makes a GoHighLevel funnel convert", [
+           ("ul", ["One clear goal per page, with nothing pulling visitors away.",
+                   "Mobile-first design that loads fast.",
+                   "Follow-up connected to every form, so no lead goes cold.",
+                   "Tracking in place: HighLevel lets you add tracking code and the Meta Pixel to funnels and websites.",
+                   "Split tests: HighLevel’s funnel builder can split test page variations so you keep the winner."])]),
+        ("GoHighLevel sales funnels for your industry", [
+           ("ul", ["Coaches and consultants: application funnel to a booked call.",
+                   "Digital products: sales page with order bump and one-click upsell.",
+                   "Med spas: offer landing page straight to booking.",
+                   "Real estate and mortgage: lead capture pages with instant follow-up.",
+                   "Local services: quote-request pages that alert your team."])]),
+        ("How our GoHighLevel funnel building service works", [
+           ("ol", ["Strategy: offer, audience and the one action each page should drive.",
+                   "Copy and wireframe for every step.",
+                   "Design and build in HighLevel’s funnel builder, inside your account.",
+                   "Connect your domain, forms, tags, payments and follow-up workflows.",
+                   "Install tracking, then test every opt-in, booking and purchase before launch."])])],
+  faqs_extra=[("How long does it take to build a GoHighLevel sales funnel?", "It depends on the number of pages and how much copy and design you need. You get a clear timeline after the first call."),
+              ("Can you move my ClickFunnels or other funnels to GoHighLevel?", "Yes. We rebuild the pages in HighLevel’s funnel builder and reconnect forms, payments and follow-up.")])
+_BY["gohighlevel-ai-agents"].update(
+  anchor="GoHighLevel AI agent services",
+  h2s=dict(inc="What’s included in our GoHighLevel AI agent services", fit="Who our GHL AI agent setup is for", faq="GoHighLevel AI agent FAQs"),
+  deep=[("Types of GoHighLevel AI agents we build", [
+           ("ul", ["Conversation AI: replies to texts, website chat, Facebook, Instagram and WhatsApp, answers questions and books appointments.",
+                   "Voice AI: an AI receptionist that answers calls, books appointments, transfers urgent callers and can make outbound calls from workflows.",
+                   "Workflow AI Agent action: an AI step inside a workflow that can use tools and return text or structured output.",
+                   "Managed Agents: HighLevel’s autonomous agents built from plain-language instructions, with triggers and CRM actions.",
+                   "Knowledge bases built from your website, FAQs and files, attached to each agent."])]),
+        ("GoHighLevel AI agents for your industry", [
+           ("ul", ["Med spas and clinics: answer treatment questions and book consultations.",
+                   "Real estate and mortgage: qualify buyers and borrowers, then book a call.",
+                   "Home services and solar: answer every call and capture job details.",
+                   "Coaches and course creators: answer program questions in DMs and book discovery calls.",
+                   "Agencies: tested AI agents you can roll out across client accounts."])]),
+        ("How our GoHighLevel AI agent setup works", [
+           ("ol", ["We pick the right agent type for each job, so nothing gets rebuilt later.",
+                   "We build the knowledge base and write the prompt, rules and hand-off points.",
+                   "We connect booking, CRM updates and follow-up workflows.",
+                   "We test with real questions, real calls and the awkward cases before go-live.",
+                   "We review conversations after launch and tune the agent."])])],
+  faqs_extra=[])
+_BY["conversation-ai-chatbots"].update(anchor="GoHighLevel Conversation AI setup")
+_BY["ai-voice-agents"].update(anchor="GoHighLevel Voice AI setup")
+
+LIVE = ["gohighlevel-ai-agents", "ai-voice-agents", "conversation-ai-chatbots", "workflow-automation", "funnels-landing-pages",
         "gohighlevel-sub-account-setup", "saas-mode-setup", "dedicated-ghl-va", "gohighlevel-a2p-registration", "gohighlevel-integrations",
         "gohighlevel-troubleshooting", "gohighlevel-email-deliverability", "gohighlevel-snapshot-setup", "gohighlevel-vibe-coding",
         "gohighlevel-sms-marketing", "gohighlevel-email-marketing", "gohighlevel-seo-services", "gohighlevel-social-media-management",

@@ -94,7 +94,7 @@ A: Yes, we can write the messages, or use yours.
 # Funnels & Landing Pages
 URL: https://ghlarchitects.com/services/funnels-landing-pages/
 
-## GoHighLevel funnel builder & landing page design service
+## GoHighLevel sales funnel builder & landing page design service
 
 We design and build funnels inside GoHighLevel that move a visitor towards one clear action, whether that's a booked call, a form or a sale. Every funnel is mobile-ready and connected to your CRM and follow-up.
 
@@ -136,6 +136,57 @@ A: Yes. We connect your domain or subdomain and check that SSL is working.
 
 Q: Can you add order bumps, upsells and downsells?
 A: Yes. We add order bumps to your checkout, one-click upsells after purchase that reuse the buyer's payment details, and a lower-priced downsell for buyers who say no. HighLevel recommends keeping upsell steps on the same domain, and we do.
+
+
+# AI Agents
+URL: https://ghlarchitects.com/services/gohighlevel-ai-agents/
+
+## GoHighLevel AI agent services: chat, voice & workflow agents
+
+We design, build and test GoHighLevel AI agents inside your account: Conversation AI for texts, website chat and DMs, Voice AI for phone calls, and AI agents inside your workflows and Agent Studio. Each one is connected to your calendar, CRM and follow-up, so leads get answered, qualified and booked day and night.
+
+### Common problems
+- Leads wait hours for a reply: By the time someone answers, the lead has booked with a competitor that replied first.
+- Calls go to voicemail: After hours and during busy times, callers hang up and rarely call back.
+- AI that makes things up: A rushed setup with no knowledge base or rules gives wrong answers to real customers.
+- Too many AI options: Conversation AI, Voice AI, Managed Agents, Agent Studio and workflow AI overlap, and picking the wrong one means rebuilding later.
+
+### What's included
+- Choosing the right agent type for each job
+- Conversation AI for SMS, website chat, Facebook, Instagram and WhatsApp
+- Voice AI receptionist for inbound and outbound calls
+- AI Agent actions inside your workflows
+- Managed Agents and Agent Studio builds
+- Knowledge base from your website and FAQs
+- Appointment booking and human hand-off
+- Model choice: GPT, Claude or Gemini
+- Testing on real conversations and calls
+
+### Who it is for
+- Businesses losing leads to slow replies or missed calls
+- Agencies adding AI agents to client accounts
+- Teams who tried AI and got poor answers
+
+### Inside GoHighLevel: what we set up
+- Conversation AI (AI Agents → Conversation AI): Replies to SMS, website chat, Facebook, Instagram and WhatsApp, answers questions and books appointments.
+- Voice AI (AI Agents → Voice AI): Answers inbound calls, books appointments, transfers callers and can make outbound calls from workflows.
+- Managed Agents (AI Agents → Agent Studio → Managed Agents): Autonomous agents built from plain-language instructions, with triggers, CRM actions and connectors.
+- Workflow AI Agent action (Automations → Workflows → Workflow AI → AI Agent): An AI step inside a workflow that can use tools and return text or structured output.
+- Knowledge Base (AI Agents → Knowledge Base): Website crawler, FAQs, files and tables your agents answer from.
+- Model choice (Settings → Labs → Conversations AI Provider Support): Pick OpenAI, Anthropic (Claude) or Google (Gemini) models per Conversation AI agent.
+
+### FAQ
+Q: What is a GoHighLevel AI agent?
+A: An AI agent inside HighLevel that talks to your contacts or works in your CRM. HighLevel’s customer-facing agents are Conversation AI (texts, chat and DMs) and Voice AI (phone calls). Managed Agents and the workflow AI Agent action handle tasks inside your account.
+
+Q: Which GoHighLevel AI agent do I need?
+A: For replying to messages and booking, Conversation AI. For answering calls, Voice AI. For tasks inside your CRM, Managed Agents or an AI Agent step in a workflow. We map this out with you on the first call.
+
+Q: How much does GoHighLevel AI cost?
+A: HighLevel lists AI Employee plans per sub-account, such as Growth at $50 and Unlimited at $97 a month, or pay-per-use. Prices change, so we check HighLevel’s current AI pricing with you before we build.
+
+Q: Can GoHighLevel AI agents use Claude or Gemini?
+A: Yes. Conversation AI lets each agent pick an OpenAI, Anthropic (Claude) or Google (Gemini) model. Claude and Gemini need the Conversations AI Provider Support option turned on in Settings → Labs.
 
 
 # AI Voice Agents

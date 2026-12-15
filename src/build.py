@@ -61,7 +61,7 @@ CAT_BY_SLUG = {
  'dedicated-ghl-va':'m-va','white-label-fulfillment-team':'cat-va','training-consulting':'cat-va','gohighlevel-troubleshooting':'m-troubleshooting',
  'dashboard-theme-customization':'cat-theme','white-label-branding':'cat-theme','gohighlevel-snapshot-setup':'m-snapshots','saas-mode-setup':'m-saas',
  'client-onboarding-automation':'cat-va','custom-app-development':'cat-design','gohighlevel-vibe-coding':'m-vibe-coding',
- 'ai-voice-agents':'m-voice-ai','conversation-ai-chatbots':'m-conversation-ai','ai-agent-studio':'cat-ai','whatsapp-integration':'cat-ai',
+ 'gohighlevel-ai-agents':'m-ai-agents','ai-voice-agents':'m-voice-ai','conversation-ai-chatbots':'m-conversation-ai','ai-agent-studio':'cat-ai','whatsapp-integration':'cat-ai',
  'funnels-landing-pages':'m-funnels','ecommerce-payments-setup':'cat-funnel','memberships-courses-communities':'cat-funnel',
  'website-design':'cat-design','calendar-booking-setup':'cat-va','reputation-management':'cat-mail',
  'gohighlevel-email-deliverability':'m-deliverability','gohighlevel-a2p-registration':'m-a2p',

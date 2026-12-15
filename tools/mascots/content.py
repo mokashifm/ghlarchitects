@@ -220,3 +220,22 @@ def results(c,x,y,w,h):
     lin(c,0,y+h*0.4,0,y+h,[(0,(0.48,0.3,1,0.35)),(1,(0.48,0.3,1,0.02))]); c.fill()
     c.move_to(*P[0]); [c.line_to(*p) for p in P[1:]]; c.set_source_rgba(*hexc('#7C4DFF')); c.set_line_width(w*0.012); c.stroke()
     dot(c,*P[-1],w*0.016,'#FF4F8B')
+def agents3(c,x,y,w,h):
+    for i,(col,gl,kind) in enumerate(((PURPLE,'robot','chat'),(BLUE,'phone','call'),(GOLD,'bolt','flow'))):
+        cx=x+i*(w*0.345); cw=w*0.31
+        rrect(c,cx,y,cw,h,h*0.06); c.set_source_rgba(*hexc('#F6F3FF')); c.fill()
+        tilei(c,cx+cw*0.08,y+h*0.08,h*0.22,gl,col); bar(c,cx+cw*0.08+h*0.28,y+h*0.13,cw*0.4,h*0.05,INK); bar(c,cx+cw*0.08+h*0.28,y+h*0.22,cw*0.25,h*0.04,MUTE)
+        if kind=='chat':
+            for k,(side,ln) in enumerate((('l',.6),('r',.5),('l',.7))):
+                bw=cw*ln; yy=y+h*(0.42+k*0.18); bh=h*0.12
+                if side=='l': rrect(c,cx+cw*0.08,yy,bw,bh,bh*0.4); c.set_source_rgba(*hexc(MUTE2)); c.fill()
+                else: pill_grad(c,cx+cw*0.92-bw,yy,bw,bh,PURPLE,r=bh*0.4)
+        elif kind=='call':
+            for k in range(9):
+                bh=h*(0.06+0.2*abs(math.sin(k*1.2))); bx=cx+cw*(0.1+k*0.09)
+                rrect(c,bx,y+h*0.62-bh/2,cw*0.05,bh,cw*0.025); lin(c,0,y,0,y+h,[(0,BLUE[0]),(1,PURPLE[1])]); c.fill()
+            dot(c,cx+cw*0.5,y+h*0.88,h*0.06,hexc(GREEN[1])); G(c,'phone',cx+cw*0.5-h*0.04,y+h*0.88-h*0.04,h*0.08)
+        else:
+            for k,(col2,gl2) in enumerate(((GOLD,'bolt'),(PURPLE,'robot'),(GREEN,'check'))):
+                yy=y+h*(0.4+k*0.19); s=h*0.12; tilei(c,cx+cw*0.1,yy,s,gl2,col2); bar(c,cx+cw*0.1+s*1.3,yy+s*0.35,cw*0.45,s*0.3,'#8F86B8')
+                if k<2: c.set_source_rgba(*hexc('#B9AEE6')); c.set_line_width(3); c.move_to(cx+cw*0.1+s/2,yy+s); c.line_to(cx+cw*0.1+s/2,yy+h*0.19); c.stroke()

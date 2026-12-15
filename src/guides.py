@@ -970,7 +970,7 @@ GUIDES.append(dict(slug='gohighlevel-ai-images-and-editor', date=_D12, nav='Crea
 
 # ---------------- AI agent guides (Dec 12, 2026). Every HighLevel fact checked against help.gohighlevel.com ----------------
 _A = '2026-12-12'
-GUIDES.append(dict(slug='gohighlevel-ai-agents-explained', date=_A, nav='GoHighLevel AI agents explained', service='conversation-ai-chatbots',
+GUIDES.append(dict(slug='gohighlevel-ai-agents-explained', date=_A, nav='GoHighLevel AI agents explained', service='gohighlevel-ai-agents',
     title='GoHighLevel AI Explained: Every GHL AI Agent and Tool (2026)',
     seo='GoHighLevel AI (GHL AI) Explained: Every AI Agent & Tool – GHL Architects',
     desc='A clear map of every GoHighLevel AI agent: Conversation AI, Voice AI, Managed Agents, Agent Studio, the workflow AI Agent action and Ask AI, and which one fits each job.',
@@ -1127,7 +1127,7 @@ GUIDES.append(dict(slug='gohighlevel-voice-ai-voices', date=_A, nav='Choose & im
     faqs=[('Do the voices work for inbound and outbound calls?', 'Yes, both.'),
           ('Why is Add Custom Voice greyed out?', 'Your agency has reached the 10-voice limit.')]))
 
-GUIDES.append(dict(slug='gohighlevel-workflow-ai-agent-action', date=_A, nav='Use the AI Agent action in workflows', service='workflow-automation',
+GUIDES.append(dict(slug='gohighlevel-workflow-ai-agent-action', date=_A, nav='Use the AI Agent action in workflows', service='gohighlevel-ai-agents',
     title='How to Use the AI Agent Action in GoHighLevel Workflows',
     seo='GoHighLevel Workflow AI Agent Action: Setup, Tools & Costs – GHL Architects',
     desc='How to add an AI Agent step to GoHighLevel workflows: instructions, models from Anthropic, Google and OpenAI, tools, JSON output, templates, execution logs and pricing.',
@@ -1150,7 +1150,7 @@ GUIDES.append(dict(slug='gohighlevel-workflow-ai-agent-action', date=_A, nav='Us
     faqs=[('Does it work with any trigger?', 'Yes, although some templates need a specific trigger.'),
           ('Should prices and policies go in the instructions?', 'No. Keep them in a knowledge base and let the agent search it.')]))
 
-GUIDES.append(dict(slug='gohighlevel-managed-agents', date=_A, nav='Create Managed Agents', service='conversation-ai-chatbots',
+GUIDES.append(dict(slug='gohighlevel-managed-agents', date=_A, nav='Create Managed Agents', service='gohighlevel-ai-agents',
     title='How to Create Managed Agents in GoHighLevel Agent Studio',
     seo='GoHighLevel Managed Agents (Super Agents): Setup Guide – GHL Architects',
     desc='How to build a GoHighLevel Managed Agent (formerly Super Agents) in plain language: triggers, CRM actions, media generation, testing, publishing and guardrails.',
@@ -1173,7 +1173,7 @@ GUIDES.append(dict(slug='gohighlevel-managed-agents', date=_A, nav='Create Manag
     faqs=[('Are Managed Agents included in AI Employee plans?', 'HighLevel lists 100 runs a month on Growth and 2,500 on Unlimited. Beyond that, usage is billed.'),
           ('What happened to my flow agents?', 'Existing flow agents keep running and stay editable in Agent Studio.')]))
 
-GUIDES.append(dict(slug='gohighlevel-ai-pricing', date=_A, nav='GoHighLevel AI pricing explained', service='ai-voice-agents',
+GUIDES.append(dict(slug='gohighlevel-ai-pricing', date=_A, nav='GoHighLevel AI pricing explained', service='gohighlevel-ai-agents',
     title='GoHighLevel AI Pricing Explained: AI Employee Plans and Per-Use Costs',
     seo='GoHighLevel AI Pricing 2026: AI Employee Plans & Costs – GHL Architects',
     desc='GoHighLevel AI pricing in plain English: AI Employee Starter, Growth and Unlimited plans, pay-per-use rates for Conversation AI and Voice AI, and what is never included.',

@@ -612,7 +612,7 @@ def guide_body(g, svc):
         elif kind == 'ol': out += '<ol>' + ''.join(f'<li>{E(x)}</li>' for x in val) + '</ol>'
         elif kind == 'tip': out += f'<div class="tip"><b>Tip:</b> {E(val)}</div>'
         elif kind == 'cta': out += (f'<div class="acta"><p>Rather have it done for you? Our {E(svc["name"])} service sets this up inside your account and tests it before handover.</p>'
-                                     f'<a class="btn btn--orange" href="/services/{svc["slug"]}/">See the service {ic("arrow")}</a></div>')
+                                     f'<a class="btn btn--orange" href="/services/{svc["slug"]}/">See our {E(svc.get("anchor") or svc["name"] + " service")} {ic("arrow")}</a></div>')
     return out
 KB_URL = 'https://help.gohighlevel.com/support/solutions/articles/'
 def kb_refs(g):
@@ -626,6 +626,10 @@ def kb_html(g):
     r = kb_refs(g)
     if not r: return ''
     return '<h2>Sources</h2><p>Checked against HighLevel’s help center and official pages:</p><ul>' + ''.join(f'<li><a href="{u}" target="_blank" rel="noopener">{E(t[:1].upper() + t[1:])}</a></li>' for u, t in r) + '</ul>'
+def deep_html(s):
+    if not s.get('deep'): return ''
+    inner = ''.join(f'<h2>{E(t)}</h2>' + guide_body({'body': blocks}, None) for t, blocks in s['deep'])
+    return f'<section style="padding-top:20px"><div class="wrap" style="display:block"><article class="article">{inner}</article></div></section>'
 def related_html(g):
     by = {x['slug']: x for x in GUIDES}
     rel = [by[s] for s in g.get('related', []) if s in by and s != g['slug']]
@@ -883,7 +887,7 @@ def build():
 <div class="row rv"><div class="art" style="--bgc:#FFE1C9">{chat_demo()}</div>
 <div><span class="eyebrow">{ic('spark')}AI agents</span><h2 style="margin-top:10px">Never miss a lead.<br>Day or night.</h2><p>Voice and chat AI that answers calls, replies to messages and books appointments straight into your calendar.</p>
 <ul><li><span class="ic-w">{ic('check')}</span>Voice AI receptionist</li><li><span class="ic-w">{ic('check')}</span>Chat AI on SMS, web chat, Facebook and Instagram</li><li><span class="ic-w">{ic('check')}</span>Hand-off to your team when needed</li></ul>
-<a class="btn btn--navy" href="/services/ai-voice-agents/">Explore AI agents {ic('arrow')}</a></div></div>
+<a class="btn btn--navy" href="/services/gohighlevel-ai-agents/">Explore GoHighLevel AI agents {ic('arrow')}</a></div></div>
 <div class="row flip rv"><div class="art" style="--bgc:#E3DDFF">{mascot('m-snapshots','GHL Architects mascot launching client accounts from one snapshot')}{chip('c1','brand','#7B2FF2','Your brand, your domain','White-label ready')}</div>
 <div><span class="eyebrow">{ic('cloud')}Agency &amp; SaaS</span><h2 style="margin-top:10px">Build once.<br>Launch for every client.</h2><p>Snapshots, SaaS mode, white-label branding and custom themes, so every new client account launches in minutes under your brand.</p>
 <ul><li><span class="ic-w">{ic('check')}</span>Niche snapshots and deployment</li><li><span class="ic-w">{ic('check')}</span>SaaS mode, Stripe and rebilling</li><li><span class="ic-w">{ic('check')}</span>Custom dashboard themes</li></ul>
@@ -919,7 +923,7 @@ def build():
         catname = next(c[1] for c in CATS if c[0] == s['cat'])
         related = [x for x in S if x['cat'] == s['cat'] and x['slug'] != s['slug']][:3]
         if len(related) < 3: related += [x for x in S if x['slug'] not in {r['slug'] for r in related} | {s['slug']}][:3 - len(related)]
-        faqs = s['faqs'] + [("How long does it take?", "It depends on the scope. After a short call we give you a clear timeline before we start."),
+        faqs = s['faqs'] + s.get('faqs_extra', []) + [("How long does it take?", "It depends on the scope. After a short call we give you a clear timeline before we start."),
                             ("What do you need from me?", "Access to your GoHighLevel account (or a user login), your branding and a quick call about how your business works.")]
         palette = ['#1E7BFF', '#E5329E', '#7B2FF2', '#F59E0B', '#22B455', '#FF6100', '#0A1551', '#FF3D6E']
         incl = ''.join(f'<div class="inc rv"><span class="ci" style="background:{palette[i % 8]}">{ic("check")}</span>{E(x)}</div>' for i, x in enumerate(s['includes']))
@@ -932,17 +936,17 @@ def build():
 {chip('c1', 'check', col, s['includes'][0], 'Included')}{chip('c4', 'check', '#22B455', s['includes'][1], 'Included')}</div></div></section>
 <section class="cream"><div class="wrap"><div class="head rv"><h2><span class="hand" style="color:var(--orange)">Sound familiar?</span> The problems we fix</h2></div>
 <div class="pains">{''.join(f'<div class="pain rv"><span class="x">{ic("x")}</span><h3>{E(a)}</h3><p>{E(b)}</p></div>' for a, b in s['pains'])}</div></div></section>
-<section id="included"><div class="wrap"><div class="head rv"><span class="eyebrow">{ic('check')}What's included</span><h2 style="margin-top:10px">Everything in {E(s['name'])}</h2><p>Each project is scoped to your business. These are the parts we typically cover.</p></div>
+<section id="included"><div class="wrap"><div class="head rv"><span class="eyebrow">{ic('check')}What's included</span><h2 style="margin-top:10px">{E(s.get('h2s',{}).get('inc') or 'Everything in ' + s['name'])}</h2><p>Each project is scoped to your business. These are the parts we typically cover.</p></div>
 <div class="incl">{incl}</div></div></section>
 {inside_ghl(s)}
-<section class="lav"><div class="wrap split">
-<div class="fitbox rv"><h2>Is this right for you?</h2><ul>{''.join(f'<li>{ic("check")}{E(x)}</li>' for x in s['who'])}</ul><a class="btn btn--white" href="{BOOK}">Talk to us about your setup {ic('arrow')}</a></div>
+{deep_html(s)}<section class="lav"><div class="wrap split">
+<div class="fitbox rv"><h2>{E(s.get('h2s',{}).get('fit') or 'Is this right for you?')}</h2><ul>{''.join(f'<li>{ic("check")}{E(x)}</li>' for x in s['who'])}</ul><a class="btn btn--white" href="{BOOK}">Talk to us about your setup {ic('arrow')}</a></div>
 <div class="rv"><span class="eyebrow">{ic('rocket')}How it works</span><div class="mini" style="margin-top:14px">{''.join(f'<div class="st"><div><h3>{E(a)}</h3><p>{E(b)}</p></div></div>' for a, b in STEPS)}</div></div></div></section>
 {VA_CMP if s['slug'] == 'dedicated-ghl-va' else ''}
 {('<section class="lav" id="live-chat"><div class="wrap"><div class="head rv"><h2><span class="hand">Live</span> Watch the AI book a lead</h2><p>The same agent works across website chat, Instagram, Facebook and SMS.</p></div>' + chat_demo() + '</div></section>') if s['slug'] == 'conversation-ai-chatbots' else ''}
 {automations({'workflow-automation':'Lead follow-up','ai-voice-agents':'AI voice agent','conversation-ai-chatbots':'AI chatbot'}[s['slug']], cls='') if s['slug'] in ('workflow-automation','ai-voice-agents','conversation-ai-chatbots') else ''}
 {showcase('<span class="hand">Our work</span> Funnels and pages we\'ve built', 'Hover or tap a page to scroll through it.', '') if s['slug']=='funnels-landing-pages' else ''}
-<section><div class="wrap"><div class="head rv"><span class="eyebrow">{ic('chat')}FAQ</span><h2 style="margin-top:10px">{E(s['name'])} questions</h2></div>{faq_html(faqs)}</div></section>
+<section><div class="wrap"><div class="head rv"><span class="eyebrow">{ic('chat')}FAQ</span><h2 style="margin-top:10px">{E(s.get('h2s',{}).get('faq') or s['name'] + ' questions')}</h2></div>{faq_html(faqs)}</div></section>
 <section class="cream"><div class="wrap"><div class="head rv"><h2><span class="hand" style="color:var(--purple)">Often</span> paired with</h2></div><div class="grid">{''.join(card(r) for r in related)}</div></div></section>
 {band(f'Ready to start your {s["name"]} project?')}{faq_ld(faqs)}""" + footer()
         write(f'/services/{s["slug"]}/', page)
